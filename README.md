@@ -1,4 +1,4 @@
-# LinkCraft 6.0.1
+# LinkCraft 7.0
 
 Juego de supervivencia y construcción con bloques que corre en el navegador, en **un solo archivo HTML**. Antes se llamaba MiniCraft. La 5.0 cierra la evolución que empezó en MiniCraft 4.0. Los mundos, ajustes, logros y servidores de MiniCraft siguen funcionando.
 
@@ -174,6 +174,17 @@ Cada versión intermedia está detallada en el juego, en **Novedades**.
 - Cada entrada está dibujada a mano (lápiz y acuarela generados a partir del icono, del modelo 3D o como boceto del paisaje) y escrita en primera persona a partir de los datos del juego.
 - 6.0.1: arreglado el giro de las criaturas al golpearlas; menos memoria en el celular y aviso para bajar la calidad si el navegador se cerró de golpe.
 
+**Todo nuevo a la vista y al oído (7.0)**
+- **Criaturas:** modelos rehechos con codos, rodillas, mandíbula, orejas y párpados, y 16 materiales con relieve (pelaje, lana, tela, metal, hueso, escama…). Los jefes, la araña y el murciélago conservan su forma y estrenan materiales.
+- **Animaciones:** caminata, trote y galope con articulaciones, parpadeo, aterrizaje, puntería y muerte con desplome. El personaje y su armadura también doblan brazos y piernas.
+- **Primera persona:** brazo y mano con dedos, objetos con volumen y movimientos propios para picar, comer, beber, tensar el arco y cambiar de objeto.
+- **Mundo:** copas frondosas, nubes con volumen, Vía Láctea, fases de la luna, auroras, mariposas, luciérnagas, hojas y brasas. Noches y dimensiones más legibles.
+- **HUD y menús:** marcos de hierro, barras e iconos nuevos, reloj con cielo, lista de objetos recogidos, cartel de bioma, ranuras y guía de crafteos renovadas, y letra propia. Barras reubicadas en el celular en vertical.
+- **Sonido:** efectos nuevos por material, voces por criatura, eco en cuevas, sonido bajo el agua, ambiente por lugar y quince temas de música, además de la de los jefes. Todo se genera en el navegador, en segundo plano, sin archivos de audio.
+- **Multijugador:** se ve lo que cada jugador lleva en la mano.
+- **Ajustes nuevos:** Volumen del ambiente, Copas de árbol frondosas, Vida ambiental y Movimiento de cámara.
+- **Corregido:** un movimiento fuera de lo normal podía dejar el juego congelado.
+
 ## Funciones existentes que se mejoraron
 
 - **Generación del mundo:** ríos, cuevas y fronteras de biomas más naturales. Los mundos anteriores conservan su terreno.
@@ -208,7 +219,7 @@ Cada versión intermedia está detallada en el juego, en **Novedades**.
 
 ## Explicación de los cambios
 
-- **Un solo HTML.** El juego sigue siendo un único `index.html` hecho por secciones numeradas (§1 núcleo, §2 bloques… §49 multijugador 4.9, §50 LinkCraft 5.0).
+- **Un solo HTML.** El juego sigue siendo un único `index.html` hecho por secciones numeradas (§1 núcleo, §2 bloques… §49 multijugador 4.9, §50 LinkCraft 5.0… §65 a §73 LinkCraft 7.0).
   - Cada versión agrega su sección y engancha sus cambios en las funciones existentes envolviéndolas, sin reemplazar sistemas completos.
   - Así no se eliminó ninguna función anterior.
 - **Compatibilidad de mundos:**
