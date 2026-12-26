@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.ClipData;
 import android.content.ClipboardManager;
+import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -15,6 +16,8 @@ import android.graphics.Rect;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Environment;
+import android.provider.MediaStore;
 import android.view.Gravity;
 import android.view.InputDevice;
 import android.view.KeyEvent;
@@ -313,12 +316,32 @@ public class MainActivity extends Activity {
             try { ((ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("LinkCraft", t)); return true; } catch (Exception e) { return false; }
         }
         @JavascriptInterface public void saveFile(String name, String text) {
-            runOnUiThread(() -> {
+            if (Build.VERSION.SDK_INT >= 29 && toDownloads(name, text)) { runOnUiThread(() -> note("Guardado en Descargas: " + name)); return; }
+            runOnUiThread(() -> {                                                        // Android 9 o anterior: se elige dónde guardarlo
                 saveText = text;
                 Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/json").putExtra(Intent.EXTRA_TITLE, name);
                 try { startActivityForResult(i, REQ_SAVE); }
                 catch (ActivityNotFoundException e) { saveText = null; note("No hay ninguna aplicación para guardar archivos"); }
             });
+        }
+    }
+
+    /** Guarda en la carpeta Descargas, sin pedir permisos (Android 10 o superior). */
+    boolean toDownloads(String name, String text) {
+        Uri u = null;
+        try {
+            ContentValues v = new ContentValues();
+            v.put(MediaStore.MediaColumns.DISPLAY_NAME, name);
+            v.put(MediaStore.MediaColumns.MIME_TYPE, "application/json");
+            v.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS);
+            u = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v);
+            OutputStream o = u == null ? null : getContentResolver().openOutputStream(u);
+            if (o == null) return false;
+            try { o.write(text.getBytes("UTF-8")); } finally { o.close(); }
+            return true;
+        } catch (Exception e) {
+            if (u != null) try { getContentResolver().delete(u, null, null); } catch (Exception ignored) { }
+            return false;
         }
     }
 
