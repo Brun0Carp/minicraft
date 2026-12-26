@@ -49,7 +49,11 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
+import java.net.Inet4Address;
+import java.net.InetAddress;
+import java.net.NetworkInterface;
 import java.net.URL;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.regex.Matcher;
@@ -314,6 +318,20 @@ public class MainActivity extends Activity {
         @JavascriptInterface public boolean copy(String t) {
             if (t == null || t.length() > 200000) return false;                          // el portapapeles de Android no admite textos enormes
             try { ((ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("LinkCraft", t)); return true; } catch (Exception e) { return false; }
+        }
+        /** Dirección de este equipo en la red Wi-Fi o en su zona compartida: así dos jugadores cercanos se encuentran siempre. */
+        @JavascriptInterface public String lan() {
+            try {
+                for (NetworkInterface n : Collections.list(NetworkInterface.getNetworkInterfaces())) {
+                    if (!n.isUp() || n.isLoopback() || !n.getName().matches("(wlan|ap|swlan|eth|softap).*")) continue;
+                    for (InetAddress a : Collections.list(n.getInetAddresses())) if (a instanceof Inet4Address && a.isSiteLocalAddress()) return a.getHostAddress();
+                }
+            } catch (Exception ignored) { }
+            return "";
+        }
+        /** Manda la invitación a una partida por la aplicación que elija el jugador. */
+        @JavascriptInterface public void share(String text) {
+            runOnUiThread(() -> { try { startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), "Invitar a un amigo")); } catch (ActivityNotFoundException e) { note("No hay ninguna aplicación para compartir"); } });
         }
         @JavascriptInterface public void saveFile(String name, String text) {
             if (Build.VERSION.SDK_INT >= 29 && toDownloads(name, text)) { runOnUiThread(() -> note("Guardado en Descargas: " + name)); return; }

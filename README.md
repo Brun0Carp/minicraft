@@ -1,4 +1,4 @@
-# LinkCraft 7.1
+# LinkCraft 7.2
 
 Juego de supervivencia y construcción con bloques que corre en el navegador, en **un solo archivo HTML**. Antes se llamaba MiniCraft. La 5.0 cierra la evolución que empezó en MiniCraft 4.0. Los mundos, ajustes, logros y servidores de MiniCraft siguen funcionando.
 
@@ -24,9 +24,18 @@ Las partidas se guardan solas en el navegador (IndexedDB), con copias de segurid
 
 Las dos formas funcionan sin conexión. Cada una guarda sus propios mundos: para pasarlos, usa **Exportar todos** e **Importar archivo** en la lista de mundos. La app de Android busca versiones nuevas del juego al abrirse con internet y las aplica la próxima vez.
 
-**Multijugador**
+**Jugar con un amigo (sin servidor aparte)**
 
-El multijugador real va por WebSocket, con el servidor de la carpeta [`server`](server/README.md):
+1. Uno abre **Multijugador → Crear partida** y toca **Invitar** para mandar el código de 6 letras.
+2. El otro abre **Multijugador**, escribe el código y pulsa **Unirse**. También puede abrir el enlace de la invitación.
+
+Sirve entre la app de Android y cualquier navegador, hasta 8 jugadores. El dispositivo de quien crea la partida hace de servidor y la guarda, así que tiene que quedarse dentro del juego.
+
+Los dispositivos se conectan directo con WebRTC. Para encontrarse usan dos servicios públicos de mensajería (HiveMQ y EMQX), por donde solo pasan avisos cifrados con el código. Algunas redes, sobre todo de datos móviles, no permiten la conexión directa: en ese caso conviene usar Wi-Fi o un servidor propio.
+
+**Multijugador con servidor propio**
+
+Va por WebSocket, con el servidor de la carpeta [`server`](server/README.md):
 
 ```
 cd server
@@ -34,7 +43,7 @@ node server.js            # Node.js 18 o superior, sin dependencias
 ```
 
 1. Abre `http://localhost:8080` (o `http://IP-de-tu-equipo:8080` desde otro dispositivo de la red).
-2. Elige **Multijugador**.
+2. Elige **Multijugador → Usar un servidor propio**.
 3. Crea una sala o entra con el código de un amigo.
 
 Para jugar por internet, opciones y comandos, mira [`server/README.md`](server/README.md).
@@ -184,6 +193,10 @@ Cada versión intermedia está detallada en el juego, en **Novedades**.
 - La enciclopedia es un cuaderno en blanco que se llena solo con lo que consigues, miras, ves y visitas, con fecha y bioma.
 - Cada entrada está dibujada a mano (lápiz y acuarela generados a partir del icono, del modelo 3D o como boceto del paisaje) y escrita en primera persona a partir de los datos del juego.
 - 6.0.1: arreglado el giro de las criaturas al golpearlas; menos memoria en el celular y aviso para bajar la calidad si el navegador se cerró de golpe.
+
+**Jugar con amigos (7.2)**
+- Partidas en tiempo real con un código, sin servidor aparte: el programa de `server/server.js` corre dentro del juego de quien la crea.
+- Mundo nuevo o copia de uno propio, lista de partidas guardadas, reconexión automática y botón «Invitar».
 
 **LinkCraft como aplicación (7.1)**
 - APK para Android, instalación desde el navegador en el resto de los sistemas, icono propio y juego sin conexión.

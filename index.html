@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>LinkCraft 7.1</title>
+<title>LinkCraft 7.2</title>
 <!--
   ============================================================================
   LINKCRAFT 5.0 (antes MiniCraft) — supervivencia voxel en un único HTML
@@ -1201,6 +1201,14 @@
   @media (orientation: landscape) and (max-height: 520px) { body.touch:has(#notifs > .notif) #toast { top: 49%; } }
   body.inst74 #btnInstall { display: none; } body.app74 #fsMenuBtn, body.app74 #fsTouch, body.app74 #pFull { display: none !important; }
   #installScreen .card { max-width: 560px; } .in74 { margin: 8px 0; text-align: left; background: rgba(10,9,12,.5); border: 2px solid #0a0b10; box-shadow: inset 0 0 0 1px rgba(255,236,200,.16); } .in74 summary { cursor: pointer; padding: 11px 12px; font-size: 18px; color: #ffe9bd; } .in74 > div { padding: 0 12px 10px; } .in74 ol { margin: 8px 0 0; padding-left: 24px; line-height: 1.5; } .in74 p, .in74n { margin: 8px 0 0; line-height: 1.45; } .in74n { text-align: left; }
+  #mpConnect .am75 { margin: 10px 0; padding: 12px; background: rgba(10,9,12,.5); border: 2px solid #0a0b10; box-shadow: inset 0 0 0 1px rgba(255,236,200,.16); } .am75 h3 { margin: 0 0 4px; font-size: 20px; color: #ffe9bd; } .am75 p { margin: 0 0 8px; line-height: 1.4; } .am75 .lobbyListHead { margin-top: 12px; }
+  .am75 [hidden], #am75Own[hidden] { display: none !important; } #am75Own summary { cursor: pointer; padding: 10px 2px; color: #d6cdb9; }
+  #am75Chip { position: fixed; left: 50%; top: calc(50px + env(safe-area-inset-top)); transform: translateX(-50%); display: none; align-items: center; gap: 8px; z-index: 12; max-width: 76vw; border: 8px solid transparent; border-image: var(--fr) 9 fill / 8px stretch; padding: 1px 8px; font-size: 15px; color: #fdf6e2; text-shadow: 0 2px 0 #0a0b10; white-space: nowrap; }
+  #am75Chip b { font-size: 20px; letter-spacing: 3px; color: #ffd56e; } #am75Chip u { text-decoration: none; background: linear-gradient(#8fc75a, #5f9632 60%, #3d6a1c); padding: 3px 9px; border: 2px solid #0a0b10; } #am75Chip.show { display: flex; } body.in-menu #am75Chip, body.overlay #am75Chip, body.inv-open #am75Chip, body.boss-on #am75Chip { display: none; }
+  @media (orientation: portrait) { body.touch #am75Chip { top: calc(206px + env(safe-area-inset-top)); white-space: normal; } } @media (orientation: landscape) and (max-height: 520px) { body.touch #am75Chip { top: calc(52px + env(safe-area-inset-top)); } }
+  #mpResume[hidden] { display: none; }
+  @media (orientation: portrait) { body.touch #am75Chip { top: calc(238px + env(safe-area-inset-top)); } body.touch:has(#am75Chip.show) #chatLog { top: calc(292px + env(safe-area-inset-top)); } }
+  @media (orientation: landscape) and (max-height: 520px) { body.touch:has(#am75Chip.show) #chatLog { top: calc(98px + env(safe-area-inset-top)); } }
 </style>
 </head>
 <body>
@@ -1284,7 +1292,7 @@
   <div class="menuWrap">
     <div class="title">
       <h1 data-text="LINKCRAFT">LINKCRAFT</h1>
-      <span class="ver">¡Versión 7.1!</span>
+      <span class="ver">¡Versión 7.2!</span>
       <p class="subtitle">Supervivencia y construcción voxel</p>
     </div>
     <div class="card menuCard">
@@ -1294,7 +1302,7 @@
       <div class="row"><button id="btnSettings" class="btn"><i class="bico" data-icon="settings"></i>Ajustes</button><button id="btnAbout" class="btn"><i class="bico" data-icon="about"></i>Cómo jugar</button></div>
     </div>
   </div>
-  <div class="menuFoot"><span>LinkCraft 7.1</span><span id="touchHint">Controles táctiles activados</span><span>Three.js · WebGL</span></div>
+  <div class="menuFoot"><span>LinkCraft 7.2</span><span id="touchHint">Controles táctiles activados</span><span>Three.js · WebGL</span></div>
 </div>
 <div id="aboutScreen" class="screen">
   <div class="card about">
@@ -1323,19 +1331,46 @@
 <div id="mpScreen" class="screen">
   <div class="card mpCard">
     <div id="mpConnect">
-      <h2>Multijugador</h2><p class="cardSub">Conéctate a un servidor de LinkCraft para crear una sala o unirte a la de tus amigos.</p>
+      <h2>Multijugador</h2>
       <p id="mpInvite" hidden></p>
       <label class="field" for="mpName">Tu nombre</label>
       <input id="mpName" type="text" maxlength="16" autocomplete="off">
+      <div class="am75">
+        <div id="am75Main">
+          <h3>🎮 Jugar con un amigo</h3>
+          <p>Uno crea la partida y comparte el código. El otro lo escribe y entra. Hace falta internet.</p>
+          <button id="am75Create" class="btn primary">Crear partida</button>
+          <label class="field" for="am75Code">¿Te pasaron un código?</label>
+          <div class="codeRow"><input id="am75Code" type="text" maxlength="8" placeholder="ABC123" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="am75Go" class="btn primary small">Unirse</button></div>
+          <div id="am75Mine" hidden><div class="lobbyListHead"><span>Tus partidas</span></div><div id="am75List"></div></div>
+        </div>
+        <div id="am75New" hidden>
+          <h3>Crear partida</h3>
+          <label class="field" for="am75Name">Nombre</label><input id="am75Name" type="text" maxlength="32" autocomplete="off">
+          <label class="field" for="am75World">Mundo</label><select id="am75World"></select>
+          <p id="am75Copy" hidden>Se juega en una copia: tu mundo original no cambia. Las criaturas y mascotas no pasan a la copia.</p>
+          <div class="crGrid am75n">
+            <label class="field">Semilla<input id="am75Seed" type="text" maxlength="32" placeholder="Aleatoria"></label>
+            <label class="field">Modo<select id="am75Mode"><option value="survival">Supervivencia</option><option value="creative">Creativo</option></select></label>
+          </div>
+          <label class="field">Jugadores máximos: <b id="am75MaxV">4</b><input id="am75Max" type="range" min="2" max="8" value="4"></label>
+          <label class="check"><input id="am75Pvp" type="checkbox"> Combate entre jugadores (PvP)</label>
+          <label class="check"><input id="am75Cheats" type="checkbox" checked> Trucos de sala (/tiempo y /clima)</label>
+          <p>Tu dispositivo hace de servidor: tus amigos pueden jugar mientras tengas la partida abierta.</p>
+          <div class="row"><button id="am75Cancel" class="btn">Cancelar</button><button id="am75Start" class="btn primary">Crear y jugar</button></div>
+        </div>
+      </div>
+      <p id="mpStatus"></p>
+      <details id="am75Own"><summary>🖧 Usar un servidor propio</summary>
       <label class="field" for="mpUrl">Dirección del servidor</label>
       <input id="mpUrl" type="text" placeholder="localhost:8080 o wss://mi-servidor.com" autocomplete="off" autocapitalize="off" spellcheck="false">
       <label class="field" for="mpPass">Contraseña del servidor (solo si la pide)</label>
       <input id="mpPass" type="text" maxlength="60" autocomplete="off">
-      <p id="mpStatus"></p>
       <button id="mpGo" class="btn primary">Conectar</button>
+      <p class="mpHelp">El servidor está en la carpeta <b>server</b> del repositorio: se inicia con <b>node server.js</b> y sus instrucciones están en el LEEME de esa carpeta.</p>
+      </details>
       <button id="mpResume" class="btn" hidden></button>
       <button id="mpBack" class="btn">Volver</button>
-      <p class="mpHelp">El servidor está en la carpeta <b>server</b> del repositorio: se inicia con <b>node server.js</b> y sus instrucciones están en el LEEME de esa carpeta.</p>
     </div>
     <div id="mpLobby" hidden>
       <div class="cardHead"><h2>🏠 <span id="lobbyServer">Servidor</span></h2></div>
@@ -1437,6 +1472,7 @@
     <button id="settingsBack" class="btn primary">Hecho</button>
   </div>
 </div>
+<div id="am75Chip"></div>
 <div id="installScreen" class="screen"><div class="card"><h2>📲 Instalar LinkCraft</h2><div id="inBody"></div><button id="installBack" class="btn primary">Volver</button></div></div>
 <div id="newsScreen" class="screen">
   <div class="card wideCard newsCard">
@@ -1620,6 +1656,952 @@
 <div id="cursorItem"><i></i><b></b></div>
 <div id="invTip"></div>
 
+<script type="text/plain" id="srv75">#!/usr/bin/env node
+/* ============================================================================
+   SERVIDOR MULTIJUGADOR DE LINKCRAFT 5.2 (ANTES MINICRAFT) — SALAS
+   ----------------------------------------------------------------------------
+   Sin dependencias: solo hace falta Node.js 18 o superior.
+
+       node server.js                     (puerto 8080)
+       node server.js --port=9000 --max=16 --rooms=40
+
+   Qué hace:
+     · Sirve el juego por HTTP (abre http://TU-IP:8080 en el navegador).
+     · Acepta conexiones WebSocket en el mismo puerto (ws://TU-IP:8080).
+     · Aloja SALAS: cada sala es un mundo independiente con su propio código de
+       invitación (6 letras), su anfitrión, su límite de jugadores y sus permisos.
+       Hay una sala pública fija («INICIO») con el mundo de siempre
+       (data/world.json), y cualquier jugador puede crear salas nuevas.
+     · Es la autoridad de cada sala: semilla, modo, bloques modificados,
+       cofres/hornos/carteles, hora, clima, permisos de construcción y quién
+       es el anfitrión. Reenvía a los demás de la sala las posiciones, las
+       criaturas, los objetos del suelo, los jefes, el chat y los golpes.
+     · Guarda cada sala en data/rooms/CÓDIGO.json (la sala INICIO en
+       data/world.json) con el inventario de cada jugador.
+     · 4.9: equipos (con chat y cofre de equipo compartido, sin fuego amigo),
+       comercio entre jugadores, terrenos protegidos y cofres con candado,
+       permisos de construcción por jugador, misiones cooperativas y eventos
+       de grupo, invitaciones entre salas, latencia de cada jugador y un margen
+       de 20 s para reconectarse sin que la sala lo dé por ido.
+
+   Opciones (como --opcion=valor o como variable de entorno en MAYÚSCULAS):
+     port      8080             puerto (las plataformas de alojamiento usan PORT)
+     max       16               tope de jugadores por sala (el anfitrión elige hasta este número)
+     rooms     40               salas guardadas como máximo en el servidor
+     password  (ninguna)        contraseña para entrar al servidor
+     name      Servidor LinkCraft
+     data      ./data           carpeta donde se guardan las salas
+     game      (auto)           ruta del index.html del juego
+     De la sala INICIO (solo al crearla, salvo pvp/cheats):
+     seed      (al azar) · mode survival|creative · pvp on|off · cheats on|off
+     lobby     on               off = sin sala INICIO (solo salas con código)
+
+   Comandos en esta consola: help, rooms, list, say <texto>, kick <nombre>,
+     time [CÓDIGO] <day|night|0..1>, weather [CÓDIGO] <clear|rain|storm|fog>,
+     close <CÓDIGO>, save, stop
+   ============================================================================ */
+'use strict';
+const http = require('http'), crypto = require('crypto'), fs = require('fs'), path = require('path');
+
+/* ---------- Configuración ---------- */
+const args = {};
+for (const a of process.argv.slice(2)) { const m = /^--([a-z]+)(?:=(.*))?$/i.exec(a); if (m) args[m[1].toLowerCase()] = m[2] ?? 'on'; }
+const opt = (k, d) => args[k] ?? process.env[k.toUpperCase()] ?? process.env['MC_' + k.toUpperCase()] ?? d;
+const yes = (v) => !/^(off|0|false|no)$/i.test(String(v));
+const cfg = {
+  port: parseInt(opt('port', 8080), 10) || 8080,
+  seed: opt('seed', null),
+  mode: opt('mode', 'survival') === 'creative' ? 'creative' : 'survival',
+  pvp: yes(opt('pvp', 'on')),
+  cheats: yes(opt('cheats', 'on')),
+  max: Math.max(1, Math.min(64, parseInt(opt('max', 16), 10) || 16)),
+  rooms: Math.max(1, parseInt(opt('rooms', 40), 10) || 40),
+  lobby: yes(opt('lobby', 'on')),
+  password: String(opt('password', '') || ''),
+  name: String(opt('name', 'Servidor LinkCraft')).slice(0, 60),
+  data: path.resolve(opt('data', path.join(__dirname, 'data'))),
+  game: opt('game', null),
+};
+const PROTOCOL = 4, WY = 96, DAY_LENGTH = 1200;          // deben coincidir con el juego
+const MAX_MSG = 512 * 1024, SAVE_EVERY = 30000, UNLOAD_AFTER = 5 * 60000, OWNER_LIMIT = 3;
+const WEATHERS = ['clear', 'rain', 'storm', 'fog'], BUILD = ['all', 'trusted', 'host'];
+const DEFAULT_CODE = 'INICIO', CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const DROP_LIFE = 300000, MAX_DROPS = 600;
+// 4.9
+const FEATURES = ['teams', 'tchest', 'trade', 'claims', 'locks', 'perm', 'coop', 'gev', 'invite', 'pings'];
+const TEAM_COLORS = ['#e05050', '#4a8ef0', '#4cc35a', '#e8b83a', '#a463e0', '#f08a3a', '#3ac3c8', '#e070b8'];
+const CLAIM_SIZES = [8, 16, 24], CLAIMS_PER_PLAYER = 3, TEAM_SLOTS = 27, GRACE = 20000;
+// Misiones cooperativas y eventos de grupo: [tipo, título, objetivo, cantidad base, segundos (eventos)]
+const COOP = [['mine', 'Minería en grupo', 'Piquen {n} minerales entre todos', 40], ['kill', 'Limpieza de monstruos', 'Derroten {n} monstruos entre todos', 25],
+  ['fish', 'Gran pesca', 'Pesquen {n} peces entre todos', 10], ['cook', 'Banquete', 'Cocinen {n} platos entre todos', 6], ['harvest', 'Cosecha comunal', 'Cosechen {n} cultivos entre todos', 40],
+  ['place', 'Obra conjunta', 'Coloquen {n} bloques entre todos', 250], ['explore', 'Exploradores', 'Descubran {n} lugares nuevos entre todos', 3], ['boss', 'Cazadores de jefes', 'Derroten {n} jefe entre todos', 1]];
+const GEV = [['kill', 'Cacería grupal', 'Derroten {n} monstruos antes de que acabe el tiempo', 12, 240], ['mine', 'Fiebre minera', 'Piquen {n} minerales antes de que acabe el tiempo', 25, 240],
+  ['fish', 'Pesca colectiva', 'Pesquen {n} peces antes de que acabe el tiempo', 6, 300], ['harvest', 'Cosecha relámpago', 'Cosechen {n} cultivos antes de que acabe el tiempo', 25, 240],
+  ['place', 'Construcción exprés', 'Coloquen {n} bloques antes de que acabe el tiempo', 150, 240]];
+const KINDS = new Set(COOP.map((c) => c[0]));
+const validStack = (s) => s == null || (Array.isArray(s) && s.length >= 2 && s.length <= 4 && isInt(s[0], 1, 65535) && isInt(s[1], 1, 999) && JSON.stringify(s).length <= 400);
+const sameStack = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+const log = (...a) => console.log(new Date().toTimeString().slice(0, 8), ...a);
+const roomsDir = path.join(cfg.data, 'rooms');
+
+function seedFrom(s) {
+  if (s == null || s === '') return crypto.randomInt(1, 2147483647);
+  if (/^-?\d+$/.test(String(s))) return Number(s) | 0;
+  let h = 0; for (const c of String(s)) h = (Math.imul(h, 31) + c.charCodeAt(0)) | 0;
+  return h;
+}
+const isInt = (n, lo, hi) => Number.isInteger(n) && n >= lo && n <= hi;
+const num = (n, d = 0) => (Number.isFinite(n) ? n : d);
+const cleanName = (s) => String(s ?? '').replace(/[\u0000-\u001f\u007f<>]/g, '').trim().slice(0, 16);
+const cleanText = (s) => String(s ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, 200);
+const cleanCode = (s) => String(s ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+
+/* ---------- Salas ---------- */
+// Cada sala es un mundo completo. Solo están en memoria las que tienen jugadores
+// (o los tuvieron hace poco); las demás quedan en disco y se cargan al entrar.
+const rooms = new Map();          // código → Room cargada
+const index = new Map();          // código → resumen de todas las salas guardadas (para la lista y los límites)
+class Room {
+  constructor(code, file) {
+    this.code = code; this.file = file;
+    this.W = { v: 2, gen: 5, seed: 0, mode: 'survival', time: 0.045, days: 0, weather: 'clear', weatherT: 600, tiles: {}, players: {}, bosses: {},
+      name: 'Sala', owner: null, trusted: [], banned: [], max: Math.min(8, cfg.max), pvp: true, cheats: true, build: 'all', priv: false, pass: '', created: Date.now(),
+      teams: {}, claims: [], locks: {}, perm: {}, coop: null, names: {} };
+    this.trades = new Map();        // comercios abiertos: id → { a, b, offer: {a, b}, ready: {a, b} }
+    this.teamInv = new Map();
+    this.tchestHold = new Map();    // equipo → jugador que tiene abierto el cofre de equipo       // invitaciones a equipos pendientes: clave del invitado → id del equipo
+    this.pendingLeave = new Map();  // jugadores que se desconectaron hace poco: clave → { t: temporizador, name }
+    this.gev = null; this.gevNext = Date.now() + (15 + Math.random() * 10) * 60000; this.coopT = 0; this.pingT = 0; this.coopDirty = false; this.coopNext = 0;
+    this.edits = new Map();         // "cx,cz" → Map(índice local → id | meta << 8), igual que en el cliente
+    this.drops = new Map();         // objetos en el suelo: id → { s: [id, cantidad, daño, encantamientos], p: [x, y, z], t: creado }
+    this.activeBoss = new Map();    // jefes despiertos: plan → { owner: id del jugador que lo simula, k: tipo }
+    this.clients = new Map();       // id → Client, en orden de llegada
+    this.dirty = false; this.emptySince = Date.now(); this.timeT = 0; this.hostId = null;
+  }
+  get isDefault() { return this.code === DEFAULT_CODE; }
+  load() {
+    for (const f of [this.file, this.file + '.bak']) {
+      try {
+        const d = JSON.parse(fs.readFileSync(f, 'utf8'));
+        if (!Number.isFinite(d.seed)) throw new Error('sin semilla');
+        const W = this.W;
+        Object.assign(W, { gen: [2, 3, 4, 5].includes(d.gen) ? d.gen : 1, seed: d.seed, mode: d.mode === 'creative' ? 'creative' : 'survival', time: +d.time || 0, days: d.days | 0,
+          weather: WEATHERS.includes(d.weather) ? d.weather : 'clear', weatherT: +d.weatherT || 600, tiles: d.tiles || {}, players: d.players || {}, bosses: d.bosses || {} });
+        if (d.v >= 2) Object.assign(W, { name: String(d.name || W.name).slice(0, 32), owner: d.owner || null, trusted: Array.isArray(d.trusted) ? d.trusted : [],
+          banned: Array.isArray(d.banned) ? d.banned : [], max: isInt(d.max, 1, 64) ? d.max : W.max, pvp: d.pvp !== false, cheats: d.cheats !== false,
+          build: BUILD.includes(d.build) ? d.build : 'all', priv: !!d.priv, pass: String(d.pass || ''), created: d.created || Date.now() });
+        // 4.9
+        W.teams = d.teams && typeof d.teams === 'object' ? d.teams : {};
+        for (const t of Object.values(W.teams)) { t.members = Array.isArray(t.members) ? t.members : []; t.inv = Array.isArray(t.inv) ? t.inv.slice(0, TEAM_SLOTS) : []; }
+        W.claims = Array.isArray(d.claims) ? d.claims.filter((c) => c && Number.isFinite(c.x) && Number.isFinite(c.z) && CLAIM_SIZES.includes(c.r)).map((c) => ({ ...c, friends: Array.isArray(c.friends) ? c.friends : [] })) : [];
+        W.locks = d.locks && typeof d.locks === 'object' ? d.locks : {}; W.perm = d.perm && typeof d.perm === 'object' ? d.perm : {};
+        W.coop = d.coop && KINDS.has(d.coop.k) ? d.coop : null; W.names = d.names && typeof d.names === 'object' ? d.names : {};
+        for (const k in d.edits || {}) {
+          const m = new Map();
+          for (const e of String(d.edits[k]).split(',')) { const [i, v] = e.split(':'); const ii = parseInt(i, 36), vv = parseInt(v, 36); if (Number.isFinite(ii) && Number.isFinite(vv)) m.set(ii, vv); }
+          if (m.size) this.edits.set(k, m);
+        }
+        return true;
+      } catch (e) { if (e.code !== 'ENOENT') log(`No se pudo leer ${f}: ${e.message}`); }
+    }
+    return false;
+  }
+  packEdits() {
+    const out = {};
+    for (const [k, m] of this.edits) { if (!m.size) continue; const a = []; for (const [i, v] of m) a.push(i.toString(36) + ':' + v.toString(36)); out[k] = a.join(','); }
+    return out;
+  }
+  countEdits() { let n = 0; for (const m of this.edits.values()) n += m.size; return n; }
+  save(quiet) {
+    if (!this.dirty) return;
+    this.dirty = false;
+    const W = this.W;
+    const json = JSON.stringify({ ...W, v: 2, edits: this.packEdits(), saved: Date.now() });
+    try {
+      fs.mkdirSync(path.dirname(this.file), { recursive: true });
+      const tmp = this.file + '.tmp';
+      fs.writeFileSync(tmp, json);
+      if (fs.existsSync(this.file)) fs.copyFileSync(this.file, this.file + '.bak');
+      fs.renameSync(tmp, this.file);
+      if (!quiet) log(`Sala ${this.code} guardada (${(json.length / 1024).toFixed(0)} KB)`);
+    } catch (e) { this.dirty = true; log(`⚠ No se pudo guardar la sala ${this.code}:`, e.message); }
+    this.updateIndex();
+  }
+  updateIndex() { const W = this.W; index.set(this.code, { name: W.name, owner: W.owner, priv: W.priv, locked: !!W.pass, max: W.max, mode: W.mode, pvp: W.pvp, build: W.build }); }
+  /* --- Mensajes --- */
+  broadcast(msg, except) { const s = JSON.stringify(msg); for (const c of this.clients.values()) if (c !== except) c.send(s); }
+  sys(text, except) { this.broadcast({ type: 'sys', text }, except); }
+  /* --- Anfitrión y permisos --- */
+  // El dueño de la sala es su anfitrión cuando está conectado. Si no, lo es el
+  // jugador de confianza que lleva más tiempo dentro, o si no el más antiguo.
+  pickHost() {
+    const list = [...this.clients.values()];
+    const h = list.find((c) => c.key === this.W.owner) || list.find((c) => this.W.trusted.includes(c.key)) || list[0] || null;
+    const id = h ? h.id : null;
+    if (id !== this.hostId) { this.hostId = id; if (h) this.sys(`${h.name} es ahora ${h.key === this.W.owner ? 'el anfitrión' : 'el anfitrión temporal'} de la sala`); return true; }
+    return false;
+  }
+  isHost(c) { return c.id === this.hostId; }
+  role(c) { return this.isHost(c) ? 'host' : this.W.trusted.includes(c.key) ? 'trusted' : this.W.build === 'all' ? 'member' : 'visitor'; }
+  canBuild(c) {
+    const b = this.W.build; if (this.isHost(c)) return true;
+    const p = this.W.perm[c.key]; if (p === true || p === false) return p;           // permiso propio del jugador (4.9)
+    return b === 'all' || (b === 'trusted' && this.W.trusted.includes(c.key));
+  }
+  /* --- 4.9: equipos, terrenos y cofres con candado --- */
+  teamOf(key) { for (const [id, t] of Object.entries(this.W.teams)) if (t.members.includes(key)) return id; return null; }
+  sameTeam(a, b) { const t = this.teamOf(a.key); return !!t && t === this.teamOf(b.key); }
+  claimAt(x, z) { return this.W.claims.find((cl) => Math.abs(x - cl.x) <= cl.r && Math.abs(z - cl.z) <= cl.r) || null; }
+  claimAllows(c, cl) { if (!cl || this.isHost(c) || cl.owner === c.key || cl.friends.includes(c.key)) return true; const t = this.teamOf(cl.owner); return !!t && t === this.teamOf(c.key); }
+  // ¿Puede este jugador cambiar ese bloque? (terrenos protegidos y cofres con candado)
+  allowedAt(c, x, y, z) {
+    const lock = this.W.locks[`${x},${y},${z}`]; if (lock && lock !== c.key && !this.isHost(c)) return false;
+    return this.claimAllows(c, this.claimAt(x, z));
+  }
+  teamsMsg() {
+    const online = new Map([...this.clients.values()].map((c) => [c.key, c]));
+    return { type: 'teams', l: Object.entries(this.W.teams).map(([id, t]) => ({ id, name: t.name, color: t.color, owner: online.get(t.owner)?.id ?? null, ownerName: this.W.names[t.owner] || '?',
+      members: t.members.map((k) => ({ name: this.W.names[k] || '?', id: online.get(k)?.id ?? null })) })) };
+  }
+  sendClaims() {
+    const online = new Map([...this.clients.values()].map((c) => [c.key, c.id]));
+    for (const c of this.clients.values()) c.send({ type: 'claims', l: this.W.claims.map((cl) => ({ id: cl.id, name: cl.name, x: cl.x, z: cl.z, r: cl.r, owner: online.get(cl.owner) ?? null,
+      ownerName: this.W.names[cl.owner] || '?', friends: cl.friends.map((k) => this.W.names[k] || '?'), mine: cl.owner === c.key, can: this.claimAllows(c, cl) })) });
+  }
+  sendLocks() { const l = Object.entries(this.W.locks); for (const c of this.clients.values()) c.send({ type: 'locks', l: l.map(([k, o]) => [k, this.W.names[o] || '?', o === c.key ? 1 : 0]) }); }
+  coopMsg() { const q = this.W.coop; return { type: 'coop', q: q ? { id: q.id, k: q.k, title: q.title, goal: q.goal, n: q.n, prog: q.prog, em: q.em, xp: q.xp } : null }; }
+  gevMsg() { const g = this.gev; return { type: 'gev', g: g ? { id: g.id, k: g.k, title: g.title, goal: g.goal, n: g.n, prog: g.prog, left: Math.max(0, Math.round((g.end - Date.now()) / 1000)), em: g.em } : null }; }
+  newCoop() {
+    const [k, title, goal, base] = COOP[Math.floor(Math.random() * COOP.length)], n = Math.max(1, Math.round(base * (1 + 0.5 * Math.max(0, this.clients.size - 1))));
+    this.W.coop = { id: Date.now().toString(36), k, title, goal: goal.replace('{n}', n), n, prog: 0, contrib: {}, em: 5 + Math.round(n / base * 4), xp: 40 };
+    this.dirty = true; this.broadcast(this.coopMsg()); this.sys(`Nueva misión cooperativa: ${title} — ${this.W.coop.goal}`);
+  }
+  startGev() {
+    if (this.gev) return false;
+    const [k, title, goal, base, secs] = GEV[Math.floor(Math.random() * GEV.length)], n = Math.max(1, Math.round(base * (1 + 0.6 * Math.max(0, this.clients.size - 1))));
+    this.gev = { id: Date.now().toString(36), k, title, goal: goal.replace('{n}', n), n, prog: 0, contrib: {}, end: Date.now() + secs * 1000, em: 4 + Math.round(this.clients.size * 1.5), xp: 25 };
+    this.broadcast(this.gevMsg()); this.sys(`¡Evento de grupo! ${title}: ${this.gev.goal}`);
+    return true;
+  }
+  // Progreso de misiones y eventos que informan los jugadores
+  progress(c, k, n) {
+    for (const which of ['coop', 'gev']) {
+      const q = which === 'coop' ? this.W.coop : this.gev; if (!q || q.k !== k || q.prog >= q.n || n <= 0) continue;
+      q.prog = Math.min(q.n, q.prog + n); q.contrib[c.key] = (q.contrib[c.key] || 0) + n; this.coopDirty = true; if (which === 'coop') this.dirty = true;
+      if (q.prog >= q.n) this.finish(which, true);
+    }
+  }
+  finish(which, ok) {
+    const q = which === 'coop' ? this.W.coop : this.gev; if (!q) return;
+    const names = Object.keys(q.contrib).map((k) => this.W.names[k] || '?');
+    // la recompensa es para quien ayudó (aunque se haya ido, la cobra al volver: queda pendiente en su ficha)
+    for (const key of Object.keys(q.contrib)) { if (!ok) break; const pl = this.W.players[key] || (this.W.players[key] = {}); pl.rewards = [...(pl.rewards || []), { em: q.em, xp: q.xp || 30, title: q.title }].slice(-10); }
+    for (const c of this.clients.values()) c.send({ type: 'coopDone', which, ok, title: q.title, names, helped: !!q.contrib[c.key], prog: q.prog, n: q.n });
+    if (ok) this.sys(`${which === 'coop' ? 'Misión cooperativa' : 'Evento de grupo'} completado: ${q.title}. ¡Bien hecho, ${names.join(', ') || 'equipo'}!`);
+    else this.sys(`Se acabó el tiempo del evento «${q.title}» (${q.prog}/${q.n})`);
+    if (which === 'coop') { this.W.coop = null; this.dirty = true; this.coopNext = Date.now() + 60000; this.broadcast(this.coopMsg()); }
+    else { this.gev = null; this.gevNext = Date.now() + (15 + Math.random() * 10) * 60000; this.broadcast(this.gevMsg()); }
+    if (ok) for (const c of this.clients.values()) this.giveRewards(c);
+  }
+  giveRewards(c) {
+    const pl = this.W.players[c.key]; if (!pl || !pl.rewards || !pl.rewards.length) return;
+    c.send({ type: 'reward', l: pl.rewards }); pl.rewards = []; this.dirty = true;
+  }
+  cancelTrades(c, why) {
+    for (const [id, t] of this.trades) if (t.a === c.id || t.b === c.id) {
+      this.trades.delete(id);
+      for (const pid of [t.a, t.b]) { const o = this.clients.get(pid); if (o && o !== c) o.send({ type: 'trade', act: 'cancel', id, why }); }
+    }
+  }
+  canCheat(c) { return this.W.cheats && (this.isHost(c) || this.W.trusted.includes(c.key)); }
+  info() {
+    const W = this.W;
+    return { code: this.code, name: W.name, players: this.clients.size, max: W.max, mode: W.mode, pvp: W.pvp, cheats: W.cheats, build: W.build, priv: W.priv, locked: !!W.pass, def: this.isDefault };
+  }
+  roster() { return { type: 'roster', host: this.hostId, owner: !!this.W.owner, list: [...this.clients.values()].map((c) => ({ id: c.id, name: c.name, role: this.role(c), own: c.key === this.W.owner,
+    team: this.teamOf(c.key), build: this.canBuild(c), perm: this.W.perm[c.key] ?? null, lat: c.lat | 0 })) }; }
+  sendRoom() {
+    this.broadcast({ type: 'room', room: this.info() });
+    for (const c of this.clients.values()) c.send({ ...this.roster(), you: { host: this.isHost(c), build: this.canBuild(c), cheat: this.canCheat(c), team: this.teamOf(c.key) } });
+    this.broadcast(this.teamsMsg());
+  }
+  /* --- Entrar y salir --- */
+  add(c, resume) {
+    let name = c.baseName, base = name, n = 2;
+    while ([...this.clients.values()].some((o) => o.name.toLowerCase() === name.toLowerCase())) name = (base.slice(0, 13) + ' ' + n++);
+    c.name = name; c.room = this;
+    const W = this.W, saved = W.players[c.key];
+    W.names[c.key] = name;
+    const back = this.pendingLeave.get(c.key); if (back) { clearTimeout(back.t); this.pendingLeave.delete(c.key); resume = true; this.broadcast({ type: 'leave', id: back.id }); }
+    c.send({ type: 'welcome', id: c.id, name, server: cfg.name, room: this.info(), resume: !!resume, seed: W.seed, gen: W.gen, mode: W.mode, pvp: W.pvp, dayLength: DAY_LENGTH,
+      time: W.time, days: W.days, weather: W.weather, edits: this.packEdits(), tiles: W.tiles, players: this.playerList(c), you: saved ? saved.d : null,
+      drops: [...this.drops].map(([did, d]) => [did, d.s, d.p, Math.round((Date.now() - d.t) / 1000)]), bosses: Object.keys(W.bosses), feat: FEATURES });
+    this.clients.set(c.id, c); this.emptySince = 0;
+    this.broadcast({ type: 'join', id: c.id, name }, c);
+    this.sys(resume ? `${name} se reconectó` : `${name} entró a la sala`, c);
+    this.pickHost(); this.sendRoom();
+    this.sendClaims(); this.sendLocks(); c.send(this.coopMsg()); c.send(this.gevMsg()); this.giveRewards(c);
+    if (!W.coop && !this.coopNext) this.newCoop();
+    log(`+ ${name} ${resume ? 'volvió a' : 'entró a'} ${this.code} desde ${c.ip} (${this.clients.size}/${W.max})`);
+  }
+  remove(c) {
+    if (this.clients.get(c.id) !== c) return;
+    this.clients.delete(c.id);
+    for (const [plan, b] of this.activeBoss) if (b.owner === c.id) { this.activeBoss.delete(plan); this.broadcast({ type: 'bleft', plan: b.plan }); }
+    this.cancelTrades(c, `${c.name} salió de la sala`); this.teamInv.delete(c.key);
+    for (const [tid, id] of this.tchestHold) if (id === c.id) this.tchestHold.delete(tid);
+    // si se cortó la conexión (no se fue a propósito), se espera un poco antes de darlo por ido
+    // (los demás siguen viendo su personaje, marcado «sin conexión», hasta que vuelva o pase el margen)
+    if (c.kicked || c.byeSent || !this.clients.size) { this.broadcast({ type: 'leave', id: c.id }); this.sys(`${c.name} salió de la sala`); }
+    else {
+      const name = c.name, id = c.id, t = setTimeout(() => { this.pendingLeave.delete(c.key); this.broadcast({ type: 'leave', id }); this.sys(`${name} salió de la sala`); }, GRACE);
+      this.pendingLeave.set(c.key, { t, name, id }); this.broadcast({ type: 'lost', id, name, secs: GRACE / 1000 });
+      this.sys(`${c.name} perdió la conexión (tiene ${GRACE / 1000} s para volver)`);
+    }
+    log(`- ${c.name} salió de ${this.code} (${this.clients.size}/${this.W.max})`);
+    if (!this.clients.size) { this.emptySince = Date.now(); this.dirty = true; this.save(true); }
+    this.pickHost(); this.sendRoom();
+  }
+  playerList(except) { return [...this.clients.values()].filter((c) => c !== except).map((c) => ({ id: c.id, name: c.name, s: c.state })); }
+  /* --- Hora y clima --- */
+  tick(dt) {
+    const W = this.W, now = Date.now();
+    for (const [did, d] of this.drops) { if (now - d.t < DROP_LIFE) break; this.drops.delete(did); this.broadcast({ type: 'picked', did, by: 0 }); }
+    if (!this.clients.size) return;                    // el mundo se detiene sin jugadores
+    W.time += dt / DAY_LENGTH; if (W.time >= 1) { W.time -= 1; W.days++; }
+    W.weatherT -= dt; this.dirty = true;
+    if (W.weatherT <= 0) {
+      if (W.weather === 'clear') { const r = Math.random(); W.weather = r < 0.6 ? 'rain' : r < 0.8 ? 'storm' : 'fog'; W.weatherT = 120 + Math.random() * 240; }
+      else { W.weather = 'clear'; W.weatherT = 420 + Math.random() * 900; }
+      this.broadcast({ type: 'weather', w: W.weather });
+    }
+    if ((this.timeT += dt) >= 4) { this.timeT = 0; this.broadcast({ type: 'time', t: W.time, d: W.days }); }
+    // 4.9: latencias, misiones y eventos de grupo
+    if ((this.pingT += dt) >= 3) { this.pingT = 0; this.broadcast({ type: 'pings', l: [...this.clients.values()].map((c) => [c.id, c.lat | 0, c.state ? c.state.hp : 20]) }); }
+    if (this.coopDirty && (this.coopT += dt) >= 0.5) { this.coopT = 0; this.coopDirty = false; this.broadcast(this.coopMsg()); if (this.gev) this.broadcast(this.gevMsg()); }
+    if (!W.coop && this.coopNext && Date.now() > this.coopNext) { this.coopNext = 0; this.newCoop(); }
+    if (this.gev && Date.now() > this.gev.end) this.finish('gev', false);
+    if (!this.gev && this.clients.size >= 2 && Date.now() > this.gevNext) this.startGev();
+  }
+}
+const roomFile = (code) => (code === DEFAULT_CODE ? path.join(cfg.data, 'world.json') : path.join(roomsDir, code + '.json'));
+function newCode() {
+  for (;;) { let c = ''; for (let i = 0; i < 6; i++) c += CODE_CHARS[crypto.randomInt(CODE_CHARS.length)]; if (!index.has(c) && c !== DEFAULT_CODE) return c; }
+}
+// Devuelve la sala cargada (o la carga del disco); null si no existe
+function getRoom(code) {
+  code = cleanCode(code); if (!code) return null;
+  let r = rooms.get(code); if (r) return r;
+  if (!index.has(code)) return null;
+  r = new Room(code, roomFile(code));
+  if (!r.load()) return null;
+  rooms.set(code, r); r.updateIndex();
+  return r;
+}
+function scanRooms() {
+  try {
+    for (const f of fs.readdirSync(roomsDir)) {
+      const m = /^([A-Z0-9]{4,8})\.json$/.exec(f); if (!m) continue;
+      try { const d = JSON.parse(fs.readFileSync(path.join(roomsDir, f), 'utf8')); index.set(m[1], { name: String(d.name || 'Sala').slice(0, 32), owner: d.owner || null, priv: !!d.priv, locked: !!d.pass, max: d.max | 0 || 8, mode: d.mode, pvp: d.pvp !== false, build: d.build || 'all' }); }
+      catch (e) { log(`Sala ${m[1]} ilegible: ${e.message}`); }
+    }
+  } catch (e) { if (e.code !== 'ENOENT') log('No se pudo leer la carpeta de salas:', e.message); }
+}
+function setupDefaultRoom() {
+  if (!cfg.lobby) return;
+  const r = new Room(DEFAULT_CODE, roomFile(DEFAULT_CODE));
+  if (r.load()) log(`Sala ${DEFAULT_CODE} cargada: semilla ${r.W.seed}, modo ${r.W.mode}, ${r.countEdits()} bloques modificados, ${Object.keys(r.W.players).length} jugadores guardados`);
+  else { r.W.seed = seedFrom(cfg.seed); r.W.mode = cfg.mode; r.dirty = true; log(`Sala ${DEFAULT_CODE} nueva: semilla ${r.W.seed}, modo ${r.W.mode}`); }
+  // la sala pública no tiene dueño: la configura el servidor
+  Object.assign(r.W, { name: 'Mundo principal', owner: null, max: cfg.max, pvp: cfg.pvp, cheats: cfg.cheats, priv: false, pass: '' });
+  rooms.set(DEFAULT_CODE, r); r.updateIndex();
+}
+function publicRooms() {
+  const out = [];
+  for (const [code, x] of index) {
+    if (x.priv) continue;
+    const r = rooms.get(code);
+    out.push({ code, name: x.name, players: r ? r.clients.size : 0, max: x.max, mode: x.mode, pvp: x.pvp, build: x.build, locked: x.locked, def: code === DEFAULT_CODE });
+  }
+  return out.sort((a, b) => (b.def - a.def) || (b.players - a.players) || a.name.localeCompare(b.name)).slice(0, 50);
+}
+
+/* ---------- WebSocket mínimo (RFC 6455, sin extensiones) ---------- */
+const clients = new Map();        // id → Client (todos los conectados, estén o no en una sala)
+let nextId = 1;
+class Client {
+  constructor(socket, ip) {
+    this.socket = socket; this.ip = ip; this.id = null; this.name = null; this.key = null; this.room = null;
+    this.buf = Buffer.alloc(0); this.frag = null; this.alive = true; this.closed = false;
+    this.state = null; this.msgs = 0; this.joined = Date.now();
+    socket.on('data', (d) => this.onData(d));
+    socket.on('close', () => this.onClose());
+    socket.on('error', () => this.onClose());
+  }
+  onData(d) {
+    this.buf = this.buf.length ? Buffer.concat([this.buf, d]) : d;
+    while (!this.closed) {
+      const b = this.buf; if (b.length < 2) return;
+      const fin = b[0] & 0x80, op = b[0] & 0x0f, masked = b[1] & 0x80; let len = b[1] & 0x7f, off = 2;
+      if (len === 126) { if (b.length < 4) return; len = b.readUInt16BE(2); off = 4; }
+      else if (len === 127) { if (b.length < 10) return; const hi = b.readUInt32BE(2); len = b.readUInt32BE(6); off = 10; if (hi) return this.close(1009, 'mensaje demasiado grande'); }
+      if (!masked) return this.close(1002, 'trama sin máscara');
+      if (len > MAX_MSG) return this.close(1009, 'mensaje demasiado grande');
+      if (b.length < off + 4 + len) return;
+      const mask = b.subarray(off, off + 4), payload = Buffer.from(b.subarray(off + 4, off + 4 + len));
+      for (let i = 0; i < len; i++) payload[i] ^= mask[i & 3];
+      this.buf = b.subarray(off + 4 + len);
+      if (op === 8) return this.close(1000);
+      if (op === 9) { this.frame(10, payload); continue; }
+      if (op === 10) { this.alive = true; continue; }
+      if (op === 2) return this.close(1003, 'solo texto');
+      if (op === 1 || op === 0) {
+        if (op === 1) this.frag = []; else if (!this.frag) return this.close(1002, 'fragmento inesperado');
+        this.frag.push(payload);
+        if (this.frag.reduce((n, p) => n + p.length, 0) > MAX_MSG) return this.close(1009, 'mensaje demasiado grande');
+        if (fin) { const text = Buffer.concat(this.frag).toString('utf8'); this.frag = null; this.onText(text); }
+      }
+    }
+  }
+  frame(op, payload) {
+    if (this.closed || this.socket.destroyed) return;
+    const len = payload.length;
+    let head;
+    if (len < 126) head = Buffer.from([0x80 | op, len]);
+    else if (len < 65536) { head = Buffer.alloc(4); head[0] = 0x80 | op; head[1] = 126; head.writeUInt16BE(len, 2); }
+    else { head = Buffer.alloc(10); head[0] = 0x80 | op; head[1] = 127; head.writeUInt32BE(0, 2); head.writeUInt32BE(len, 6); }
+    this.socket.write(head); this.socket.write(payload);
+    if (this.socket.writableLength > 8 * 1024 * 1024) this.close(1008, 'conexión demasiado lenta');
+  }
+  send(msg) { this.frame(1, Buffer.from(typeof msg === 'string' ? msg : JSON.stringify(msg))); }
+  close(code = 1000, reason = '') {
+    if (this.closed) return;
+    try { const r = Buffer.from(reason); const p = Buffer.alloc(2 + r.length); p.writeUInt16BE(code, 0); r.copy(p, 2); this.frame(8, p); } catch {}
+    this.closed = true;
+    try { this.socket.end(); } catch {}
+    setTimeout(() => { try { this.socket.destroy(); } catch {} }, 1000);
+    this.onClose();
+  }
+  kick(reason) { this.kicked = true; this.send({ type: 'kicked', reason }); this.close(1008, reason.slice(0, 100)); }
+  onClose() {
+    if (this.gone) return; this.gone = true; this.closed = true;
+    if (this.id != null && clients.get(this.id) === this) clients.delete(this.id);
+    if (this.room) this.room.remove(this);
+  }
+  onText(text) {
+    if (++this.msgs > 600) return this.kick('Demasiados mensajes por segundo');
+    let m; try { m = JSON.parse(text); } catch { return; }
+    if (!m || typeof m !== 'object' || typeof m.type !== 'string') return;
+    try { handle(this, m); } catch (e) { log('Error al procesar', m.type, 'de', this.name || this.ip, '-', e.message); }
+  }
+}
+
+/* ---------- Protocolo ---------- */
+const allPlayers = () => [...rooms.values()].reduce((n, r) => n + r.clients.size, 0);
+function sendLobby(c, error) { c.send({ type: 'lobby', server: cfg.name, cap: cfg.max, rooms: publicRooms(), canCreate: index.size < cfg.rooms, error: error || undefined }); }
+
+function handle(c, m) {
+  if (c.id == null) {                      // lo primero tiene que ser «hello»
+    if (m.type !== 'hello') return;
+    if (m.v !== PROTOCOL) return c.kick('La versión del juego no coincide con la del servidor. Recarga la página (y actualiza el servidor si es tuyo).');
+    if (cfg.password && m.pass !== cfg.password) return c.kick(m.pass ? 'Contraseña del servidor incorrecta' : 'Este servidor pide contraseña');
+    const token = String(m.token || ''); if (token.length < 8 || token.length > 80) return c.kick('Identificador de jugador no válido');
+    c.key = crypto.createHash('sha1').update(token).digest('hex').slice(0, 20);
+    for (const o of clients.values()) if (o.key === c.key) o.kick('Has entrado desde otra pestaña o dispositivo');
+    c.baseName = cleanName(m.name) || 'Jugador'; c.name = c.baseName; c.id = nextId++;
+    clients.set(c.id, c);
+    sendLobby(c);
+    return;
+  }
+  if (!c.room) {                           // en la recepción: elegir o crear sala
+    switch (m.type) {
+      case 'rooms': return sendLobby(c);
+      case 'join': {
+        const r = getRoom(m.code);
+        if (!r) return sendLobby(c, 'No existe ninguna sala con ese código');
+        if (r.W.banned.includes(c.key)) return sendLobby(c, 'El anfitrión te vetó en esa sala');
+        if (r.W.pass && m.pass !== r.W.pass && c.key !== r.W.owner) return sendLobby(c, m.pass ? 'Contraseña de la sala incorrecta' : 'Esa sala pide contraseña');
+        if (r.clients.size >= r.W.max && c.key !== r.W.owner) return sendLobby(c, `La sala está llena (${r.clients.size}/${r.W.max})`);
+        return r.add(c, !!m.resume);
+      }
+      case 'create': {
+        if (index.size >= cfg.rooms) return sendLobby(c, 'El servidor ya tiene el máximo de salas guardadas');
+        if ([...index.values()].filter((x) => x.owner === c.key).length >= OWNER_LIMIT) return sendLobby(c, `Ya eres anfitrión de ${OWNER_LIMIT} salas. Borra una para crear otra.`);
+        const code = newCode(), r = new Room(code, roomFile(code)), W = r.W;
+        Object.assign(W, { name: cleanText(m.name).slice(0, 32) || `Sala de ${c.baseName}`, owner: c.key, seed: seedFrom(m.seed), mode: m.mode === 'creative' ? 'creative' : 'survival',
+          max: isInt(m.max, 1, cfg.max) ? m.max : Math.min(8, cfg.max), pvp: m.pvp !== false, cheats: m.cheats !== false, build: BUILD.includes(m.build) ? m.build : 'all',
+          priv: !!m.priv, pass: String(m.pass || '').slice(0, 40) });
+        r.dirty = true; rooms.set(code, r); r.save(true);
+        log(`Sala ${code} creada por ${c.baseName}: «${W.name}», semilla ${W.seed}, ${W.mode}, máx. ${W.max}`);
+        return r.add(c, false);
+      }
+    }
+    return;
+  }
+  const R = c.room, W = R.W;
+  switch (m.type) {
+    case 'player': {
+      if (!Array.isArray(m.p) || m.p.length !== 3 || !m.p.every(Number.isFinite)) return;
+      c.state = { p: m.p.map((v) => Math.round(v * 100) / 100), yaw: num(m.yaw), pitch: num(m.pitch), anim: m.anim === 'walk' ? 'walk' : 'idle',
+        held: m.held | 0, hp: Math.max(0, Math.min(40, num(m.hp, 20))), cr: m.cr ? 1 : 0, sw: Math.max(0, Math.min(6, m.sw | 0)), lt: Math.max(0, Math.min(15, m.lt | 0)),
+        ...(typeof m.sk === 'string' && /^[\d.]{1,40}$/.test(m.sk) ? { sk: m.sk } : {}) };      // 5.2: aspecto del personaje
+      R.broadcast({ type: 'player', id: c.id, ...c.state }, c);
+      break;
+    }
+    case 'block': {
+      if (!isInt(m.x, -3e7, 3e7) || !isInt(m.z, -3e7, 3e7) || !isInt(m.y, 0, WY - 1) || !isInt(m.id, 0, 2047)) return;
+      if (!R.canBuild(c)) return c.send({ type: 'deny', x: m.x, y: m.y, z: m.z });     // el cliente deshace el cambio
+      if (!R.allowedAt(c, m.x, m.y, m.z)) return c.send({ type: 'deny', x: m.x, y: m.y, z: m.z, why: 'claim' });
+      { const lk = `${m.x},${m.y},${m.z}`; if (W.locks[lk] && m.id === 0) { delete W.locks[lk]; R.dirty = true; R.sendLocks(); } }       // al romper el cofre, el candado se va con él
+      const meta = isInt(m.meta, 0, 255) ? m.meta : 0, key = (m.x >> 4) + ',' + (m.z >> 4), i = (m.x & 15) | ((m.z & 15) << 4) | (m.y << 8);
+      let ed = R.edits.get(key); if (!ed) { ed = new Map(); R.edits.set(key, ed); }
+      ed.set(i, m.id < 256 ? m.id | (meta << 8) : 65536 + m.id + (meta << 12)); R.dirty = true;      // igual que packBlock() del cliente
+      R.broadcast({ type: 'block', x: m.x, y: m.y, z: m.z, id: m.id, meta }, c);
+      break;
+    }
+    case 'tile': {
+      if (typeof m.key !== 'string' || !/^-?\d{1,9},\d{1,3},-?\d{1,9}$/.test(m.key)) return;
+      if (!R.canBuild(c)) return c.send({ type: 'tile', key: m.key, d: W.tiles[m.key] ?? null });
+      { const [tx, ty, tz] = m.key.split(',').map(Number); if (!R.allowedAt(c, tx, ty, tz)) return c.send({ type: 'tile', key: m.key, d: W.tiles[m.key] ?? null, why: 'claim' }); }
+      if (m.d == null) delete W.tiles[m.key];
+      else { if (typeof m.d !== 'object' || JSON.stringify(m.d).length > 16384) return; W.tiles[m.key] = m.d; }
+      R.dirty = true;
+      R.broadcast({ type: 'tile', key: m.key, d: m.d ?? null }, c);
+      break;
+    }
+    case 'save': {
+      if (!m.d || typeof m.d !== 'object' || JSON.stringify(m.d).length > 200000) return;
+      W.players[c.key] = { ...(W.players[c.key] || {}), name: c.name, t: Date.now(), d: m.d }; R.dirty = true;
+      break;
+    }
+    case 'chat': {
+      const text = cleanText(m.text); if (!text) return;
+      if (text[0] === '/') return chatCommand(c, text.slice(1));
+      if (m.team) {                                      // chat de equipo
+        const tid = R.teamOf(c.key); if (!tid) return c.send({ type: 'sys', text: 'No estás en ningún equipo' });
+        for (const o of R.clients.values()) if (R.teamOf(o.key) === tid) o.send({ type: 'chat', id: c.id, name: c.name, text, team: 1 });
+        return;
+      }
+      log(`[${R.code}] <${c.name}> ${text}`);
+      R.broadcast({ type: 'chat', id: c.id, name: c.name, text });
+      break;
+    }
+    case 'sleep': {
+      W.time = 0.01; W.days++; W.weather = 'clear'; W.weatherT = 300 + Math.random() * 600; R.dirty = true;
+      R.broadcast({ type: 'time', t: W.time, d: W.days }); R.broadcast({ type: 'weather', w: W.weather });
+      R.sys(`${c.name} durmió: ya es de día`);
+      break;
+    }
+    case 'died': R.sys(`${c.name} murió${m.msg ? ': ' + cleanText(m.msg).slice(0, 80) : ''}`); break;
+    case 'ents': {                          // criaturas que simula este jugador → los demás las ven
+      if (!Array.isArray(m.l) || m.l.length > 80) return;
+      R.broadcast({ type: 'ents', id: c.id, l: m.l }, c);
+      break;
+    }
+    case 'ehit': case 'kill': case 'hit': { // mensajes dirigidos a un jugador concreto
+      const to = R.clients.get(m.to); if (!to || to === c) return;
+      if (m.type === 'hit' && (!W.pvp || R.sameTeam(c, to))) return;      // sin fuego amigo entre compañeros de equipo
+      if (m.type === 'hit') to.send({ type: 'hit', from: c.id, name: c.name, dmg: Math.max(0, Math.min(40, num(m.dmg, 1))), x: num(m.x), z: num(m.z) });
+      else if (m.type === 'ehit') to.send({ type: 'ehit', from: c.id, nid: m.nid | 0, dmg: Math.max(0, Math.min(200, num(m.dmg, 1))), x: num(m.x), z: num(m.z) });
+      else to.send({ type: 'kill', from: c.id, k: String(m.k).slice(0, 24), p: Array.isArray(m.p) ? m.p.slice(0, 3).map((v) => num(v)) : [0, 0, 0], fire: m.fire ? 1 : 0 });
+      break;
+    }
+    case 'drop': {                          // un objeto cae al suelo: lo ven todos
+      const did = String(m.did);
+      if (did.length > 24 || !did.startsWith(c.id + ':') || R.drops.has(did)) return;
+      if (!Array.isArray(m.s) || m.s.length < 2 || m.s.length > 4 || !isInt(m.s[0], 1, 65535) || !isInt(m.s[1], 1, 999) || JSON.stringify(m.s).length > 400) return;
+      if (!Array.isArray(m.p) || m.p.length !== 3 || !m.p.every(Number.isFinite)) return;
+      const v = Array.isArray(m.v) && m.v.length === 3 && m.v.every(Number.isFinite) ? m.v : [0, 0, 0];
+      R.drops.set(did, { s: m.s, p: m.p, t: Date.now() });
+      if (R.drops.size > MAX_DROPS) { const old = R.drops.keys().next().value; R.drops.delete(old); R.broadcast({ type: 'picked', did: old, by: 0 }); }
+      R.broadcast({ type: 'drop', did, s: m.s, p: m.p, v }, c);
+      break;
+    }
+    case 'dmove': {                         // dónde quedó en reposo (para quien llegue después)
+      const d = R.drops.get(String(m.did));
+      if (!d || !Array.isArray(m.p) || m.p.length !== 3 || !m.p.every(Number.isFinite)) return;
+      d.p = m.p; R.broadcast({ type: 'dmove', did: String(m.did), p: m.p }, c);
+      break;
+    }
+    case 'pickup': {                        // el primero que lo pide se lo lleva
+      const did = String(m.did);
+      if (!R.drops.delete(did)) return;
+      R.broadcast({ type: 'picked', did, by: c.id });
+      break;
+    }
+    case 'bstart': case 'bstate': case 'bdead': case 'bleft': {   // jefes: uno solo para todos, lo simula quien lo despertó
+      if (typeof m.plan !== 'string' && typeof m.plan !== 'number') return;
+      const key = String(m.plan).slice(0, 48), cur = R.activeBoss.get(key);
+      if (m.type === 'bstart') {
+        if (W.bosses[key]) return c.send({ type: 'bdone', plan: m.plan });
+        if (cur && cur.owner !== c.id) return c.send({ type: 'bdeny', plan: m.plan });
+        R.activeBoss.set(key, { owner: c.id, plan: m.plan, k: String(m.k).slice(0, 24) });
+        return;
+      }
+      if (!cur || cur.owner !== c.id) return;
+      if (m.type === 'bstate') {
+        if (!Array.isArray(m.p) || m.p.length !== 3 || !m.p.every(Number.isFinite)) return;
+        R.broadcast({ type: 'bstate', id: c.id, plan: m.plan, k: cur.k, nid: m.nid | 0, p: m.p, yaw: num(m.yaw), hp: num(m.hp), ph: m.ph | 0, st: String(m.st || '').slice(0, 16) }, c);
+      } else if (m.type === 'bdead') {
+        R.activeBoss.delete(key); W.bosses[key] = 'done'; R.dirty = true;
+        R.broadcast({ type: 'bdead', plan: m.plan, k: cur.k, p: Array.isArray(m.p) ? m.p.slice(0, 3).map((v) => num(v)) : [0, 0, 0], name: c.name }, c);
+        log(`[${R.code}] ${c.name} derrotó al jefe ${cur.k}`);
+      } else { R.activeBoss.delete(key); R.broadcast({ type: 'bleft', plan: m.plan }, c); }
+      break;
+    }
+    case 'admin': return admin(c, m);
+    case 'lat': c.lat = Math.max(0, Math.min(9999, m.ms | 0)); break;
+    case 'bye': c.byeSent = true; break;
+    case 'prog': {                                       // misiones cooperativas y eventos (como mucho un aviso por tipo cada 0,8 s)
+      if (!KINDS.has(m.k)) return;
+      const now = Date.now(); c.progT = c.progT || {}; if (now - (c.progT[m.k] || 0) < 800) return; c.progT[m.k] = now;
+      R.progress(c, m.k, Math.max(0, Math.min(50, m.n | 0))); break;
+    }
+    case 'team': return teamMsg(c, m);
+    case 'tchest': return teamChest(c, m);
+    case 'trade': return tradeMsg(c, m);
+    case 'claim': return claimMsg(c, m);
+    case 'lock': {
+      if (!isInt(m.x, -3e7, 3e7) || !isInt(m.z, -3e7, 3e7) || !isInt(m.y, 0, WY - 1)) return;
+      const k = `${m.x},${m.y},${m.z}`;
+      if (m.act === 'set') { if (W.locks[k] || !R.canBuild(c) || !R.allowedAt(c, m.x, m.y, m.z)) return c.send({ type: 'sys', text: 'No puedes ponerle candado a ese cofre' }); W.locks[k] = c.key; }
+      else if (m.act === 'del') { if (W.locks[k] !== c.key && !R.isHost(c)) return; delete W.locks[k]; }
+      else return;
+      R.dirty = true; R.sendLocks(); break;
+    }
+    case 'online': {                                     // jugadores del servidor que no están en esta sala (para invitar)
+      const l = [...clients.values()].filter((o) => o.room !== R && o.baseName).slice(0, 40).map((o) => ({ id: o.id, name: o.name || o.baseName, where: o.room ? (o.room.W.priv ? 'en otra sala' : `en «${o.room.W.name}»`) : 'en la recepción' }));
+      c.send({ type: 'online', l }); break;
+    }
+    case 'invite': {
+      const to = clients.get(m.to); if (!to || to === c || to.room === R) return;
+      const now = Date.now(); c.invT = c.invT || {}; if (now - (c.invT[to.id] || 0) < 15000) return c.send({ type: 'sys', text: 'Ya le enviaste una invitación hace poco' });
+      c.invT[to.id] = now;
+      to.send({ type: 'invite', from: c.name || c.baseName, code: R.code, room: W.name, locked: !!W.pass, pass: W.pass && R.isHost(c) ? W.pass : '' });
+      c.send({ type: 'sys', text: `Invitación enviada a ${to.name || to.baseName}` });
+      break;
+    }
+    case 'ping': c.send({ type: 'pong', t: m.t }); break;
+  }
+}
+// Acciones del anfitrión (o del dueño de la sala)
+function admin(c, m) {
+  const R = c.room, W = R.W, tell = (text) => c.send({ type: 'sys', text });
+  const isOwner = W.owner && c.key === W.owner;
+  if (!R.isHost(c)) return tell('Solo el anfitrión puede hacer eso');
+  const t = m.id != null ? R.clients.get(m.id) : null;
+  switch (m.act) {
+    case 'set': {
+      const before = JSON.stringify(R.info());
+      if (isInt(m.max, 1, cfg.max)) W.max = m.max;
+      if (typeof m.pvp === 'boolean') W.pvp = m.pvp;
+      if (typeof m.cheats === 'boolean') W.cheats = m.cheats;
+      if (BUILD.includes(m.build)) W.build = m.build;
+      if (!R.isDefault) {                // la sala pública la configura el servidor
+        if (typeof m.priv === 'boolean') W.priv = m.priv;
+        if (typeof m.name === 'string' && cleanText(m.name)) W.name = cleanText(m.name).slice(0, 32);
+        if (typeof m.pass === 'string') W.pass = m.pass.slice(0, 40);
+      }
+      R.dirty = true; R.updateIndex();
+      if (JSON.stringify(R.info()) !== before) { R.sys(`${c.name} cambió la configuración de la sala`); R.sendRoom(); }
+      return;
+    }
+    case 'trust': case 'untrust': {
+      if (!t || t === c) return;
+      W.trusted = W.trusted.filter((k) => k !== t.key); if (m.act === 'trust') W.trusted.push(t.key);
+      R.dirty = true; R.sys(m.act === 'trust' ? `${t.name} ahora es de confianza` : `${t.name} ya no es de confianza`); R.sendRoom();
+      return;
+    }
+    case 'kick': case 'ban': {
+      if (!t || t === c) return;
+      if (t.key === W.owner) return tell('No puedes expulsar al dueño de la sala');
+      if (m.act === 'ban') { W.banned.push(t.key); W.trusted = W.trusted.filter((k) => k !== t.key); R.dirty = true; }
+      R.sys(`${c.name} ${m.act === 'ban' ? 'vetó' : 'expulsó'} a ${t.name}`, t);
+      t.kick(m.act === 'ban' ? 'El anfitrión te vetó en esta sala' : 'El anfitrión te expulsó de la sala');
+      return;
+    }
+    case 'host': {                       // pasar la sala a otro jugador
+      if (!t || t === c) return;
+      if (R.isDefault) return tell('La sala pública no tiene dueño: el anfitrión es quien lleva más tiempo dentro');
+      if (W.owner && !isOwner) return tell('Solo el dueño de la sala puede cederla');
+      W.owner = t.key; W.trusted = W.trusted.filter((k) => k !== t.key); if (isOwner) W.trusted.push(c.key);
+      R.dirty = true; R.updateIndex(); R.pickHost(); R.sendRoom();
+      return;
+    }
+    case 'unban': W.banned = []; R.dirty = true; tell('Se levantaron todos los vetos de la sala'); return;
+    case 'allow': case 'deny': case 'resetperm': {       // permiso para construir de un jugador concreto (4.9)
+      if (!t || t === c) return;
+      if (m.act === 'resetperm') delete W.perm[t.key]; else W.perm[t.key] = m.act === 'allow';
+      R.dirty = true; R.sys(m.act === 'allow' ? `${t.name} puede construir` : m.act === 'deny' ? `${t.name} ya no puede construir` : `${t.name} vuelve al permiso general de la sala`); R.sendRoom();
+      return;
+    }
+    case 'event': if (!R.startGev()) tell('Ya hay un evento de grupo en marcha'); return;
+    case 'delete': {
+      if (R.isDefault || !isOwner) return tell('Solo el dueño puede borrar la sala');
+      for (const o of [...R.clients.values()]) if (o !== c) o.kick('El anfitrión cerró la sala');
+      deleteRoom(R); c.kick('Borraste la sala');
+      return;
+    }
+  }
+}
+/* ---------- 4.9: equipos ---------- */
+function teamMsg(c, m) {
+  const R = c.room, W = R.W, tell = (text) => c.send({ type: 'sys', text }), mine = R.teamOf(c.key), T = mine && W.teams[mine];
+  switch (m.act) {
+    case 'create': {
+      if (mine) return tell('Ya estás en un equipo: sal de él para crear otro');
+      const name = cleanText(m.name).slice(0, 20); if (!name) return tell('Ponle un nombre al equipo');
+      if (Object.values(W.teams).some((t) => t.name.toLowerCase() === name.toLowerCase())) return tell('Ya hay un equipo con ese nombre');
+      if (Object.keys(W.teams).length >= 16) return tell('La sala ya tiene demasiados equipos');
+      const id = 't' + Date.now().toString(36), color = TEAM_COLORS.includes(m.color) ? m.color : TEAM_COLORS[Object.keys(W.teams).length % TEAM_COLORS.length];
+      W.teams[id] = { name, color, owner: c.key, members: [c.key], inv: [] }; R.dirty = true;
+      R.sys(`${c.name} fundó el equipo «${name}»`); break;
+    }
+    case 'invite': {
+      if (!T) return tell('No estás en ningún equipo');
+      const to = R.clients.get(m.id); if (!to || to === c) return;
+      if (R.teamOf(to.key)) return tell(`${to.name} ya está en un equipo`);
+      R.teamInv.set(to.key, mine); to.send({ type: 'teamInvite', team: mine, name: T.name, color: T.color, from: c.name }); tell(`Invitaste a ${to.name} al equipo «${T.name}»`);
+      return;
+    }
+    case 'accept': {
+      const tid = R.teamInv.get(c.key); if (!tid || tid !== m.team || !W.teams[tid]) return;
+      if (mine) return tell('Ya estás en un equipo');
+      R.teamInv.delete(c.key); W.teams[tid].members.push(c.key); R.dirty = true; R.sys(`${c.name} se unió al equipo «${W.teams[tid].name}»`); break;
+    }
+    case 'decline': {
+      const tid = R.teamInv.get(c.key); R.teamInv.delete(c.key);
+      const T2 = tid && W.teams[tid]; if (T2) for (const o of R.clients.values()) if (o.key === T2.owner) o.send({ type: 'sys', text: `${c.name} rechazó unirse a «${T2.name}»` });
+      return;
+    }
+    case 'leave': {
+      if (!T) return;
+      T.members = T.members.filter((k) => k !== c.key); if (R.tchestHold.get(mine) === c.id) R.tchestHold.delete(mine);
+      if (!T.members.length) {
+        // lo que quedaba en el cofre del equipo no se pierde: vuelve a quien lo deja último
+        const left = T.inv.filter(Boolean); if (left.length) c.send({ type: 'tchest', act: 'refund', inv: left });
+        delete W.teams[mine]; R.sys(`El equipo «${T.name}» se disolvió`);
+      }
+      else { if (T.owner === c.key) T.owner = T.members[0]; R.sys(`${c.name} dejó el equipo «${T.name}»`); }
+      R.dirty = true; break;
+    }
+    case 'kick': {
+      if (!T || T.owner !== c.key) return tell('Solo el líder del equipo puede expulsar');
+      const to = R.clients.get(m.id), key = to ? to.key : null; if (!key || key === c.key || !T.members.includes(key)) return;
+      T.members = T.members.filter((k) => k !== key); R.dirty = true; R.sys(`${to.name} ya no está en el equipo «${T.name}»`); break;
+    }
+    default: return;
+  }
+  R.sendRoom(); R.sendClaims();
+}
+// Cofre de equipo: lo comparten todos los miembros. Solo un jugador a la vez puede tenerlo
+// abierto (los demás ven quién lo está usando): así nadie duplica ni pierde objetos.
+function teamChest(c, m) {
+  const R = c.room, W = R.W, tid = R.teamOf(c.key);
+  if (!tid) return c.send({ type: 'tchest', act: 'none' });
+  const T = W.teams[tid], hold = R.tchestHold.get(tid), holder = hold != null ? R.clients.get(hold) : null;
+  if (m.act === 'open') {
+    if (holder && holder !== c) return c.send({ type: 'tchest', act: 'busy', name: holder.name });
+    R.tchestHold.set(tid, c.id);
+    return c.send({ type: 'tchest', act: 'all', inv: Array.from({ length: TEAM_SLOTS }, (_, i) => T.inv[i] ?? null), name: T.name });
+  }
+  if (holder !== c) return;
+  if (m.act === 'save' || m.act === 'close') {
+    if (Array.isArray(m.inv) && m.inv.length <= TEAM_SLOTS && m.inv.every(validStack)) { T.inv = m.inv.map((x) => x ?? null); R.dirty = true; }
+    if (m.act === 'close') R.tchestHold.delete(tid);
+  }
+}
+/* ---------- 4.9: comercio entre jugadores ----------
+   Cada jugador pone en la mesa hasta 9 pilas (salen de su inventario mientras dura el trato).
+   Cualquier cambio quita las dos confirmaciones; cuando los dos confirman, el servidor cierra
+   el trato y le dice a cada uno qué recibe. */
+function tradeMsg(c, m) {
+  const R = c.room, tell = (text) => c.send({ type: 'sys', text });
+  const near = (a, b) => a.state && b.state && Math.hypot(a.state.p[0] - b.state.p[0], a.state.p[2] - b.state.p[2]) <= 16;
+  const busy = (o) => [...R.trades.values()].some((t) => t.a === o.id || t.b === o.id);
+  switch (m.act) {
+    case 'req': {
+      const to = R.clients.get(m.to); if (!to || to === c) return;
+      if (!near(c, to)) return tell(`${to.name} está demasiado lejos para comerciar (acércate a menos de 16 bloques)`);
+      if (busy(c) || busy(to)) return tell('Uno de los dos ya está comerciando');
+      c.tradeReq = to.id; to.send({ type: 'trade', act: 'req', from: c.id, name: c.name }); tell(`Le propusiste un trato a ${to.name}`);
+      return;
+    }
+    case 'accept': {
+      const from = R.clients.get(m.from); if (!from || from.tradeReq !== c.id) return;
+      from.tradeReq = null;
+      if (!near(c, from)) return tell('Ya está demasiado lejos para comerciar');
+      if (busy(c) || busy(from)) return tell('Uno de los dos ya está comerciando');
+      const id = 'x' + Date.now().toString(36) + c.id;
+      R.trades.set(id, { a: from.id, b: c.id, offer: { a: [], b: [] }, ready: { a: false, b: false } });
+      from.send({ type: 'trade', act: 'open', id, with: c.id, name: c.name }); c.send({ type: 'trade', act: 'open', id, with: from.id, name: from.name });
+      return;
+    }
+    case 'decline': { const from = R.clients.get(m.from); if (from && from.tradeReq === c.id) { from.tradeReq = null; from.send({ type: 'trade', act: 'declined', name: c.name }); } return; }
+  }
+  const T = R.trades.get(m.id); if (!T || (T.a !== c.id && T.b !== c.id)) return;
+  const side = T.a === c.id ? 'a' : 'b', other = side === 'a' ? 'b' : 'a', partner = R.clients.get(T[other]);
+  const sendReady = () => { for (const o of [c, partner]) o?.send({ type: 'trade', act: 'ready', id: m.id, me: T.ready[o === c ? side : other], them: T.ready[o === c ? other : side] }); };
+  if (m.act === 'offer') {
+    if (!Array.isArray(m.items) || m.items.length > 9 || !m.items.every(validStack)) return;
+    T.offer[side] = m.items.map((s) => s ?? null); T.ready.a = T.ready.b = false;          // cualquier cambio obliga a confirmar de nuevo
+    partner?.send({ type: 'trade', act: 'offer', id: m.id, items: T.offer[side] });
+    sendReady();
+  } else if (m.act === 'ready') {
+    T.ready[side] = !!m.v; sendReady();
+    if (T.ready.a && T.ready.b) {
+      R.trades.delete(m.id);
+      const A = R.clients.get(T.a), B = R.clients.get(T.b);
+      A?.send({ type: 'trade', act: 'done', id: m.id, give: T.offer.b, gave: T.offer.a }); B?.send({ type: 'trade', act: 'done', id: m.id, give: T.offer.a, gave: T.offer.b });
+      log(`[${R.code}] Comercio entre ${A?.name} y ${B?.name}`);
+    }
+  } else if (m.act === 'cancel') {
+    R.trades.delete(m.id); partner?.send({ type: 'trade', act: 'cancel', id: m.id, why: `${c.name} canceló el trato` });
+  }
+}
+/* ---------- 4.9: terrenos protegidos ---------- */
+function claimMsg(c, m) {
+  const R = c.room, W = R.W, tell = (text) => c.send({ type: 'sys', text });
+  if (m.act === 'add') {
+    if (!isInt(m.x, -3e7, 3e7) || !isInt(m.z, -3e7, 3e7) || !CLAIM_SIZES.includes(m.r)) return;
+    if (!R.canBuild(c)) return tell('No tienes permiso para construir en esta sala');
+    if (W.claims.filter((cl) => cl.owner === c.key).length >= CLAIMS_PER_PLAYER) return tell(`Ya tienes ${CLAIMS_PER_PLAYER} terrenos. Quita uno para proteger otro.`);
+    const clash = W.claims.find((cl) => cl.owner !== c.key && Math.abs(cl.x - m.x) <= cl.r + m.r && Math.abs(cl.z - m.z) <= cl.r + m.r);
+    if (clash) return tell(`Se superpone con el terreno «${clash.name}» de ${W.names[clash.owner] || 'otro jugador'}`);
+    const cl = { id: 'c' + Date.now().toString(36), owner: c.key, name: cleanText(m.name).slice(0, 24) || `Terreno de ${c.name}`, x: m.x, z: m.z, r: m.r, friends: [] };
+    W.claims.push(cl); R.dirty = true; R.sys(`${c.name} protegió el terreno «${cl.name}» (${cl.r * 2 + 1}×${cl.r * 2 + 1})`);
+  } else if (m.act === 'del') {
+    const i = W.claims.findIndex((cl) => cl.id === m.id && (cl.owner === c.key || R.isHost(c))); if (i < 0) return;
+    const cl = W.claims.splice(i, 1)[0]; R.dirty = true; R.sys(`Se quitó la protección del terreno «${cl.name}»`);
+  } else if (m.act === 'friend') {
+    const cl = W.claims.find((x) => x.id === m.id && x.owner === c.key), to = R.clients.get(m.who); if (!cl || !to || to === c) return;
+    cl.friends = cl.friends.filter((k) => k !== to.key); if (m.on) cl.friends.push(to.key);
+    R.dirty = true; tell(m.on ? `${to.name} puede construir en «${cl.name}»` : `${to.name} ya no puede construir en «${cl.name}»`);
+    to.send({ type: 'sys', text: m.on ? `${c.name} te dio permiso para construir en su terreno «${cl.name}»` : `${c.name} te quitó el permiso de su terreno «${cl.name}»` });
+  } else return;
+  R.sendClaims();
+}
+function deleteRoom(R) {
+  rooms.delete(R.code); index.delete(R.code);
+  for (const f of [R.file, R.file + '.bak']) try { fs.unlinkSync(f); } catch {}
+  log(`Sala ${R.code} borrada`);
+}
+function chatCommand(c, line) {
+  const R = c.room, W = R.W, [cmd, ...args] = line.split(/\s+/), tell = (text) => c.send({ type: 'sys', text }), arg = (args[0] || '').toLowerCase();
+  const needCheat = () => { if (R.canCheat(c)) return false; tell(W.cheats ? 'Solo el anfitrión y los jugadores de confianza pueden usar ese comando' : 'Los trucos están desactivados en esta sala'); return true; };
+  switch (cmd.toLowerCase()) {
+    case 'list': case 'jugadores': tell(`En la sala (${R.clients.size}/${W.max}): ${[...R.clients.values()].map((o) => o.name + (R.isHost(o) ? ' ★' : '')).join(', ')}`); break;
+    case 'seed': case 'semilla': tell(`Semilla del mundo: ${W.seed}`); break;
+    case 'code': case 'codigo': case 'código': case 'sala': tell(`Sala «${W.name}» · código de invitación: ${R.code}`); break;
+    case 'time': case 'tiempo': {
+      if (needCheat()) return;
+      const t = arg === 'day' || arg === 'dia' || arg === 'día' ? 0.1 : arg === 'night' || arg === 'noche' ? 0.6 : parseFloat(arg);
+      if (!(t >= 0 && t < 1)) return tell('Uso: /tiempo dia | noche | 0..1');
+      W.time = t; R.dirty = true; R.broadcast({ type: 'time', t: W.time, d: W.days }); R.sys(`${c.name} cambió la hora`); break;
+    }
+    case 'weather': case 'clima': {
+      if (needCheat()) return;
+      const map = { despejado: 'clear', lluvia: 'rain', tormenta: 'storm', niebla: 'fog' }, w = map[arg] || arg;
+      if (!WEATHERS.includes(w)) return tell('Uso: /clima despejado | lluvia | tormenta | niebla');
+      W.weather = w; W.weatherT = 600; R.dirty = true; R.broadcast({ type: 'weather', w }); R.sys(`${c.name} cambió el clima`); break;
+    }
+    case 'kick': case 'expulsar': {
+      const t = [...R.clients.values()].find((o) => o.name.toLowerCase() === args.join(' ').toLowerCase());
+      if (!t) return tell('No hay nadie con ese nombre en la sala');
+      return admin(c, { act: 'kick', id: t.id });
+    }
+    case 'e': case 'equipo': { const text = cleanText(args.join(' ')); if (text) handle(c, { type: 'chat', text, team: true }); break; }
+    case 'evento': if (!R.isHost(c)) return tell('Solo el anfitrión puede empezar un evento de grupo'); if (!R.startGev()) tell('Ya hay un evento de grupo en marcha'); break;
+    case 'help': case 'ayuda': tell('Comandos de la sala: /list, /codigo, /semilla, /e <mensaje> (chat de equipo)' + (W.cheats ? ', /tiempo, /clima (anfitrión y confianza)' : '') + ', /expulsar <nombre>, /evento (anfitrión)'); break;
+    default: tell(`Comando desconocido: /${cmd}. Escribe /help`);
+  }
+}
+
+/* ---------- Tareas periódicas ---------- */
+let lastTick = Date.now();
+setInterval(() => {
+  const now = Date.now(), dt = Math.min(5, (now - lastTick) / 1000); lastTick = now;
+  for (const c of clients.values()) c.msgs = 0;
+  for (const r of rooms.values()) {
+    r.tick(dt);
+    if (!r.clients.size && !r.isDefault && r.emptySince && now - r.emptySince > UNLOAD_AFTER) { r.save(true); rooms.delete(r.code); }   // libera memoria
+  }
+}, 1000);
+// Latido: detecta conexiones muertas y mantiene vivos los proxies
+setInterval(() => { for (const c of clients.values()) { if (!c.alive) { c.close(1001, 'sin respuesta'); continue; } c.alive = false; c.frame(9, Buffer.alloc(0)); } }, 25000);
+setInterval(() => { for (const r of rooms.values()) r.save(true); }, SAVE_EVERY);
+
+/* ---------- HTTP: sirve el juego y el estado ---------- */
+function findGame() {
+  const list = [cfg.game, path.join(__dirname, 'index.html'), path.join(__dirname, '..', 'index.html'), path.join(process.cwd(), 'index.html')].filter(Boolean);
+  return list.find((f) => { try { return fs.statSync(f).isFile(); } catch { return false; } });
+}
+const server = http.createServer((req, res) => {
+  const url = (req.url || '/').split('?')[0];
+  if (url === '/status' || url === '/healthz') {
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store' });
+    return res.end(JSON.stringify({ linkcraft: PROTOCOL, minicraft: PROTOCOL, name: cfg.name, players: allPlayers(), max: cfg.max, rooms: index.size, password: !!cfg.password, public: publicRooms() }));
+  }
+  if (url === '/' || url === '/index.html') {
+    const f = findGame();
+    if (f) { res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' }); return fs.createReadStream(f).pipe(res); }
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    return res.end('<meta charset="utf-8"><body style="font-family:sans-serif;max-width:560px;margin:40px auto"><h1>Servidor de LinkCraft en marcha</h1><p>No se encontró <code>index.html</code> junto al servidor. Copia el archivo del juego a esta carpeta o usa <code>--game=ruta/index.html</code>. Mientras tanto puedes conectarte desde el juego con la dirección de este servidor.</p>');
+  }
+  res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); res.end('No encontrado');
+});
+server.on('upgrade', (req, socket) => {
+  const key = req.headers['sec-websocket-key'];
+  if (!key || String(req.headers.upgrade).toLowerCase() !== 'websocket') { socket.destroy(); return; }
+  const accept = crypto.createHash('sha1').update(key + '258EAFA5-E914-47DA-95CA-C5AB0DC85B11').digest('base64');
+  socket.write('HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: ' + accept + '\r\n\r\n');
+  socket.setNoDelay(true); socket.setKeepAlive(true, 30000);
+  const ip = String(req.headers['x-forwarded-for'] || socket.remoteAddress || '?').split(',')[0].trim();
+  new Client(socket, ip);
+});
+
+/* ---------- Consola del servidor ---------- */
+function consoleCommand(line) {
+  const [cmd, ...rest] = line.trim().split(/\s+/);
+  // time/weather aceptan un código de sala opcional delante
+  const pick = () => { const r = rest.length > 1 ? getRoom(rest[0]) : rooms.get(DEFAULT_CODE) || [...rooms.values()][0]; return [r, rest.length > 1 ? rest.slice(1).join(' ') : rest.join(' ')]; };
+  switch ((cmd || '').toLowerCase()) {
+    case '': break;
+    case 'help': console.log('Comandos: rooms · list · say <texto> · kick <nombre> · time [CÓDIGO] <day|night|0..1> · weather [CÓDIGO] <clear|rain|storm|fog> · close <CÓDIGO> · save · stop'); break;
+    case 'rooms': for (const [code, x] of index) { const r = rooms.get(code); console.log(`${code}  «${x.name}»  ${r ? r.clients.size : 0}/${x.max}  ${x.mode}${x.priv ? '  privada' : ''}${x.locked ? '  con contraseña' : ''}${r ? '' : '  (en disco)'}`); } break;
+    case 'list': for (const r of rooms.values()) if (r.clients.size) console.log(`${r.code}: ${[...r.clients.values()].map((c) => `${c.name}${r.isHost(c) ? '★' : ''} (${c.ip})`).join(', ')}`); if (!allPlayers()) console.log('No hay jugadores conectados'); break;
+    case 'say': if (rest.length) { const t = cleanText(rest.join(' ')); for (const r of rooms.values()) r.sys(`[Servidor] ${t}`); log(`[Servidor] ${t}`); } break;
+    case 'kick': { const n = rest.join(' ').toLowerCase(), c = [...clients.values()].find((o) => o.name && o.name.toLowerCase() === n); if (c) c.kick('Expulsado por el administrador'); else console.log('No hay nadie con ese nombre'); break; }
+    case 'time': { const [r, a] = pick(); const t = a === 'day' ? 0.1 : a === 'night' ? 0.62 : parseFloat(a); if (r && t >= 0 && t < 1) { r.W.time = t; r.dirty = true; r.broadcast({ type: 'time', t, d: r.W.days }); console.log(`Hora cambiada en ${r.code}`); } else console.log('Uso: time [CÓDIGO] day | night | 0..1'); break; }
+    case 'weather': { const [r, a] = pick(); if (r && WEATHERS.includes(a)) { r.W.weather = a; r.W.weatherT = 600; r.dirty = true; r.broadcast({ type: 'weather', w: a }); console.log(`Clima cambiado en ${r.code}`); } else console.log('Uso: weather [CÓDIGO] clear | rain | storm | fog'); break; }
+    case 'close': { const r = getRoom(rest[0]); if (!r || r.isDefault) { console.log('Uso: close CÓDIGO (no se puede borrar la sala INICIO)'); break; } for (const c of [...r.clients.values()]) c.kick('El administrador cerró la sala'); deleteRoom(r); break; }
+    case 'save': for (const r of rooms.values()) { r.dirty = true; r.save(); } break;
+    case 'stop': shutdown(); break;
+    default: console.log('Comando desconocido. Escribe help');
+  }
+}
+function shutdown() {
+  log('Cerrando el servidor…');
+  for (const c of clients.values()) c.kick('El servidor se ha cerrado');
+  for (const r of rooms.values()) { r.dirty = true; r.save(true); }
+  setTimeout(() => process.exit(0), 300);
+}
+process.on('SIGINT', shutdown); process.on('SIGTERM', shutdown);
+if (process.stdin.isTTY || process.env.MC_CONSOLE) {
+  require('readline').createInterface({ input: process.stdin }).on('line', consoleCommand);
+}
+
+/* ---------- Arranque ---------- */
+scanRooms(); setupDefaultRoom();
+server.on('error', (e) => { console.error(e.code === 'EADDRINUSE' ? `El puerto ${cfg.port} ya está en uso. Prueba con --port=OTRO` : e.message); process.exit(1); });
+server.listen(cfg.port, () => {
+  const ips = Object.values(require('os').networkInterfaces()).flat().filter((i) => i && i.family === 'IPv4' && !i.internal).map((i) => i.address);
+  log(`${cfg.name} listo en el puerto ${cfg.port} · ${index.size} sala(s) · hasta ${cfg.max} jugadores por sala${cfg.password ? ' · con contraseña' : ''}`);
+  log(`  En este equipo:   http://localhost:${cfg.port}`);
+  for (const ip of ips) log(`  En tu red local:  http://${ip}:${cfg.port}`);
+  log(findGame() ? '  Abre esa dirección en el navegador para jugar. Escribe help para ver los comandos.' : '  ⚠ No se encontró index.html: el servidor funciona, pero no sirve el juego.');
+});
+</script>
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -12928,7 +13910,7 @@ function loop(now) {
     $('#hudClock').textContent = `${game.env.clock()}`;
     if (settings.showFps) {
       const b = BIOMES[world.biomeAt(Math.floor(p.pos.x), Math.floor(p.pos.z))].name;
-      dbg.textContent = `LinkCraft 7.1  ${fps} FPS\nXYZ: ${localXZ(p.pos.x, p.pos.z)[0].toFixed(1)} / ${p.pos.y.toFixed(1)} / ${localXZ(p.pos.x, p.pos.z)[1].toFixed(1)}\n${DIM_NAMES[dimOf(p.pos.x, p.pos.z)]} · Bioma: ${b}\nChunks: ${world.chunks.size} · Entidades: ${game.entities.list.length}\nDía ${game.env.days + 1} ${game.env.clock()} · ${WEATHER_NAMES[game.env.weather]}\n` +
+      dbg.textContent = `LinkCraft 7.2  ${fps} FPS\nXYZ: ${localXZ(p.pos.x, p.pos.z)[0].toFixed(1)} / ${p.pos.y.toFixed(1)} / ${localXZ(p.pos.x, p.pos.z)[1].toFixed(1)}\n${DIM_NAMES[dimOf(p.pos.x, p.pos.z)]} · Bioma: ${b}\nChunks: ${world.chunks.size} · Entidades: ${game.entities.list.length}\nDía ${game.env.days + 1} ${game.env.clock()} · ${WEATHER_NAMES[game.env.weather]}\n` +
         (game.target ? `Mirando: ${BLOCKS[game.target.id].name}` : game.mobTarget ? `Mirando: ${game.mobTarget.spec.name} (${Math.ceil(game.mobTarget.hp)}♥)` : '');
     }
   }
@@ -13121,7 +14103,7 @@ class NetClient {
   // Acepta "host:puerto", http(s):// o ws(s)://
   static normalize(url) {
     url = String(url || '').trim().replace(/\/+$/, '');
-    if (!url) return '';
+    if (!url || /^(amigo|aqui):/.test(url)) return url;
     if (/^https:\/\//i.test(url)) return 'wss://' + url.slice(8);
     if (/^http:\/\//i.test(url)) return 'ws://' + url.slice(7);
     if (/^wss?:\/\//i.test(url)) return url;
@@ -13168,7 +14150,7 @@ class NetClient {
 
   async onWelcome(m) {
     this.id = m.id; this.pvp = !!m.pvp; this.serverName = m.server || 'Servidor'; this.status = 'Conectado';
-    settings.netUrl = this.ws.url; saveSettings();
+    if (!isP2P75(this.ws.url)) settings.netUrl = this.ws.url; saveSettings();
     const meta = { id: 'net', name: this.serverName, seed: m.seed, gen: m.gen || 1, mode: m.mode === 'creative' ? 'creative' : 'survival', net: true, dayLength: m.dayLength || 1200 };
     const save = { v: 3, net: true, edits: m.edits || {}, tiles: m.tiles || {}, env: { t: m.time, d: m.days, w: m.weather, wt: 1e9 }, player: m.you || null, entities: [] };
     this.active = true; document.body.classList.add('net-on');
@@ -15890,6 +16872,16 @@ $('#chatInput').placeholder = 'Escribe un mensaje o un comando (/ayuda)';
 
 /* ---------- Novedades ---------- */
 const CHANGELOG = [
+  { v: '7.2', name: 'Jugar con amigos', date: 'diciembre de 2026', items: [
+    'Multijugador en tiempo real sin servidor aparte: en Multijugador, pulsa «Crear partida» y comparte el código de 6 letras. Tu amigo lo escribe y entra a tu mundo, desde la aplicación de Android o desde el navegador.',
+    'El dispositivo de quien crea la partida hace de servidor y la guarda. Mientras él esté dentro, pueden jugar hasta 8 personas.',
+    'Puedes empezar un mundo nuevo o jugar en una copia de uno tuyo, con sus construcciones, sus cofres y tu inventario. El original no cambia. Las criaturas y mascotas no pasan a la copia, y los mundos OneBlock y SkyBlock todavía no se pueden copiar.',
+    'Botón «Invitar» durante la partida: manda el código y un enlace por la aplicación que elijas.',
+    'Tus partidas quedan en una lista para volver a abrirlas con el mismo código. Si un amigo pierde la conexión, se reconecta solo.',
+    'Los dos dispositivos se conectan directo entre sí, sin pasar por un servidor. Algunas redes, sobre todo las de datos móviles, no lo permiten: el juego lo avisa, y suele ayudar que los dos usen Wi-Fi.',
+    'Funciona todo lo de las salas: chat, equipos, comercio, terrenos protegidos, candados, misiones en grupo y permisos.',
+    'La conexión a un servidor propio sigue disponible en Multijugador → Usar un servidor propio.',
+  ] },
   { v: '7.1', name: 'LinkCraft como aplicación', date: 'diciembre de 2026', items: [
     'APK para Android 5 o superior: teléfonos, tabletas y Chromebooks con Android. Se juega a pantalla completa y sin conexión.',
     'Instalación desde el navegador en iPhone, iPad, Windows, Mac, Linux y ChromeOS. Después de abrirlo una vez con internet, también funciona sin conexión.',
@@ -17385,10 +18377,10 @@ Object.assign(NetClient.prototype, {
   // Conexión de bajo nivel. intent: { code, pass, resume } o { create: {...} } o nada (mostrar recepción)
   connect(url, intent) {
     let ws;
-    try { ws = new WebSocket(url); } catch (e) { this.status = 'Dirección no válida'; if (this.reconnecting) this.scheduleRetry(); return; }
+    try { ws = openSocket75(url); } catch (e) { this.status = 'Dirección no válida'; if (this.reconnecting) this.scheduleRetry(); return; }
     this.ws = ws; this.intent = intent || null; this.kickReason = null; this.serverClosed = false;
     if (!this.reconnecting) this.status = 'Conectando…';
-    const timer = setTimeout(() => { if (ws.readyState === 0) { if (!this.reconnecting) this.status = 'El servidor no responde'; ws.close(); } }, 9000);
+    const timer = setTimeout(() => { if (ws.readyState === 0) { if (!this.reconnecting) this.status = 'El servidor no responde'; ws.close(); } }, isP2P75(url) ? 40000 : 9000);
     ws.onopen = () => { clearTimeout(timer); if (!this.reconnecting) this.status = 'Entrando…'; this.send({ type: 'hello', v: NET_PROTOCOL, name: this.myName, token: settings.netToken, pass: this.srvPass || undefined }); };
     ws.onmessage = (e) => { if (this.ws !== ws) return; let m; try { m = JSON.parse(e.data); } catch { return; } try { this.receive(m); } catch (err) { console.error('red:', err); } };
     ws.onerror = () => { if (this.ws === ws && !this.active && !this.reconnecting) this.status = 'No se pudo conectar con el servidor'; };
@@ -19038,7 +20030,7 @@ const biomeMusic = {
        navegadores) todo sigue funcionando con localStorage, como antes.
    ========================================================================== */
 const SAVE_VERSION = 5;          // 5 = LinkCraft 5.0 (mismo formato que la 4, con «game» y copias verificadas)
-const GAME_VERSION = '7.1';
+const GAME_VERSION = '7.2';
 const saveStore = {
   mode: 'local', db: null, cache: new Map(), ready: false, errors: 0, migrated: 0, emergencies: 0,
   open() {
@@ -27828,6 +28820,314 @@ window.LCBack = () => {
   const b = [...s.querySelectorAll('button[id]')].find((q) => /(Back|Close|Cancel|Resume)$/.test(q.id) && q.offsetParent); if (b) b.click(); else if (s.id !== 'deathScreen') esc(); return 'ok';
 };
 window.LCUpdated = () => { if (game.state === 'menu') hud.toast('Hay una versión nueva: se aplicará la próxima vez que abras el juego', 4500); };
+
+/* ==========================================================================
+   §75 JUGAR CON AMIGOS SIN SERVIDOR APARTE (7.2)
+   --------------------------------------------------------------------------
+   Quien crea la partida es el servidor: el mismo programa de /server corre en
+   un hilo de su juego (host75) y guarda la partida en su dispositivo. Los
+   amigos se conectan directo a él con WebRTC (link75). Para encontrarse por
+   primera vez usan dos servicios públicos de mensajería (MQTT) a la vez: por
+   ahí solo pasan unos pocos avisos, cifrados con el código. El juego en sí va
+   directo de un dispositivo al otro.
+   Los dos extremos hablan el protocolo de siempre (§ Cliente de red).
+     url «aqui:»          → el servidor de este mismo dispositivo
+     url «amigo:CÓDIGO»   → el dispositivo de un amigo
+   ========================================================================== */
+const RTC75 = { iceServers: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }] };
+const MQTT75 = ['wss://broker.hivemq.com:8884/mqtt', 'wss://broker.emqx.io:8084/mqtt'];
+const isP2P75 = (u) => /^(amigo|aqui):/.test(String(u || ''));
+const code75 = (s) => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+
+// Conexión con la misma forma que un WebSocket, para que el cliente de red no note la diferencia
+class Pipe75 {
+  constructor(url) { this.url = url; this.readyState = 0; this.onopen = this.onmessage = this.onclose = this.onerror = null; this.tx = null; this.stop = null; }
+  up(tx, stop) { if (this.readyState) return; this.tx = tx; this.stop = stop; this.readyState = 1; if (this.onopen) this.onopen(); }
+  got(t) { if (this.readyState === 1 && this.onmessage) this.onmessage({ data: t }); }
+  send(t) { if (this.readyState === 1) this.tx(t); }
+  close() { if (this.readyState === 3) return; this.readyState = 3; const s = this.stop; this.stop = null; if (s) s(); setTimeout(() => this.onclose && this.onclose({}), 0); }
+}
+
+/* ---------- Presentación entre dispositivos ----------
+   Cliente MQTT 3.1.1 mínimo: conectar, suscribirse, publicar y latido. Cada aviso sale por todos los
+   servicios y el que llega repetido se descarta. */
+const enc75 = new TextEncoder(), dec75 = new TextDecoder();
+const mstr75 = (t) => { const b = enc75.encode(t); return [b.length >> 8, b.length & 255, ...b]; };
+const mpkt75 = (type, body) => { const l = []; let n = body.length; do { const d = n & 127; n >>= 7; l.push(n ? d | 128 : d); } while (n); const o = new Uint8Array(1 + l.length + body.length); o[0] = type; o.set(l, 1); o.set(body, 1 + l.length); return o; };
+const hash75 = (t) => { let o = ''; for (let k = 0; k < 4; k++) { let h = 0x811c9dc5 ^ (k * 0x9e3779b1); for (const c of 'sala:' + t + ':' + k) { h = Math.imul(h ^ c.charCodeAt(0), 0x01000193); h ^= h >>> 13; } o += (h >>> 0).toString(16).padStart(8, '0'); } return o; };
+class Signal75 {
+  // me: «h» para el anfitrión, un nombre al azar para cada amigo
+  constructor(code, me, on) {
+    this.base = 'linkcraft/7/' + hash75(code) + '/'; this.me = me; this.on = on; this.seen = new Set(); this.up = 0; this.links = []; this.tries = 0;
+    this.key = crypto.subtle ? crypto.subtle.digest('SHA-256', enc75.encode('linkcraft-clave:' + code)).then((k) => crypto.subtle.importKey('raw', k, 'AES-GCM', false, ['encrypt', 'decrypt'])) : null;
+    for (const url of MQTT75) this.link({ url, n: 0 });
+  }
+  link(L) {
+    if (this.dead) return; if (!this.links.includes(L)) this.links.push(L); let ws; try { ws = new WebSocket(L.url, 'mqtt'); } catch { return; } L.ws = ws; L.ok = false; ws.binaryType = 'arraybuffer';
+    const lim = setTimeout(() => !L.ok && ws.close(), 12000); let hb = 0, rest = new Uint8Array(0);
+    ws.onopen = () => ws.send(mpkt75(0x10, [...mstr75('MQTT'), 4, 2, 0, 60, ...mstr75('lc' + rnd75(18))]));
+    ws.onmessage = (e) => {
+      const d = new Uint8Array(e.data), b = new Uint8Array(rest.length + d.length); b.set(rest); b.set(d, rest.length); let p = 0;
+      while (p + 2 <= b.length) {
+        let i = p + 1, len = 0, sh = 0, by; do { by = b[i++]; len |= (by & 127) << sh; sh += 7; } while (by & 128 && i < b.length && sh < 28); if (by & 128 || i + len > b.length) break;
+        const type = b[p] >> 4, body = b.subarray(i, i + len); p = i + len;
+        if (type === 2) { if (body[1]) { ws.close(); return; } ws.send(mpkt75(0x82, [0, 1, ...mstr75(this.base + this.me), 0])); hb = setInterval(() => ws.readyState === 1 && ws.send(new Uint8Array([0xc0, 0])), 25000); }
+        else if (type === 9) { clearTimeout(lim); L.ok = true; L.n = 0; if (++this.up === 1) this.on({ type: 'OPEN' }, this); else this.on({ type: 'MORE' }, this); }
+        else if (type === 3) { const n = (body[0] << 8) | body[1]; this.got(body.slice(2 + n)); }
+      }
+      rest = b.slice(p); if (rest.length > 200000) ws.close();
+    };
+    ws.onclose = () => { clearTimeout(lim); clearInterval(hb); if (L.ok) { L.ok = false; this.up--; } if (this.dead) return; this.tries++; if (!this.up) this.on({ type: 'DOWN' }, this); L.t = setTimeout(() => this.link(L), Math.min(20000, 1500 * 2 ** Math.min(4, L.n++))); };
+  }
+  async got(b) {
+    try { let t; if (b[0] === 1) t = dec75.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(1, 13) }, await this.key, b.slice(13))); else if (b[0] === 0) t = dec75.decode(b.slice(1)); else return;
+      const m = JSON.parse(t); if (!m || typeof m.id !== 'string' || this.seen.has(m.id) || this.dead) return; this.seen.add(m.id); if (this.seen.size > 400) this.seen.delete(this.seen.values().next().value); this.on(m, this); } catch {}
+  }
+  async send(type, dst, payload) {
+    const t = enc75.encode(JSON.stringify({ id: rnd75(10), type, src: this.me, payload })); let b;
+    if (this.key) { const iv = crypto.getRandomValues(new Uint8Array(12)), c = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await this.key, t)); b = new Uint8Array(13 + c.length); b[0] = 1; b.set(iv, 1); b.set(c, 13); } else { b = new Uint8Array(1 + t.length); b.set(t, 1); }
+    const p = mpkt75(0x30, [...mstr75(this.base + dst), ...b]); for (const L of this.links) if (L.ok && L.ws.readyState === 1) L.ws.send(p);
+  }
+  close() { this.dead = true; for (const L of this.links) { clearTimeout(L.t); try { L.ws.close(); } catch {} } }
+}
+const rnd75 = (n) => Array.from(crypto.getRandomValues(new Uint8Array(n)), (b) => 'abcdefghijklmnopqrstuvwxyz234567'[b & 31]).join('');
+
+/* ---------- Canal directo ----------
+   Los mensajes largos (el mundo al entrar) se parten: «0» entero, «1» sigue, «2» último. */
+const PART75 = 15000;
+function dcSend75(dc, t) {
+  if (dc.readyState !== 'open') return false;
+  if (dc.bufferedAmount > 12e6) return false;
+  if (t.length <= PART75) { dc.send('0' + t); return true; }
+  for (let i = 0; i < t.length;) { let j = Math.min(t.length, i + PART75); const c = t.charCodeAt(j - 1); if (j < t.length && c >= 0xd800 && c < 0xdc00) j--; dc.send((j < t.length ? '1' : '2') + t.slice(i, j)); i = j; }
+  return true;
+}
+function dcRead75(dc, max, got, bad) {
+  let buf = [], n = 0;
+  dc.onmessage = (e) => { const s = e.data; if (typeof s !== 'string' || !s) return; const k = s[0]; if (k === '0') return got(s.slice(1)); n += s.length; if (n > max) return bad(); buf.push(s.slice(1)); if (k === '2') { const t = buf.join(''); buf = []; n = 0; got(t); } };
+}
+// Los navegadores esconden la dirección local (xxxx.local). La app sí la conoce: la agrega para que en la misma red se encuentren siempre.
+const lan75 = () => { try { return APP74 && APP74.lan ? String(APP74.lan()) : ''; } catch { return ''; } };
+const withLan75 = (c, ip) => (ip && /\.local /.test(c) ? c.replace(/^((?:a=)?candidate:)(\S+)/, '$1' + '9$2').replace(/\S+\.local /, ip + ' ') : null);
+// Prepara una conexión. La oferta sale con los candidatos ya reunidos; los que aparecen después van aparte.
+function rtc75(sig, dst, cid) {
+  const pc = new RTCPeerConnection(RTC75), q = [], ip = lan75(); let sent = false;
+  pc.onicecandidate = (e) => { if (!e.candidate || !sent) return; const c = e.candidate.toJSON(), l = withLan75(c.candidate, ip); sig.send('CANDIDATE', dst, { cid, c: l ? [c, { ...c, candidate: l }] : [c] }); };
+  pc.add75 = (l) => { for (const c of Array.isArray(l) ? l.slice(0, 8) : []) if (pc.remoteDescription) pc.addIceCandidate(c).catch(() => {}); else q.push(c); };
+  pc.set75 = async (d) => { await pc.setRemoteDescription(d); for (const c of q.splice(0)) pc.addIceCandidate(c).catch(() => {}); };
+  pc.local75 = async (d) => {
+    await pc.setLocalDescription(d); await new Promise((r) => { if (pc.iceGatheringState === 'complete') return r(); const t = setTimeout(r, 1500); pc.addEventListener('icegatheringstatechange', () => { if (pc.iceGatheringState === 'complete') { clearTimeout(t); r(); } }); });
+    sent = true; const L = pc.localDescription; return { type: L.type, sdp: L.sdp.replace(/^a=candidate:.*$/gm, (c) => { const l = withLan75(c, ip); return l ? c + '\r\n' + l : c; }) };
+  };
+  return pc;
+}
+
+/* ---------- Entrar a la partida de un amigo ---------- */
+function joinPipe75(url) {
+  const code = code75(url.slice(6)), pipe = new Pipe75('amigo:' + code), cid = rnd75(12); let pc = null, sig = null, over = false, found = false, offer = null, rep = 0, n = 0;
+  const end = (why) => { if (over) return; over = true; clearTimeout(lim); clearInterval(rep); if (sig) sig.close(); if (pc) try { pc.close(); } catch {} if (why && !net.reconnecting && !net.active && net.ws === pipe) net.kickReason = why; pipe.close(); };
+  pipe.stop = () => end(); const noPath = 'Tu amigo está ahí, pero sus redes no dejan conectarlos directo. Prueben con los dos en la misma Wi-Fi, o cambien de datos a Wi-Fi.';
+  const lim = setTimeout(() => end(found ? noPath : 'No se pudo buscar la partida. Revisa tu conexión a internet.'), 32000);
+  if (!window.RTCPeerConnection) { setTimeout(() => end('Este navegador no permite conexiones directas entre dispositivos'), 0); return pipe; }
+  sig = new Signal75(code, cid, async (m, s) => {
+    try {
+      if (m.type === 'OPEN' && !pc) {
+        pc = rtc75(s, 'h', cid); const dc = pc.createDataChannel('juego', { ordered: true });
+        dc.onopen = () => { clearTimeout(lim); clearInterval(rep); dcRead75(dc, 64e6, (t) => pipe.got(t), () => end()); pipe.up((t) => dcSend75(dc, t), () => { try { dc.close(); } catch {} end(); }); setTimeout(() => s.close(), 5000); };
+        dc.onclose = () => end(); pc.onconnectionstatechange = () => { if (pc.connectionState === 'failed') end(noPath); };
+        offer = await pc.local75(await pc.createOffer()); if (over) return; const go = () => { if (found) return clearInterval(rep); if (++n > 4) return end(`No hay ninguna partida abierta con el código ${code}. Revisa el código y que tu amigo esté dentro del juego.`); s.send('OFFER', 'h', { cid, d: offer }); }; go(); rep = setInterval(go, 2500);
+      } else if (m.type === 'MORE' && offer && !found) s.send('OFFER', 'h', { cid, d: offer });
+      else if (m.type === 'FOUND') { found = true; if (!net.reconnecting && !net.active) net.status = 'Partida encontrada. Conectando…'; }
+      else if (m.type === 'ANSWER' && pc && !pc.remoteDescription && m.payload.cid === cid) { found = true; await pc.set75(m.payload.d); }
+      else if (m.type === 'CANDIDATE' && pc && m.payload.cid === cid) pc.add75(m.payload.c);
+      else if (m.type === 'DOWN' && !pc && s.tries >= 4) end('No se pudo buscar la partida. Revisa tu conexión a internet.');
+    } catch (e) { console.error('amigo:', e); end('No se pudo conectar con tu amigo'); }
+  });
+  return pipe;
+}
+
+/* ---------- El servidor, dentro del juego ---------- */
+// Lo que el programa de /server espera de Node.js, en versión de navegador. Los archivos van a IndexedDB.
+const SHIM75 = `
+const F = new Map(); let DB = null, busy = 0, closing = false;
+const tx = (fn) => { if (!DB) return; busy++; try { const t = DB.transaction('files', 'readwrite'); fn(t.objectStore('files')); t.oncomplete = t.onerror = t.onabort = () => { busy--; fin(); }; } catch (e) { busy--; } };
+const fin = () => { if (closing && !busy) { postMessage(['done']); close(); } };
+const real = (f) => !/\\.(tmp|bak)$/.test(f);
+const put = (f) => { if (real(f)) tx((s) => s.put(F.get(f), f)); };
+const noent = () => Object.assign(new Error('ENOENT'), { code: 'ENOENT' });
+const fs = { readFileSync: (f) => { if (!F.has(f)) throw noent(); return F.get(f); }, writeFileSync: (f, d) => { F.set(f, String(d)); put(f); }, existsSync: (f) => F.has(f), copyFileSync: (a, b) => { F.set(b, F.get(a)); put(b); },
+  renameSync: (a, b) => { F.set(b, F.get(a)); F.delete(a); put(b); }, unlinkSync: (f) => { if (F.delete(f) && real(f)) tx((s) => s.delete(f)); }, mkdirSync() {}, statSync() { throw noent(); },
+  readdirSync: (d) => [...F.keys()].filter((f) => f.startsWith(d + '/')).map((f) => f.slice(d.length + 1)) };
+const path = { join: (...a) => a.join('/').replace(/\\/+/g, '/'), resolve: (p) => p, dirname: (p) => p.replace(/\\/[^/]*$/, '') };
+function sha1(s) {
+  const b = [...new TextEncoder().encode(s)], n = b.length * 8; b.push(128); while (b.length % 64 !== 56) b.push(0); for (let i = 7; i >= 0; i--) b.push(i > 3 ? 0 : (n >>> (i * 8)) & 255);
+  let h = [0x67452301, 0xefcdab89, 0x98badcfe, 0x10325476, 0xc3d2e1f0]; const rot = (x, k) => (x << k) | (x >>> (32 - k));
+  for (let o = 0; o < b.length; o += 64) { const w = []; for (let i = 0; i < 80; i++) w[i] = i < 16 ? (b[o + i * 4] << 24) | (b[o + i * 4 + 1] << 16) | (b[o + i * 4 + 2] << 8) | b[o + i * 4 + 3] : rot(w[i - 3] ^ w[i - 8] ^ w[i - 14] ^ w[i - 16], 1);
+    let [a, c, d, e, f] = h; for (let i = 0; i < 80; i++) { const [q, k] = i < 20 ? [(c & d) | (~c & e), 0x5a827999] : i < 40 ? [c ^ d ^ e, 0x6ed9eba1] : i < 60 ? [(c & d) | (c & e) | (d & e), 0x8f1bbcdc] : [c ^ d ^ e, 0xca62c1d6]; const t = (rot(a, 5) + q + f + k + w[i]) | 0; f = e; e = d; d = rot(c, 30); c = a; a = t; }
+    h = [h[0] + a, h[1] + c, h[2] + d, h[3] + e, h[4] + f].map((x) => x | 0); }
+  return h.map((x) => (x >>> 0).toString(16).padStart(8, '0')).join('');
+}
+const crypto_ = { randomInt: (a, b) => { if (b === undefined) { b = a; a = 0; } return a + Math.floor(self.crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296 * (b - a)); }, createHash: () => { let s = ''; const o = { update: (t) => { s += t; return o; }, digest: () => sha1(s) }; return o; } };
+const require = (m) => ({ http: { createServer: () => ({ on() {}, listen() {} }) }, crypto: crypto_, fs, path })[m];
+const process = { argv: ['', '', '--lobby=off', '--max=8', '--rooms=60', '--data=/d', '--name=Partida con amigos'], env: {}, stdin: {}, cwd: () => '/', on() {}, exit() { closing = true; fin(); } };
+const Buffer = { alloc: () => new Uint8Array(0), from: () => new Uint8Array(0) }, __dirname = '/';
+console.log = () => {};
+`;
+// Los jugadores llegan por mensajes en vez de por enchufes de red. A los amigos solo se les abre la partida en curso.
+const ADAPT75 = `
+const pipes = new Map(); let openCode = null;
+class Pipe extends Client {
+  constructor(cid, far) { super({ on() {}, end() {}, destroy() {} }, far ? 'amigo' : 'anfitrión'); this.cid = cid; this.far = far; }
+  frame(op) { if (op === 9) this.alive = true; }
+  send(m) { if (!this.closed) postMessage(['s', this.cid, typeof m === 'string' ? m : JSON.stringify(m)]); }
+  close() { if (this.closed) return; this.closed = true; pipes.delete(this.cid); postMessage(['x', this.cid]); this.onClose(); }
+}
+const _lobby = sendLobby; sendLobby = (c, error) => (c.far ? c.send({ type: 'lobby', server: cfg.name, cap: cfg.max, rooms: [], canCreate: false, error: error || undefined }) : _lobby(c, error));
+const _handle = handle; handle = (c, m) => { if (c.far && c.id != null && !c.room && (m.type !== 'join' || cleanCode(m.code) !== openCode)) return m.type === 'join' || m.type === 'create' ? sendLobby(c, 'Esa partida no está abierta') : undefined; return _handle(c, m); };
+onmessage = (e) => {
+  const [k, a, b] = e.data;
+  if (k === 'o') pipes.set(a, new Pipe(a, b));
+  else if (k === 'm') { const c = pipes.get(a); if (c && b.length > MAX_MSG) c.kick('Mensaje demasiado grande'); else if (c) c.onText(b); }
+  else if (k === 'x') { const c = pipes.get(a); if (c) { pipes.delete(a); c.closed = true; c.onClose(); } }
+  else if (k === 'code') openCode = a;
+  else if (k === 'save') for (const r of rooms.values()) r.save(true);
+  else if (k === 'del') { const r = getRoom(a); if (r) deleteRoom(r); }
+  else if (k === 'import') { const code = newCode(), key = crypto.createHash('sha1').update(a.token).digest('hex').slice(0, 20); a.room.owner = key; if (a.player) a.room.players = { [key]: { name: a.name, t: Date.now(), d: a.player } };
+    fs.writeFileSync(roomFile(code), JSON.stringify({ v: 2, ...a.room })); index.set(code, { name: a.room.name, owner: key, priv: true, locked: false, max: a.room.max, mode: a.room.mode }); postMessage(['imported', code]); }
+  else if (k === 'stop') shutdown();
+};
+postMessage(['ready']);
+`;
+const host75 = {
+  w: null, on: false, code: null, peers: new Map(), sig: null, state: '', me: null, stopping: null, nid: 1, ses: rnd75(14), wait: new Map(),
+  async start() {
+    if (this.stopping) await this.stopping; if (this.w) return this.ready;
+    const srv = $('#srv75').textContent.replace('OWNER_LIMIT = 3', 'OWNER_LIMIT = 60').replace(/^#!.*/, '');
+    const src = SHIM75 + `(async () => { try { DB = await new Promise((r, j) => { const q = indexedDB.open('linkcraft-anfitrion', 1); q.onupgradeneeded = () => q.result.createObjectStore('files'); q.onsuccess = () => r(q.result); q.onerror = () => j(q.error); });
+      await new Promise((r) => { const c = DB.transaction('files').objectStore('files').openCursor(); c.onsuccess = () => { const k = c.result; if (!k) return r(); F.set(k.key, k.value); k.continue(); }; c.onerror = r; }); } catch (e) { postMessage(['nodisk']); }
+      new Function('require', 'process', 'Buffer', '__dirname', 'fs', 'postMessage', 'self', PROG)(require, process, Buffer, __dirname, fs, (m) => postMessage(m), self); })();`;
+    // «onmessage» del programa es global: el hilo guarda lo que llegue antes de estar listo
+    const prog = (srv + ADAPT75).replace("const http = require('http'), crypto = require('crypto'), fs = require('fs'), path = require('path');", "const http = require('http'), crypto = require('crypto'), path = require('path');").replace(/\nonmessage = /, '\nself.onmessage = ');
+    const w = this.w = new Worker(URL.createObjectURL(new Blob([`const PROG = ${JSON.stringify(prog)};\n` + src], { type: 'text/javascript' })));
+    this.ready = new Promise((ok, no) => { this.fail = no; w.onmessage = (e) => this.msg(e.data, ok); w.onerror = (e) => { console.error('anfitrión:', e.message); no(new Error(e.message)); if (this.me) this.me.close(); this.w = null; }; });
+    return this.ready;
+  },
+  msg([k, a, b], ok) {
+    if (k === 'ready') ok(); else if (k === 'nodisk') hud.toast('Este navegador no deja guardar la partida: se perderá al salir', 5000);
+    else if (k === 's') { if (a === 0) this.me && this.me.got(b); else { const p = this.peers.get(a); if (p && !dcSend75(p.dc, b)) this.drop(a); } }
+    else if (k === 'x') { if (a === 0) this.me && this.me.close(); else setTimeout(() => this.drop(a), 400); }      // el último aviso alcanza a salir
+    else { const f = this.wait.get(k); this.wait.delete(k); if (f) f(a); }
+  },
+  post(...m) { if (this.w) this.w.postMessage(m); },
+  ask(kind, ...m) { return new Promise((r) => { this.wait.set(kind, r); this.post(...m); }); },
+  // el propio anfitrión también es un jugador, conectado por dentro
+  pipe() {
+    const p = this.me = new Pipe75('aqui:');
+    this.start().then(() => { if (p.readyState) return; this.post('o', 0, false); this.on = true; p.up((t) => this.post('m', 0, t), () => { if (this.me === p) { this.me = null; this.stop(); } }); }, () => { net.kickReason = 'No se pudo abrir la partida en este dispositivo'; p.close(); });
+    return p;
+  },
+  // abre la puerta a los amigos con el código de la sala
+  listen(code) {
+    if (this.sig && this.code === code) return; if (this.sig) this.sig.close(); this.code = code; this.state = 'wait'; this.post('code', code);
+    if (!window.RTCPeerConnection) { this.state = 'no'; return; }
+    this.sig = new Signal75(code, 'h', (m, s) => this.signal(m, s));
+  },
+  async signal(m, s) {
+    if (m.type === 'OPEN') { this.state = this.state === 'taken' ? 'taken' : 'ok'; s.send('HOST', 'h', { ses: this.ses }); return; } if (m.type === 'DOWN') { this.state = 'down'; return; }
+    const P = m.payload; if (!P) return;
+    // la misma partida abierta en dos lugares: sigue la que ya estaba
+    if (m.type === 'HOST') { if (P.ses !== this.ses) s.send('TAKEN', 'h', { ses: this.ses, to: P.ses }); return; } if (m.type === 'TAKEN') { if (P.to === this.ses) this.state = 'taken'; return; }
+    if (typeof P.cid !== 'string' || m.src !== P.cid || this.state === 'taken') return; const key = P.cid; let p = [...this.peers.values()].find((q) => q.key === key);
+    if (m.type === 'OFFER') {
+      s.send('FOUND', key, {}); if (p) { if (p.answer) s.send('ANSWER', key, { cid: key, d: p.answer }); return; } if (this.peers.size >= 12) return;
+      const id = this.nid++, pc = rtc75(s, key, key); p = { id, key, pc, dc: null }; this.peers.set(id, p); const lim = setTimeout(() => { if (!p.dc) this.drop(id); }, 40000);
+      pc.ondatachannel = (e) => { const dc = e.channel; if (p.dc) return dc.close(); const go = () => { p.dc = dc; clearTimeout(lim); this.post('o', id, true); dcRead75(dc, 600000, (t) => this.post('m', id, t), () => this.drop(id)); }; dc.onclose = () => this.drop(id); if (dc.readyState === 'open') go(); else dc.onopen = go; };
+      pc.onconnectionstatechange = () => { if (pc.connectionState === 'failed' || pc.connectionState === 'closed') this.drop(id); };
+      try { await pc.set75(P.d); p.answer = await pc.local75(await pc.createAnswer()); s.send('ANSWER', key, { cid: key, d: p.answer }); } catch (e) { console.error('amigo:', e); this.drop(id); }
+    } else if (m.type === 'CANDIDATE' && p) p.pc.add75(P.c);
+  },
+  drop(id) { const p = this.peers.get(id); if (!p) return; this.peers.delete(id); this.post('x', id); try { p.pc.close(); } catch {} },
+  stop() {
+    if (!this.w || this.stopping) return; const w = this.w; this.on = false; this.code = null; this.state = '';
+    if (this.sig) { this.sig.close(); this.sig = null; }
+    this.stopping = new Promise((r) => { const t = setTimeout(r, 4000); this.wait.set('done', () => { clearTimeout(t); r(); }); }).then(() => { w.terminate(); for (const id of [...this.peers.keys()]) this.drop(id); if (this.w === w) this.w = null; this.stopping = null; });
+    this.post('stop');
+  },
+};
+const openSocket75 = (url) => (/^aqui:/.test(url) ? host75.pipe() : /^amigo:/.test(url) ? joinPipe75(url) : new WebSocket(url));
+
+/* ---------- Pantallas ---------- */
+const amigo75 = {
+  name() { const n = $('#mpName').value.trim().slice(0, 16) || 'Jugador'; settings.netName = n; saveSettings(); sfx.init(); return n; },
+  go(url, intent) { net.leave(); net.url = url; net.myName = this.name(); net.srvPass = ''; net.roomPass = intent.pass || ''; $('#mpInvite').hidden = true; roomsUI.invite = null; net.connect(url, intent); if (/^amigo/.test(url)) net.status = 'Conectando con tu amigo…'; },
+  join() { const c = code75($('#am75Code').value); if (c.length < 6) { net.status = 'Escribe el código de 6 letras o números que te pasó tu amigo'; return; } this.go('amigo:' + c, { code: c }); },
+  async create() {
+    const from = $('#am75World').value, name = $('#am75Name').value.trim().slice(0, 32) || `Partida de ${this.name()}`, pvp = $('#am75Pvp').checked, cheats = $('#am75Cheats').checked, max = +$('#am75Max').value; this.panel(false);
+    if (!from) return this.go('aqui:', { create: { name, seed: $('#am75Seed').value, mode: $('#am75Mode').value, max, pvp, cheats, build: 'all', priv: true } });
+    // copia de un mundo propio: terreno, bloques, cofres, hora e inventario (el original no se toca)
+    const s = loadSave(from); if (!s || !s.meta) { net.status = 'No se pudo leer ese mundo'; return; }
+    net.leave(); net.status = 'Preparando la copia del mundo…';
+    try {
+      await host75.start(); const bosses = {}; for (const [k, v] of Array.isArray(s.structs) ? s.structs : []) if (v && v.boss === 'done') bosses[k] = 'done';
+      const code = await host75.ask('imported', 'import', { token: settings.netToken, name: this.name(), player: s.player || null, room: { name, seed: s.meta.seed, gen: s.meta.gen || 1, mode: s.meta.mode, time: s.env?.t ?? 0.045, days: s.env?.d | 0, weather: s.env?.w || 'clear', weatherT: 600,
+        edits: s.edits || {}, tiles: s.tiles || {}, bosses, max, pvp, cheats, build: 'all', priv: true, pass: '', created: Date.now(), trusted: [], banned: [] } });
+      this.go2(code);
+    } catch (e) { console.error(e); net.status = 'No se pudo preparar la partida'; }
+  },
+  // abrir una partida guardada en este dispositivo sin apagar el servidor recién encendido
+  go2(code) { net.url = 'aqui:'; net.myName = this.name(); net.srvPass = ''; net.connect('aqui:', { code }); },
+  panel(on) {
+    $('#am75New').hidden = !on; $('#am75Main').hidden = on; $('#am75Own').hidden = on; if (!on) return;
+    $('#am75Name').value = `Partida de ${$('#mpName').value.trim() || 'Jugador'}`;
+    $('#am75World').innerHTML = '<option value="">Mundo nuevo</option>' + listWorlds().filter((w) => !w.wtype || w.wtype === 'classic').map((w) => `<option value="${escapeHtml(w.id)}">Copia de «${escapeHtml(w.name)}»</option>`).join(''); $('#am75World').onchange();
+  },
+  list() {
+    const L = settings.host75 || [], box = $('#am75List'); $('#am75Mine').hidden = !L.length; box.innerHTML = '';
+    for (const r of L) {
+      const d = document.createElement('div'); d.className = 'roomItem'; d.innerHTML = `<div><b>${escapeHtml(r.name)}</b><small>${escapeHtml(r.code)} · ${r.mode === 'creative' ? 'Creativo' : 'Supervivencia'}</small></div>`;
+      const b = (t, c, f) => { const q = document.createElement('button'); q.className = 'btn small ' + c; q.textContent = t; q.onclick = f; d.append(q); };
+      b('Abrir', 'primary', () => this.go('aqui:', { code: r.code }));
+      b('Borrar', 'danger', async () => { if (!confirm(`¿Borrar la partida «${r.name}»? No se puede deshacer.`)) return; await host75.start(); host75.post('del', r.code); host75.stop(); settings.host75 = L.filter((q) => q.code !== r.code); saveSettings(); this.list(); });
+      box.append(d);
+    }
+  },
+  text() { const c = net.room.code; return `¡Juguemos a LinkCraft! Entra en Multijugador y escribe el código ${c}, o abre este enlace:\n${roomsUI.inviteLink()}`; },
+  async share() {
+    if (!net.room) return; const t = this.text();
+    if (APP74 && APP74.share) return APP74.share(t);
+    if (navigator.share && IS_TOUCH) try { return await navigator.share({ text: t }); } catch (e) { if (e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(t); hud.toast('Invitación copiada: pégala en el chat con tu amigo', 3500); } catch { hud.toast(`Código de la partida: ${net.room.code}`, 6000); }
+  },
+  chip() {
+    const el = $('#am75Chip'), on = host75.on && net.active && net.room && game.state === 'playing', alone = on && net.remote.size === 0, bad = on && host75.state !== 'ok';
+    el.classList.toggle('show', !!(alone || bad)); if (!on) return;
+    const t = { ok: `Código <b>${net.room.code}</b><u>Invitar</u>`, wait: 'Abriendo la partida a tus amigos…', down: 'Sin conexión: tus amigos no pueden entrar. Reintentando…', taken: 'Esta partida ya está abierta en otro lugar', no: 'Este navegador no permite invitar amigos' }[host75.state] || '';
+    if (el.dataset.t !== t) { el.dataset.t = t; el.innerHTML = t; }
+  },
+};
+{
+  $('#am75Go').onclick = () => amigo75.join(); $('#am75Code').addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') amigo75.join(); });
+  $('#am75Create').onclick = () => amigo75.panel(true); $('#am75Cancel').onclick = () => amigo75.panel(false); $('#am75Start').onclick = () => amigo75.create();
+  $('#am75World').onchange = () => { const c = !!$('#am75World').value; for (const q of $$('#am75New .am75n')) q.hidden = c; $('#am75Copy').hidden = !c; };
+  $('#am75Max').oninput = () => { $('#am75MaxV').textContent = $('#am75Max').value; };
+  $('#am75Chip').addEventListener('click', (e) => { e.stopPropagation(); if (host75.state === 'ok') amigo75.share(); });
+  setInterval(() => { amigo75.chip(); if ($('#mpScreen').classList.contains('show')) $('#am75Create').disabled = $('#am75Go').disabled = /Conectando|Entrando|Creando|Preparando/.test(net.status); }, 500);
+  document.addEventListener('visibilitychange', () => { if (document.hidden && host75.on) host75.post('save'); });
+  addEventListener('pagehide', () => host75.post('save'));
+  const _show = roomsUI.showConnect; roomsUI.showConnect = function () { _show.call(this); amigo75.panel(false); amigo75.list(); };
+  const _res = roomsUI.refreshResume; roomsUI.refreshResume = function () { _res.call(this); if (settings.netLast && settings.netLast.url === 'aqui:') $('#mpResume').hidden = true; };      // las propias están en la lista
+  const _link = roomsUI.inviteLink; roomsUI.inviteLink = function () { return net.room && isP2P75(net.url) ? `${WEB74}?sala=${net.room.code}&srv=amigo` : _link.call(this); };
+  const _lob = roomsUI.showLobby; roomsUI.showLobby = function (m, pending) { if (!isP2P75(net.url)) return _lob.call(this, m, pending); if (m.error) { const e = m.error; net.leave(); this.showConnect(); net.status = e; } };      // con amigos no hay recepción: se entra directo
+  const _leave = NetClient.prototype.leave; NetClient.prototype.leave = function () { const h = host75.on; _leave.call(this); if (h) host75.stop(); };
+  const _rec = NetClient.prototype.receive; NetClient.prototype.receive = function (m) {
+    const r = _rec.call(this, m);
+    if (m.type === 'welcome' && this.url === 'aqui:' && m.room) { host75.listen(m.room.code); settings.host75 = [{ code: m.room.code, name: m.room.name, mode: m.room.mode }, ...(settings.host75 || []).filter((q) => q.code !== m.room.code)].slice(0, 40); saveSettings(); }
+    if (m.type === 'lobby' && m.error && this.url === 'aqui:' && /No existe/.test(m.error)) { settings.host75 = (settings.host75 || []).filter((q) => q.code !== settings.netLast?.code); saveSettings(); }
+    return r;
+  };
+}
+// Enlace de invitación de un amigo
+{ const _imu = initMultiplayerUI; initMultiplayerUI = function () { _imu(); const q = new URLSearchParams(location.search); if (q.get('srv') !== 'amigo') return; const c = code75(q.get('sala')); if (c) setTimeout(() => { $('#mpUrl').value = settings.netUrl || ''; roomsUI.invite = null; $('#am75Code').value = c; $('#mpInvite').hidden = false; $('#mpInvite').textContent = `Te invitaron a la partida ${c}. Escribe tu nombre y pulsa Unirse.`; $('#am75Code').scrollIntoView({ block: 'center' }); }, 350); }; }
 
 /* ==========================================================================
    ARRANQUE (al final: todos los sistemas ya están definidos)
