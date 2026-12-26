@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>LinkCraft 7.0</title>
+<title>LinkCraft 7.1</title>
 <!--
   ============================================================================
   LINKCRAFT 5.0 (antes MiniCraft) — supervivencia voxel en un único HTML
@@ -35,6 +35,10 @@
     Papelera: elimina · soltar fuera del panel: tirar al suelo
   ============================================================================
 -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="LinkCraft">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -1195,6 +1199,8 @@
   body:has(#eventIntro.show) #eventBar { opacity: 0; } body.touch:has(#eventIntro.show) #toast { top: 60%; } @media (orientation: landscape) and (max-height: 520px) { body.touch #eventIntro { top: 38%; max-width: 46vw; } } @media (orientation: portrait) { body.touch #eventIntro { top: 36%; } body.touch:has(#eventIntro.show) #toast { top: 50%; } }
   @media (orientation: landscape) and (max-height: 520px) { body.touch #chatLog { left: calc(168px + env(safe-area-inset-left)); top: calc(50px + env(safe-area-inset-top)); width: min(300px, 38vw); } } @media (orientation: portrait) { body.touch #chatLog { top: calc(270px + env(safe-area-inset-top)); width: min(280px, 70vw); max-height: 17vh; } }
   @media (orientation: landscape) and (max-height: 520px) { body.touch:has(#notifs > .notif) #toast { top: 49%; } }
+  body.inst74 #btnInstall { display: none; } body.app74 #fsMenuBtn, body.app74 #fsTouch, body.app74 #pFull { display: none !important; }
+  #installScreen .card { max-width: 560px; } .in74 { margin: 8px 0; text-align: left; background: rgba(10,9,12,.5); border: 2px solid #0a0b10; box-shadow: inset 0 0 0 1px rgba(255,236,200,.16); } .in74 summary { cursor: pointer; padding: 11px 12px; font-size: 18px; color: #ffe9bd; } .in74 > div { padding: 0 12px 10px; } .in74 ol { margin: 8px 0 0; padding-left: 24px; line-height: 1.5; } .in74 p, .in74n { margin: 8px 0 0; line-height: 1.45; } .in74n { text-align: left; }
 </style>
 </head>
 <body>
@@ -1278,17 +1284,17 @@
   <div class="menuWrap">
     <div class="title">
       <h1 data-text="LINKCRAFT">LINKCRAFT</h1>
-      <span class="ver">¡Versión 7.0!</span>
+      <span class="ver">¡Versión 7.1!</span>
       <p class="subtitle">Supervivencia y construcción voxel</p>
     </div>
     <div class="card menuCard">
       <button id="btnPlay" class="btn primary big"><i class="bico" data-icon="play"></i>Un jugador</button>
       <button id="btnMulti" class="btn"><i class="bico" data-icon="multi"></i>Multijugador</button>
-      <button id="btnNews" class="btn">📰 Novedades</button>
+      <div class="row"><button id="btnNews" class="btn">📰 Novedades</button><button id="btnInstall" class="btn">📲 Instalar</button></div>
       <div class="row"><button id="btnSettings" class="btn"><i class="bico" data-icon="settings"></i>Ajustes</button><button id="btnAbout" class="btn"><i class="bico" data-icon="about"></i>Cómo jugar</button></div>
     </div>
   </div>
-  <div class="menuFoot"><span>LinkCraft 7.0</span><span id="touchHint">Controles táctiles activados</span><span>Three.js · WebGL</span></div>
+  <div class="menuFoot"><span>LinkCraft 7.1</span><span id="touchHint">Controles táctiles activados</span><span>Three.js · WebGL</span></div>
 </div>
 <div id="aboutScreen" class="screen">
   <div class="card about">
@@ -1431,6 +1437,7 @@
     <button id="settingsBack" class="btn primary">Hecho</button>
   </div>
 </div>
+<div id="installScreen" class="screen"><div class="card"><h2>📲 Instalar LinkCraft</h2><div id="inBody"></div><button id="installBack" class="btn primary">Volver</button></div></div>
 <div id="newsScreen" class="screen">
   <div class="card wideCard newsCard">
     <div class="cardHead"><h2>📰 Novedades</h2></div>
@@ -1678,7 +1685,7 @@ function hash3(x, y, z, s) {
   return (h >>> 0) / 4294967296;
 }
 
-const IS_TOUCH = matchMedia('(pointer: coarse)').matches || !('requestPointerLock' in document.documentElement);
+const IS_TOUCH = window.LinkCraftApp ? !!window.LinkCraftApp.touch() : matchMedia('(pointer: coarse)').matches || !('requestPointerLock' in document.documentElement);
 
 /* ==========================================================================
    §1 CONFIGURACIÓN Y AJUSTES
@@ -10738,7 +10745,7 @@ const hud = {
 // ---------- Pantallas ----------
 function showScreen(id) {
   $$('.screen').forEach((s) => s.classList.toggle('show', s.id === id));
-  const MENU = ['mainMenu', 'newsScreen', 'aboutScreen', 'worldsScreen', 'createScreen', 'loadingScreen'];
+  const MENU = ['mainMenu', 'newsScreen', 'installScreen', 'aboutScreen', 'worldsScreen', 'createScreen', 'loadingScreen'];
   const inMenu = MENU.includes(id) || (id === 'settingsScreen' && (game.state === 'menu' || game.state === 'loading'));
   document.body.classList.toggle('in-menu', inMenu);
   document.body.classList.toggle('overlay', !!id && !inMenu);
@@ -12921,7 +12928,7 @@ function loop(now) {
     $('#hudClock').textContent = `${game.env.clock()}`;
     if (settings.showFps) {
       const b = BIOMES[world.biomeAt(Math.floor(p.pos.x), Math.floor(p.pos.z))].name;
-      dbg.textContent = `LinkCraft 7.0  ${fps} FPS\nXYZ: ${localXZ(p.pos.x, p.pos.z)[0].toFixed(1)} / ${p.pos.y.toFixed(1)} / ${localXZ(p.pos.x, p.pos.z)[1].toFixed(1)}\n${DIM_NAMES[dimOf(p.pos.x, p.pos.z)]} · Bioma: ${b}\nChunks: ${world.chunks.size} · Entidades: ${game.entities.list.length}\nDía ${game.env.days + 1} ${game.env.clock()} · ${WEATHER_NAMES[game.env.weather]}\n` +
+      dbg.textContent = `LinkCraft 7.1  ${fps} FPS\nXYZ: ${localXZ(p.pos.x, p.pos.z)[0].toFixed(1)} / ${p.pos.y.toFixed(1)} / ${localXZ(p.pos.x, p.pos.z)[1].toFixed(1)}\n${DIM_NAMES[dimOf(p.pos.x, p.pos.z)]} · Bioma: ${b}\nChunks: ${world.chunks.size} · Entidades: ${game.entities.list.length}\nDía ${game.env.days + 1} ${game.env.clock()} · ${WEATHER_NAMES[game.env.weather]}\n` +
         (game.target ? `Mirando: ${BLOCKS[game.target.id].name}` : game.mobTarget ? `Mirando: ${game.mobTarget.spec.name} (${Math.ceil(game.mobTarget.hp)}♥)` : '');
     }
   }
@@ -13126,7 +13133,7 @@ class NetClient {
     this.leave();
     url = NetClient.normalize(url);
     if (!url) { this.status = 'Escribe la dirección del servidor'; return; }
-    if (location.protocol === 'https:' && /^ws:\/\/(?!localhost|127\.0\.0\.1)/i.test(url)) {
+    if (!window.LinkCraftApp && location.protocol === 'https:' && /^ws:\/\/(?!localhost|127\.0\.0\.1)/i.test(url)) {
       this.status = 'Esta página es segura (https) y el navegador solo deja conectar con wss:// o con ws://localhost. Abre el juego desde la dirección del propio servidor (por ejemplo http://' + url.slice(5) + ').'; return;
     }
     let ws;
@@ -15883,6 +15890,15 @@ $('#chatInput').placeholder = 'Escribe un mensaje o un comando (/ayuda)';
 
 /* ---------- Novedades ---------- */
 const CHANGELOG = [
+  { v: '7.1', name: 'LinkCraft como aplicación', date: 'diciembre de 2026', items: [
+    'APK para Android 5 o superior: teléfonos, tabletas y Chromebooks con Android. Se juega a pantalla completa y sin conexión.',
+    'Instalación desde el navegador en iPhone, iPad, Windows, Mac, Linux y ChromeOS. Después de abrirlo una vez con internet, también funciona sin conexión.',
+    'Icono propio: dos eslabones de bloques entrelazados, uno de hierba y otro de oro.',
+    'Botón «Instalar» en el menú principal, con los pasos para cada dispositivo.',
+    'En la aplicación de Android, el botón Atrás cierra menús y pausa la partida, y los mundos se exportan e importan eligiendo el archivo.',
+    'La aplicación de Android busca versiones nuevas del juego al abrirse con internet y las aplica la próxima vez.',
+    'Desde la aplicación de Android puedes entrar a servidores de tu red local (ws://), algo que el navegador bloquea en la página segura.',
+  ] },
   { v: '7.0', name: 'Todo nuevo a la vista y al oído', date: 'diciembre de 2026', items: [
     'CRIATURAS — Las criaturas comunes se rehicieron desde cero: vaca, cerdo, oveja, gallina, pato, conejo, zorro, lobo, ciervo, caballo, mula, oso, panda, rana, aves, peces, delfín, tiburón, calamar, tortuga, aldeanos, zombis, esqueletos, saqueadores, criaturas del Inframundo y del Vacío y más. Ahora tienen hocico, mandíbula, orejas, párpados, codos, rodillas y pezuñas.',
     'Cada parte tiene su propio material con relieve: pelaje, lana, piel, tela, cuero, metal, hueso, pluma, escama, cristal, piedra… y recibe la luz del sol. Los ojos, runas y brasas brillan en la oscuridad.',
@@ -17391,7 +17407,7 @@ Object.assign(NetClient.prototype, {
     this.leave();
     url = NetClient.normalize(url);
     if (!url) { this.status = 'Escribe la dirección del servidor'; return; }
-    if (location.protocol === 'https:' && /^ws:\/\/(?!localhost|127\.0\.0\.1)/i.test(url)) {
+    if (!window.LinkCraftApp && location.protocol === 'https:' && /^ws:\/\/(?!localhost|127\.0\.0\.1)/i.test(url)) {
       this.status = 'Esta página es segura (https) y el navegador solo deja conectar con wss:// o con ws://localhost. Abre el juego desde la dirección del propio servidor (por ejemplo http://' + url.slice(5) + ').'; return;
     }
     this.url = url; this.myName = name; this.srvPass = pass || '';
@@ -19022,7 +19038,7 @@ const biomeMusic = {
        navegadores) todo sigue funcionando con localStorage, como antes.
    ========================================================================== */
 const SAVE_VERSION = 5;          // 5 = LinkCraft 5.0 (mismo formato que la 4, con «game» y copias verificadas)
-const GAME_VERSION = '7.0';
+const GAME_VERSION = '7.1';
 const saveStore = {
   mode: 'local', db: null, cache: new Map(), ready: false, errors: 0, migrated: 0, emergencies: 0,
   open() {
@@ -25256,7 +25272,7 @@ const THEMES57 = {
 // Pantalla → estilo
 const SCREEN_TH = {
   pauseScreen: 'stone', settingsScreen: 'stone', statsScreen: 'stone', aboutScreen: 'stone', bakScreen: 'chest',
-  newsScreen: 'paper', logScreen: 'paper', dialogScreen: 'paper', mapScreen: 'paper', achScreen: 'gold', deathScreen: 'nether',
+  newsScreen: 'paper', installScreen: 'paper', logScreen: 'paper', dialogScreen: 'paper', mapScreen: 'paper', achScreen: 'gold', deathScreen: 'nether',
   charScreen: 'hero', grpScreen: 'banner', tradeScreen: 'market', termScreen: 'copper', elevScreen: 'iron',
   cookScreen: 'pot', petScreen: 'hay', signScreen: 'sign', worldsScreen: 'dirt', createScreen: 'dirt', mpScreen: 'dirt', roomScreen: 'dirt',
 };
@@ -27764,9 +27780,60 @@ bossFx.music = function (dt, b) {
 { const _v = v70.update; v70.update = function (dt) { _v.call(this, dt); bed70.steps(); }; const _bm = biomeMusic.update; biomeMusic.update = function (dt) { bed70.update(dt); return _bm.call(this, dt); }; const _as = applySettings; applySettings = function (key) { const r = _as.apply(this, arguments); if (key === 'amb' && sfx.ambBus) sfx.ambBus.gain.value = settings.amb; if (key === 'volume') sfx.setVolume(settings.volume); if (key === 'bushy' && world) for (const c of world.chunks.values()) c.dirty.fill(1); return r; }; }
 
 /* ==========================================================================
+   §74 APLICACIÓN: APK DE ANDROID E INSTALACIÓN DESDE EL NAVEGADOR (7.1)
+   ========================================================================== */
+const APP74 = window.LinkCraftApp || null;                  // puente con la app de Android (solo existe dentro del APK)
+const WEB74 = 'https://brun0carp.github.io/minicraft/';
+const INST74 = !!APP74 || navigator.standalone === true || ['standalone', 'fullscreen', 'minimal-ui'].some((m) => matchMedia(`(display-mode: ${m})`).matches);
+const inst74 = {
+  ev: null,                                                 // aviso de instalación del navegador, si lo ofrece
+  os() { const u = navigator.userAgent; if (/iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1)) return 'ios'; if (/Android/.test(u)) return 'android'; return /Macintosh/.test(u) ? 'mac' : 'pc'; },
+  render() {
+    const o = this.os(), web = this.ev ? '<button id="inWeb" class="btn">Instalar desde el navegador</button>' : '';
+    const S = {
+      android: ['🤖 Android', `<button id="inApk" class="btn primary">Descargar APK</button><ol><li>Abre el archivo <b>LinkCraft.apk</b> descargado.</li><li>Si el teléfono lo pide, permite instalar aplicaciones de esta fuente.</li><li>Toca <b>Instalar</b>. Necesita Android 5 o superior.</li></ol>`],
+      ios: ['🍎 iPhone y iPad', '<ol><li>Abre el juego en <b>Safari</b>.</li><li>Toca <b>Compartir</b>.</li><li>Elige <b>Añadir a pantalla de inicio</b>.</li></ol><p>iOS no admite archivos APK. Así queda con su icono y a pantalla completa.</p>'],
+      pc: ['💻 Windows, Linux y ChromeOS', (this.ev ? '' : '<ol><li>Abre el juego en <b>Chrome</b> o <b>Edge</b>.</li><li>Usa el icono de instalar de la barra de direcciones, o el menú del navegador → <b>Instalar</b>.</li></ol>') || '<p>Se instala con su propio icono y su ventana.</p>'],
+      mac: ['🖥️ Mac', '<ol><li>En <b>Safari</b>: Archivo → <b>Añadir al Dock</b>.</li><li>En <b>Chrome</b> o <b>Edge</b>: icono de instalar de la barra de direcciones.</li></ol>'],
+    };
+    const sec = (k, open) => `<details class="in74"${open ? ' open' : ''}><summary>${S[k][0]}</summary><div>${S[k][1]}${open ? web : ''}</div></details>`;
+    $('#inBody').innerHTML = sec(o, true) + Object.keys(S).filter((k) => k !== o).map((k) => sec(k, false)).join('') +
+      '<p class="in74n"><b>Tus mundos:</b> la aplicación guarda los suyos aparte. Para llevarlos, usa <b>Exportar todos</b> aquí (Un jugador) e <b>Importar archivo</b> en la aplicación.</p>';
+    $('#inApk') && ($('#inApk').onclick = () => { const a = document.createElement('a'); a.href = WEB74 + 'LinkCraft.apk'; a.download = 'LinkCraft.apk'; a.click(); hud.toast('Descargando LinkCraft.apk…', 3000); });
+    $('#inWeb') && ($('#inWeb').onclick = async () => { const e = this.ev; if (!e) return; this.ev = null; e.prompt(); try { await e.userChoice; } catch {} this.render(); });
+  },
+};
+addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); inst74.ev = e; if ($('#installScreen').classList.contains('show')) inst74.render(); });
+$('#btnInstall').onclick = () => { inst74.render(); showScreen('installScreen'); };
+$('#installBack').onclick = () => showScreen('mainMenu');
+document.body.classList.toggle('inst74', INST74); document.body.classList.toggle('app74', !!APP74);
+
+// Navegador: guarda el juego para abrirlo sin conexión
+if (!APP74 && location.protocol === 'https:' && 'serviceWorker' in navigator && /github\.io$/.test(location.hostname)) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+
+if (APP74) {
+  // Exportar: la app pregunta dónde guardar el archivo
+  const click = HTMLAnchorElement.prototype.click;
+  HTMLAnchorElement.prototype.click = function () { if (this.download && /^blob:/.test(this.href)) { const n = this.download; fetch(this.href).then((r) => r.text()).then((t) => APP74.saveFile(n, t)).catch(() => hud.toast('No se pudo exportar el archivo', 3000)); return; } return click.call(this); };
+  const copy = (t) => (APP74.copy(String(t)) ? Promise.resolve() : Promise.reject(new Error('copy')));
+  try { Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: copy } }); } catch {}
+}
+// Botón «Atrás» de Android: cierra lo que esté abierto, pausa la partida o avisa que ya se puede salir
+window.LCBack = () => {
+  const s = document.querySelector('.screen.show');
+  if (s && s.id === 'mainMenu') return 'exit';
+  if (s && s.id === 'loadingScreen') return 'wait';
+  const esc = () => (document.activeElement && document.activeElement !== document.body ? document.activeElement : document.body).dispatchEvent(new KeyboardEvent('keydown', { code: 'Escape', key: 'Escape', bubbles: true, cancelable: true }));
+  if (!s) { esc(); return 'ok'; }
+  const b = [...s.querySelectorAll('button[id]')].find((q) => /(Back|Close|Cancel|Resume)$/.test(q.id) && q.offsetParent); if (b) b.click(); else if (s.id !== 'deathScreen') esc(); return 'ok';
+};
+window.LCUpdated = () => { if (game.state === 'menu') hud.toast('Hay una versión nueva: se aplicará la próxima vez que abras el juego', 4500); };
+
+/* ==========================================================================
    ARRANQUE (al final: todos los sistemas ya están definidos)
    ========================================================================== */
 boot();
+if (APP74) requestAnimationFrame(() => requestAnimationFrame(() => APP74.ready()));
 </script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-# LinkCraft 7.0
+# LinkCraft 7.1
 
 Juego de supervivencia y construcción con bloques que corre en el navegador, en **un solo archivo HTML**. Antes se llamaba MiniCraft. La 5.0 cierra la evolución que empezó en MiniCraft 4.0. Los mundos, ajustes, logros y servidores de MiniCraft siguen funcionando.
 
@@ -12,6 +12,17 @@ Juego de supervivencia y construcción con bloques que corre en el navegador, en
 3. Elige **Jugar → Crear mundo nuevo**.
 
 Las partidas se guardan solas en el navegador (IndexedDB), con copias de seguridad automáticas.
+
+**Como aplicación, con su propio icono**
+
+| Dispositivo | Cómo se instala |
+|---|---|
+| Android 5 o superior | Descarga [`LinkCraft.apk`](https://brun0carp.github.io/minicraft/LinkCraft.apk) y ábrelo. Necesita «Android System WebView» 85 o superior, que se actualiza gratis en Play Store |
+| iPhone y iPad | Abre la versión publicada en Safari → Compartir → **Añadir a pantalla de inicio** (iOS no admite APK) |
+| Windows, Linux, ChromeOS | Chrome o Edge → icono de instalar de la barra de direcciones |
+| Mac | Safari → Archivo → **Añadir al Dock**, o Chrome/Edge |
+
+Las dos formas funcionan sin conexión. Cada una guarda sus propios mundos: para pasarlos, usa **Exportar todos** e **Importar archivo** en la lista de mundos. La app de Android busca versiones nuevas del juego al abrirse con internet y las aplica la próxima vez.
 
 **Multijugador**
 
@@ -173,6 +184,12 @@ Cada versión intermedia está detallada en el juego, en **Novedades**.
 - La enciclopedia es un cuaderno en blanco que se llena solo con lo que consigues, miras, ves y visitas, con fecha y bioma.
 - Cada entrada está dibujada a mano (lápiz y acuarela generados a partir del icono, del modelo 3D o como boceto del paisaje) y escrita en primera persona a partir de los datos del juego.
 - 6.0.1: arreglado el giro de las criaturas al golpearlas; menos memoria en el celular y aviso para bajar la calidad si el navegador se cerró de golpe.
+
+**LinkCraft como aplicación (7.1)**
+- APK para Android, instalación desde el navegador en el resto de los sistemas, icono propio y juego sin conexión.
+- Botón «Instalar» en el menú principal, con los pasos para cada dispositivo.
+- En la app de Android: pantalla completa, botón Atrás, exportar e importar archivos y servidores `ws://` de la red local.
+- El código está en [`android`](android). `build.sh` compila con el SDK oficial, `firmar.py` firma con la clave del autor (que no está en el repositorio) y `prueba.mjs` prueba el resultado en un emulador.
 
 **Todo nuevo a la vista y al oído (7.0)**
 - **Criaturas:** modelos rehechos con codos, rodillas, mandíbula, orejas y párpados, y 16 materiales con relieve (pelaje, lana, tela, metal, hueso, escama…). Los jefes, la araña y el murciélago conservan su forma y estrenan materiales.

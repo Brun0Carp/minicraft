@@ -1,0 +1,65 @@
+# Compila el APK de Android con el SDK oficial y, si LinkCraft.apk está en la rama, verifica su firma y lo prueba en emuladores.
+name: APK de Android
+on:
+  workflow_dispatch:
+  push:
+    branches: [apk-prueba]
+permissions:
+  contents: write
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - name: Compilar
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0" > /dev/null || true
+          mkdir -p salida; set -o pipefail; bash android/build.sh salida/LinkCraft-sin-firmar.apk 2>&1 | tee salida/compilar.txt
+          BT="$ANDROID_HOME/build-tools/35.0.0"; "$BT/aapt2" dump badging salida/LinkCraft-sin-firmar.apk > salida/ficha.txt
+          if [ -f LinkCraft.apk ]; then { "$BT/apksigner" verify --verbose --print-certs --min-sdk-version 21 LinkCraft.apk; "$BT/zipalign" -c -v 4 LinkCraft.apk | tail -1; } > salida/firma.txt 2>&1 || true; cat salida/firma.txt; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: compilado, path: salida }
+  probar:
+    needs: compilar
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { api: 22, tag: default, abi: x86 }
+          - { api: 31, tag: google_apis, abi: x86_64 }
+          - { api: 30, tag: google_apis, abi: x86_64 }
+          - { api: 33, tag: google_apis, abi: x86_64 }
+          - { api: 35, tag: google_apis, abi: x86_64 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Emulador
+        if: hashFiles('LinkCraft.apk') != ''
+        timeout-minutes: 35
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+          S="$ANDROID_HOME/cmdline-tools/latest/bin"; I="system-images;android-${{ matrix.api }};${{ matrix.tag }};${{ matrix.abi }}"; export PATH="$PATH:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator"
+          yes | "$S/sdkmanager" "$I" emulator platform-tools > /dev/null; echo no | "$S/avdmanager" create avd -n t -k "$I" -d pixel_5 --force
+          export ANDROID_AVD_HOME="$(dirname "$(find "$HOME" -name t.ini -path '*avd*' | head -1)")"
+          nohup emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 3072 -cores 4 > emu.txt 2>&1 &
+          timeout 400 adb wait-for-device; timeout 400 bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 3; done'; sleep 15; adb shell input keyevent 82 || true
+          timeout 1500 node android/prueba.mjs LinkCraft.apk salida/api${{ matrix.api }} || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "prueba-${{ matrix.api }}", path: salida, if-no-files-found: ignore }
+  resultados:
+    needs: [compilar, probar]
+    if: always() && github.ref == 'refs/heads/apk-prueba'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: r }
+      - name: Guardar resultados en la rama apk-resultados
+        run: |
+          cd r; git init -q -b apk-resultados; git config user.name github-actions; git config user.email github-actions@github.com
+          git add -A; git commit -q -m "Resultados de ${GITHUB_SHA}"; git push -q -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" apk-resultados

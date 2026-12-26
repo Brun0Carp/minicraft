@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.github.brun0carp.linkcraft"
+    android:versionCode="@VCODE@" android:versionName="@VNAME@" android:installLocation="auto">
+  <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="35" />
+  <uses-permission android:name="android.permission.INTERNET" />
+  <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+  <uses-feature android:name="android.hardware.gamepad" android:required="false" />
+  <uses-feature android:name="android.hardware.screen.landscape" android:required="false" />
+  <uses-feature android:name="android.hardware.screen.portrait" android:required="false" />
+  <supports-screens android:smallScreens="true" android:normalScreens="true" android:largeScreens="true" android:xlargeScreens="true" android:anyDensity="true" android:resizeable="true" />
+  <!-- usesCleartextTraffic: hace falta para entrar a servidores de la red local (ws://192.168.…) -->
+  <application android:label="LinkCraft" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round"
+      android:theme="@style/Juego" android:isGame="true" android:appCategory="game" android:largeHeap="true" android:hardwareAccelerated="true"
+      android:usesCleartextTraffic="true" android:allowBackup="true" android:resizeableActivity="true" android:extractNativeLibs="false">
+    <meta-data android:name="android.max_aspect" android:value="3.0" />
+    <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask" android:windowSoftInputMode="adjustResize"
+        android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|keyboard|keyboardHidden|navigation|uiMode|fontScale|layoutDirection|locale">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+      <!-- enlaces de invitación a salas -->
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <category android:name="android.intent.category.BROWSABLE" />
+        <data android:scheme="https" android:host="brun0carp.github.io" android:pathPrefix="/minicraft/" />
+      </intent-filter>
+    </activity>
+  </application>
+</manifest>
