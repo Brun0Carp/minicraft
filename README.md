@@ -1,4 +1,4 @@
-# LinkCraft 7.3
+# LinkCraft 8.0
 
 Juego de supervivencia y construcción con bloques que corre en el navegador, en **un solo archivo HTML**. Antes se llamaba MiniCraft. La 5.0 cierra la evolución que empezó en MiniCraft 4.0. Los mundos, ajustes, logros y servidores de MiniCraft siguen funcionando.
 
@@ -57,7 +57,7 @@ Para jugar por internet, opciones y comandos, mira [`server/README.md`](server/R
 | Minar / usar | clic izquierdo / derecho | botones Minar y Usar | RT / LT |
 | Cámara (1.ª / 3.ª persona) | V o F5 | 🎥 | Pausa → Cámara |
 | Inventario, mapa, misiones | E, M, J | 🎒 🗺 📜 | Y, Select, cruceta |
-| Personaje, mochila, enciclopedia | H, B, K | Pausa → … | Pausa → … |
+| Personaje (clase y habilidades), mochila, enciclopedia | H, B, K | Pausa → … | Pausa → … |
 | Habilidad de clase / zoom | C / Z (mantener) | ✦ / 🔍 | Cruceta derecha / mantener R3 |
 | Chat y panel de grupo (multijugador) | T, G (Tab: lista de jugadores) | 💬 👥 | Pausa → Grupo |
 
@@ -194,6 +194,14 @@ Cada versión intermedia está detallada en el juego, en **Novedades**.
 - Cada entrada está dibujada a mano (lápiz y acuarela generados a partir del icono, del modelo 3D o como boceto del paisaje) y escrita en primera persona a partir de los datos del juego.
 - 6.0.1: arreglado el giro de las criaturas al golpearlas; menos memoria en el celular y aviso para bajar la calidad si el navegador se cerró de golpe.
 
+**Gente con historia (8.0)**
+- **Personaje:** editor de aspecto con vista previa en 3D. Cuerpo, altura, piel, cara, 20 peinados, barba, ropa por partes, accesorios y colores, todo con piezas en relieve. Seis conjuntos guardados y botón al azar. Lo ven también los demás jugadores.
+- **Aldeanos como personas:** nombre y apellido, género, edad, personalidad, pasatiempos, gustos, familia y oficio. Hay cinco oficios nuevos: panadero, pescador, bibliotecario, curandero y maestro.
+- **Familia:** conversar, regalar, casarse, tener hijos que crecen y tienen su propia familia. **Pausa → Familia** muestra el árbol genealógico y las personas que conoces.
+- **Aldeas de cuatro tamaños** en los mundos nuevos: chica, mediana, grande y muy grande, con municipalidad, escuela, biblioteca, posada, mercado y más.
+- **Regla nueva:** «Las personas cumplen años», para que nadie envejezca si la apagas.
+- En las salas, cada jugador tiene su propia familia y sus propias amistades. Los demás ven a quien te acompaña, pero dos jugadores no pueden casarse entre sí.
+
 **Las reglas del mundo (7.3)**
 - **Luz:** motor nuevo que avanza bloque a bloque, no atraviesa paredes y se recalcula solo donde hubo un cambio. La carga del terreno al moverse es más rápida.
 - **Monstruos:** aparecen solo sin luz de bloque (en cuevas a cualquier hora, afuera de noche), a más de 24 bloques, en grupos pequeños y con cupo propio para las cuevas. Se puede marcar en el suelo dónde aparecen.
@@ -259,11 +267,12 @@ Cada versión intermedia está detallada en el juego, en **Novedades**.
 
 ## Explicación de los cambios
 
-- **Un solo HTML.** El juego sigue siendo un único `index.html` hecho por secciones numeradas (§1 núcleo, §2 bloques… §49 multijugador 4.9, §50 LinkCraft 5.0… §65 a §73 LinkCraft 7.0, §74 y §75 aplicación y partidas con amigos, §76 motor de luz, §77 reglas del mundo).
+- **Un solo HTML.** El juego sigue siendo un único `index.html` hecho por secciones numeradas (§1 núcleo, §2 bloques… §49 multijugador 4.9, §50 LinkCraft 5.0… §65 a §73 LinkCraft 7.0, §74 y §75 aplicación y partidas con amigos, §76 motor de luz, §77 reglas del mundo, §78 y §79 cuerpos y editor de personaje, §80 personas y familias, §81 tamaños de aldea).
   - Cada versión agrega su sección y engancha sus cambios en las funciones existentes envolviéndolas, sin reemplazar sistemas completos.
   - Así no se eliminó ninguna función anterior.
 - **Compatibilidad de mundos:**
   - Los mundos creados antes de la 4.2 conservan su generador (`gen`).
+  - Las aldeas de cuatro tamaños usan el generador 6. Los mundos anteriores a la 8.0 conservan sus aldeas, y sus vecinos reciben una ficha y una familia.
   - Los bloques nuevos usan identificadores a partir de 1024 y no cambian los anteriores.
   - Las partidas guardadas se migran sin perder datos: formato 5, con el número de versión del juego.
 - **Seguridad del guardado:**

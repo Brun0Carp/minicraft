@@ -70,7 +70,7 @@ const WEATHERS = ['clear', 'rain', 'storm', 'fog'], BUILD = ['all', 'trusted', '
 const DEFAULT_CODE = 'INICIO', CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const DROP_LIFE = 300000, MAX_DROPS = 600;
 // 7.3: reglas del mundo (clave → valor máximo); el juego aplica cada una
-const RULES = { mobs: 1, animals: 1, day: 1, weather: 1, keepInv: 1, fall: 1, regen: 1, gravity: 1, decay: 1, growth: 4 };
+const RULES = { mobs: 1, animals: 1, day: 1, weather: 1, keepInv: 1, fall: 1, regen: 1, gravity: 1, decay: 1, growth: 4, aging: 1 };
 const cleanRules = (o) => { const r = {}; if (o && typeof o === 'object') for (const k in RULES) if (isInt(o[k], 0, RULES[k])) r[k] = o[k]; return r; };
 // 4.9
 const FEATURES = ['teams', 'tchest', 'trade', 'claims', 'locks', 'perm', 'coop', 'gev', 'invite', 'pings'];
@@ -109,7 +109,7 @@ const index = new Map();          // código → resumen de todas las salas guar
 class Room {
   constructor(code, file) {
     this.code = code; this.file = file;
-    this.W = { v: 2, gen: 5, seed: 0, mode: 'survival', time: 0.045, days: 0, weather: 'clear', weatherT: 600, tiles: {}, players: {}, bosses: {},
+    this.W = { v: 2, gen: 6, seed: 0, mode: 'survival', time: 0.045, days: 0, weather: 'clear', weatherT: 600, tiles: {}, players: {}, bosses: {},
       name: 'Sala', owner: null, trusted: [], banned: [], max: Math.min(8, cfg.max), pvp: true, cheats: true, build: 'all', priv: false, pass: '', rules: {}, created: Date.now(),
       teams: {}, claims: [], locks: {}, perm: {}, coop: null, names: {} };
     this.trades = new Map();        // comercios abiertos: id → { a, b, offer: {a, b}, ready: {a, b} }
@@ -130,7 +130,7 @@ class Room {
         const d = JSON.parse(fs.readFileSync(f, 'utf8'));
         if (!Number.isFinite(d.seed)) throw new Error('sin semilla');
         const W = this.W;
-        Object.assign(W, { gen: [2, 3, 4, 5].includes(d.gen) ? d.gen : 1, seed: d.seed, mode: d.mode === 'creative' ? 'creative' : 'survival', time: +d.time || 0, days: d.days | 0,
+        Object.assign(W, { gen: [2, 3, 4, 5, 6].includes(d.gen) ? d.gen : 1, seed: d.seed, mode: d.mode === 'creative' ? 'creative' : 'survival', time: +d.time || 0, days: d.days | 0,
           weather: WEATHERS.includes(d.weather) ? d.weather : 'clear', weatherT: +d.weatherT || 600, tiles: d.tiles || {}, players: d.players || {}, bosses: d.bosses || {} });
         if (d.v >= 2) Object.assign(W, { name: String(d.name || W.name).slice(0, 32), owner: d.owner || null, trusted: Array.isArray(d.trusted) ? d.trusted : [],
           banned: Array.isArray(d.banned) ? d.banned : [], max: isInt(d.max, 1, 64) ? d.max : W.max, pvp: d.pvp !== false, cheats: d.cheats !== false,
