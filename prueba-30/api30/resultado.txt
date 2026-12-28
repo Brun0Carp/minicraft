@@ -1,0 +1,6 @@
+Android 11 API 30 x86_64 · WebView Current WebView package (name, version): (com.google.android.webview, 83.0.4103.106)
+INSTALAR Performing Streamed Install
+Success
+ABRIR Starting: Intent { cmp=io.github.brun0carp.linkcraft/.MainActivity } Status: ok LaunchState: COLD Activity: io.github.brun0carp.linkcraft/.MainActivity TotalTime: 1783 WaitTime: 1793 Complete
+SIN DEPURACION: puede ser el aviso de WebView antiguo ["text=\"LinkCraft necesita una versión más nueva de «Android System WebView».&#10;&#10;Actualízala gratis desde Play Store y vuelve a abrir el juego.\"","text=\"ACTUALIZAR WEBVIEW\""]
+FIN

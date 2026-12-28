@@ -1,0 +1,228 @@
+12-28 14:36:22.890   514   872 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.brun0carp.linkcraft/.MainActivity} from uid 2000
+12-28 14:36:22.991   514   741 D CoreBackPreview: Window{b837a71 u0 Splash Screen io.github.brun0carp.linkcraft}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@1f348d7, mPriority=0}
+12-28 14:36:23.044   514   545 I ActivityManager: Start proc 4210:io.github.brun0carp.linkcraft/u0a174 for next-top-activity {io.github.brun0carp.linkcraft/io.github.brun0carp.linkcraft.MainActivity}
+12-28 14:36:23.049  4210  4210 I 0carp.linkcraft: Using CollectorTypeCC GC.
+12-28 14:36:23.050  4210  4210 W 0carp.linkcraft: Unexpected CPU variant for x86: x86_64.
+12-28 14:36:23.050  4210  4210 W 0carp.linkcraft: Known variants: atom, sandybridge, silvermont, kabylake, default
+12-28 14:36:23.288  4210  4210 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~UcWgOpLsERzctZCHvo3clQ==/io.github.brun0carp.linkcraft-MgZhqLxNlexOTZaInpDCVg==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~UcWgOpLsERzctZCHvo3clQ==/io.github.brun0carp.linkcraft-MgZhqLxNlexOTZaInpDCVg==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.brun0carp.linkcraft
+12-28 14:36:23.316  4210  4210 V GraphicsEnvironment: ANGLE Developer option for 'io.github.brun0carp.linkcraft' set to: 'default'
+12-28 14:36:23.316  4210  4210 V GraphicsEnvironment: ANGLE GameManagerService for io.github.brun0carp.linkcraft: false
+12-28 14:36:23.532  4210  4210 W 0carp.linkcraft: Entry not found
+12-28 14:36:23.652  4210  4295 I cr_VariationsUtils: Failed reading seed file "/data/user/0/io.github.brun0carp.linkcraft/app_webview/variations_seed_new"
+12-28 14:36:23.652  4210  4295 I cr_VariationsUtils: Failed reading seed file "/data/user/0/io.github.brun0carp.linkcraft/app_webview/variations_seed"
+12-28 14:36:23.717   514   545 I ActivityManager: Start proc 4300:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {io.github.brun0carp.linkcraft/org.chromium.content.app.SandboxedProcessService0:0}
+12-28 14:36:24.080  4210  4336 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-28 14:36:24.080  4210  4332 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-28 14:36:24.118   514  1815 D ConnectivityService: requestNetwork for uid/pid:10174/4210 activeRequest: null callbackRequest: 101 [NetworkRequest [ REQUEST id=102, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: io.github.brun0carp.linkcraft UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-28 14:36:24.119   514   747 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=102, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: io.github.brun0carp.linkcraft UnderlyingNetworks: Null] ]
+12-28 14:36:24.119   514   747 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=102, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: io.github.brun0carp.linkcraft UnderlyingNetworks: Null] ]
+12-28 14:36:24.119   514   747 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=102, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: io.github.brun0carp.linkcraft UnderlyingNetworks: Null] ]
+12-28 14:36:24.119   514   747 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=102, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: io.github.brun0carp.linkcraft UnderlyingNetworks: Null] ]
+12-28 14:36:24.300   514   874 D CoreBackPreview: Window{673a46b u0 io.github.brun0carp.linkcraft/io.github.brun0carp.linkcraft.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@be8e461, mPriority=0}
+12-28 14:36:24.599  1364  1420 W SingleHostAsyncVerifier: Error performing check:  [CONTEXT service_id=244 ]
+12-28 14:36:24.923   514   533 I ActivityTaskManager: Displayed io.github.brun0carp.linkcraft/.MainActivity: +1s995ms
+12-28 14:36:25.003  1625  1625 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.brun0carp.linkcraft fieldId=-1 fieldName=null extras=null}, false)
+12-28 14:36:25.668   514  1932 W InputManager-JNI: Input channel object 'b837a71 Splash Screen io.github.brun0carp.linkcraft (client)' was disposed without first being removed with the input manager!
+12-28 14:36:25.671   514   594 D CoreBackPreview: Window{b837a71 u0 Splash Screen io.github.brun0carp.linkcraft EXITING}: Setting back callback null
+12-28 14:36:26.166  3129  3292 I SnapshotHandler: Unable to retrieve flag snapshot for com.google.android.libraries.consentverifier#com.google.android.apps.messaging, using defaults.
+12-28 14:36:27.603  3129  3415 W BugleNetwork: 	at org.chromium.net.impl.CronetBidirectionalStream.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):3)
+12-28 14:36:27.604  3129  3415 W BugleNetwork: 	at org.chromium.net.impl.CronetBidirectionalStream.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):3)
+12-28 14:36:28.622  1364  1420 W SingleHostAsyncVerifier: Error performing check:  [CONTEXT service_id=244 ]
+12-28 14:36:28.622  1364  1420 W SingleHostAsyncVerifier: Out of retries on: # dmsa@e7ecee0c [CONTEXT service_id=244 ]
+12-28 14:36:28.675  1364  2802 W SingleHostAsyncVerifier: Error performing check:  [CONTEXT service_id=244 ]
+12-28 14:36:28.676  1364  3035 W SingleHostAsyncVerifier: Error performing check:  [CONTEXT service_id=244 ]
+12-28 14:36:28.682  1364  4690 W SingleHostAsyncVerifier: Error performing check:  [CONTEXT service_id=244 ]
+12-28 14:36:28.683  1364  4691 W SingleHostAsyncVerifier: Error performing check:  [CONTEXT service_id=244 ]
+12-28 14:36:28.684  1364  4689 W SingleHostAsyncVerifier: Error performing check:  [CONTEXT service_id=244 ]
+12-28 14:36:28.684  1364  4687 W SingleHostAsyncVerifier: Error performing check:  [CONTEXT service_id=244 ]
+12-28 14:36:28.684  1364  4688 W SingleHostAsyncVerifier: Error performing check:  [CONTEXT service_id=244 ]
+12-28 14:36:28.686  1364  1420 W SingleHostAsyncVerifier: Error performing check:  [CONTEXT service_id=244 ]
+12-28 14:36:28.691  1364  4684 W SingleHostAsyncVerifier: Error performing check:  [CONTEXT service_id=244 ]
+12-28 14:36:28.708  1364  3189 W SingleHostAsyncVerifier: Error performing check:  [CONTEXT service_id=244 ]
+12-28 14:36:28.712  1364  4686 W SingleHostAsyncVerifier: Error performing check:  [CONTEXT service_id=244 ]
+12-28 14:36:28.717  1364  4685 W SingleHostAsyncVerifier: Error performing check:  [CONTEXT service_id=244 ]
+12-28 14:36:29.772  1625  1625 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.brun0carp.linkcraft fieldId=-1 fieldName=null extras=null}, true)
+12-28 14:36:32.232  1146  3493 W HeterodyneSyncer: 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-28 14:36:32.252  1146  1400 W HeterodyneSyncer: 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-28 14:36:32.253  1146  3493 E HeterodyneSyncTaskChime: 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-28 14:36:32.290  1146  1400 E bwfc    : 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-28 14:36:32.369  1146  2429 W HeterodyneSyncer: 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-28 14:36:32.377  1146  2429 E bwfc    : 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-28 14:36:32.706  1364  1420 W SingleHostAsyncVerifier: Error performing check:  [CONTEXT service_id=244 ]
+12-28 14:36:32.706  1364  4687 W SingleHostAsyncVerifier: Error performing check:  [CONTEXT service_id=244 ]
+12-28 14:36:32.706  1364  4688 W SingleHostAsyncVerifier: Error performing check:  [CONTEXT service_id=244 ]
+12-28 14:36:32.706  1364  4690 W SingleHostAsyncVerifier: Error performing check:  [CONTEXT service_id=244 ]
+12-28 14:36:32.706  1364  4689 W SingleHostAsyncVerifier: Error performing check:  [CONTEXT service_id=244 ]
+12-28 14:36:32.707  1364  2802 W SingleHostAsyncVerifier: Error performing check:  [CONTEXT service_id=244 ]
+12-28 14:36:32.707  1364  4684 W SingleHostAsyncVerifier: Error performing check:  [CONTEXT service_id=244 ]
+12-28 14:36:32.708  1364  3035 W SingleHostAsyncVerifier: Error performing check:  [CONTEXT service_id=244 ]
+12-28 14:36:32.710  1364  4691 W SingleHostAsyncVerifier: Error performing check:  [CONTEXT service_id=244 ]
+12-28 14:36:32.712  1364  3189 W SingleHostAsyncVerifier: Error performing check:  [CONTEXT service_id=244 ]
+12-28 14:36:32.720  1364  4685 W SingleHostAsyncVerifier: Error performing check:  [CONTEXT service_id=244 ]
+12-28 14:36:32.722  1364  4686 W SingleHostAsyncVerifier: Error performing check:  [CONTEXT service_id=244 ]
+12-28 14:36:36.316  1364  1442 V Backup  : [ClearcutLoggerWithVerifier] Logging to Clearcut eventCode: 30, event: # dirw@b5357b6b
+12-28 14:36:36.454  1146  2429 W HeterodyneSyncer: 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-28 14:36:36.642  1146  2429 E bwfc    : 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-28 14:36:36.825  1364  3189 W SingleHostAsyncVerifier: Error performing check:  [CONTEXT service_id=244 ]
+12-28 14:36:36.825  1364  4687 W SingleHostAsyncVerifier: Error performing check:  [CONTEXT service_id=244 ]
+12-28 14:36:36.825  1364  4687 W SingleHostAsyncVerifier: Out of retries on: # dmsa@2cbe911d [CONTEXT service_id=244 ]
+12-28 14:36:36.825  1364  4688 W SingleHostAsyncVerifier: Error performing check:  [CONTEXT service_id=244 ]
+12-28 14:36:36.825  1364  4685 W SingleHostAsyncVerifier: Error performing check:  [CONTEXT service_id=244 ]
+12-28 14:36:36.825  1364  4685 W SingleHostAsyncVerifier: Out of retries on: # dmsa@2cbe911d [CONTEXT service_id=244 ]
+12-28 14:36:36.825  1364  4688 W SingleHostAsyncVerifier: Out of retries on: # dmsa@2cbe911d [CONTEXT service_id=244 ]
+12-28 14:36:36.826  1364  4686 W SingleHostAsyncVerifier: Error performing check:  [CONTEXT service_id=244 ]
+12-28 14:36:36.826  1364  4686 W SingleHostAsyncVerifier: Out of retries on: # dmsa@2cbe911d [CONTEXT service_id=244 ]
+12-28 14:36:36.826  1364  4691 W SingleHostAsyncVerifier: Error performing check:  [CONTEXT service_id=244 ]
+12-28 14:36:36.826  1364  4691 W SingleHostAsyncVerifier: Out of retries on: # dmsa@2cbe911d [CONTEXT service_id=244 ]
+12-28 14:36:36.826  1364  3035 W SingleHostAsyncVerifier: Error performing check:  [CONTEXT service_id=244 ]
+12-28 14:36:36.826  1364  3035 W SingleHostAsyncVerifier: Out of retries on: # dmsa@2cbe911d [CONTEXT service_id=244 ]
+12-28 14:36:36.827  1364  3189 W SingleHostAsyncVerifier: Out of retries on: # dmsa@2cbe911d [CONTEXT service_id=244 ]
+12-28 14:36:36.827  1364  4689 W SingleHostAsyncVerifier: Error performing check:  [CONTEXT service_id=244 ]
+12-28 14:36:36.827  1364  4689 W SingleHostAsyncVerifier: Out of retries on: # dmsa@2cbe911d [CONTEXT service_id=244 ]
+12-28 14:36:36.832  1364  4684 W SingleHostAsyncVerifier: Error performing check:  [CONTEXT service_id=244 ]
+12-28 14:36:36.832  1364  4684 W SingleHostAsyncVerifier: Out of retries on: # dmsa@2cbe911d [CONTEXT service_id=244 ]
+12-28 14:36:36.832  1364  4690 W SingleHostAsyncVerifier: Error performing check:  [CONTEXT service_id=244 ]
+12-28 14:36:36.832  1364  4690 W SingleHostAsyncVerifier: Out of retries on: # dmsa@2cbe911d [CONTEXT service_id=244 ]
+12-28 14:36:36.839  1364  1420 W SingleHostAsyncVerifier: Error performing check:  [CONTEXT service_id=244 ]
+12-28 14:36:36.839  1364  1420 W SingleHostAsyncVerifier: Out of retries on: # dmsa@2cbe911d [CONTEXT service_id=244 ]
+12-28 14:36:36.839  1364  2802 W SingleHostAsyncVerifier: Error performing check:  [CONTEXT service_id=244 ]
+12-28 14:36:36.839  1364  2802 W SingleHostAsyncVerifier: Out of retries on: # dmsa@2cbe911d [CONTEXT service_id=244 ]
+12-28 14:36:37.163  1146  1400 W HeterodyneSyncer: 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-28 14:36:37.232  1146  1400 E bwfc    : 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-28 14:36:37.402  1146  2429 W HeterodyneSyncer: 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-28 14:36:37.428  1146  2429 E bwfc    : 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-28 14:36:37.574  1146  2429 W HeterodyneSyncer: 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-28 14:36:37.653  1146  2429 E bwfc    : 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-28 14:36:37.754  1146  2429 W HeterodyneSyncer: 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-28 14:36:37.874  1146  2429 E bwfc    : 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-28 14:36:37.999  1146  2429 W HeterodyneSyncer: 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-28 14:36:38.007  1146  2429 E bwfc    : 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-28 14:36:38.062  1146  2429 W HeterodyneSyncer: 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-28 14:36:38.183  1146  2429 E bwfc    : 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-28 14:36:38.284  1146  2429 W HeterodyneSyncer: 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-28 14:36:38.304  1146  2429 E bwfc    : 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-28 14:36:38.380  1146  2429 W HeterodyneSyncer: 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-28 14:36:38.638  1146  2429 E bwfc    : 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-28 14:36:47.790  1146  2340 W HeterodyneSyncer: 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-28 14:36:47.799  1146  2340 E bwfc    : 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-28 14:36:47.886  4210  4357 D 0carp.linkcraft: PlayerBase::PlayerBase()
+12-28 14:36:56.240  1625  1625 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0xc0a1(WebEditText) imeOptions=0x12000005 privateImeOptions=null actionName=NEXT actionLabel=null actionId=0 initialSelStart=7 initialSelEnd=7 initialCapsMode=0x0 hintText=null label=null packageName=io.github.brun0carp.linkcraft fieldId=-1 fieldName=null extras=null}, true)
+12-28 14:36:56.269  1625  1625 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0xc0a1(WebEditText) imeOptions=0x12000005 privateImeOptions=null actionName=NEXT actionLabel=null actionId=0 initialSelStart=7 initialSelEnd=7 initialCapsMode=0x0 hintText=null label=null packageName=io.github.brun0carp.linkcraft fieldId=-1 fieldName=null extras=null}, false)
+12-28 14:36:56.479   514  1000 D ContentCapturePerUserService: Notified activity assist data for activity: Token{3989cdf ActivityRecord{b40ed2c u0 io.github.brun0carp.linkcraft/.MainActivity} t9}} without a session Id
+12-28 14:36:56.682  1625  1625 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0xc0a1(WebEditText) imeOptions=0x12000005 privateImeOptions=null actionName=NEXT actionLabel=null actionId=0 initialSelStart=7 initialSelEnd=7 initialCapsMode=0x0 hintText=null label=null packageName=io.github.brun0carp.linkcraft fieldId=-1 fieldName=null extras=null, IncognitoMode = false, DeviceLocked = false
+12-28 14:36:56.978   514  1185 D CoreBackPreview: Window{673a46b u0 io.github.brun0carp.linkcraft/io.github.brun0carp.linkcraft.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b033b70, mPriority=0}
+12-28 14:37:06.465   514   809 D CoreBackPreview: Window{673a46b u0 io.github.brun0carp.linkcraft/io.github.brun0carp.linkcraft.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@1a6d6ec, mPriority=0}
+12-28 14:37:10.049  1625  1625 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.brun0carp.linkcraft fieldId=-1 fieldName=null extras=null}, true)
+12-28 14:37:20.749  1146  2429 W HeterodyneSyncer: 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-28 14:37:20.764  1146  2429 E bwfc    : 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-28 14:37:44.219  1625  1625 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.brun0carp.linkcraft fieldId=-1 fieldName=null extras=null}, true)
+12-28 14:37:44.636   514  1657 I WindowManager: finishDrawing of orientation change: Window{673a46b u0 io.github.brun0carp.linkcraft/io.github.brun0carp.linkcraft.MainActivity} 620ms
+12-28 14:37:44.645   514   537 I WindowManager: Screen frozen for +889ms due to Window{673a46b u0 io.github.brun0carp.linkcraft/io.github.brun0carp.linkcraft.MainActivity}
+12-28 14:37:45.359  1625  1625 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.brun0carp.linkcraft fieldId=-1 fieldName=null extras=null}, false)
+12-28 14:37:51.405  1625  1625 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.brun0carp.linkcraft fieldId=-1 fieldName=null extras=null}, true)
+12-28 14:37:51.973   514   594 I WindowManager: finishDrawing of orientation change: Window{673a46b u0 io.github.brun0carp.linkcraft/io.github.brun0carp.linkcraft.MainActivity} 671ms
+12-28 14:37:51.996   514   537 I WindowManager: Screen frozen for +903ms due to Window{673a46b u0 io.github.brun0carp.linkcraft/io.github.brun0carp.linkcraft.MainActivity}
+12-28 14:37:52.228  1146  2429 W HeterodyneSyncer: 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-28 14:37:52.237  1146  2429 E bwfc    : 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-28 14:37:52.824  1625  1625 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.brun0carp.linkcraft fieldId=-1 fieldName=null extras=null}, false)
+12-28 14:38:00.176   514  3071 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.brun0carp.linkcraft/.MainActivity} from uid 2000
+12-28 14:38:00.433  1625  1625 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.brun0carp.linkcraft fieldId=-1 fieldName=null extras=null}, false)
+12-28 14:38:08.950   514  1666 I ActivityManager: Force stopping io.github.brun0carp.linkcraft appid=10174 user=0: from pid 5577
+12-28 14:38:08.951   514  1666 I ActivityManager: Killing 4210:io.github.brun0carp.linkcraft/u0a174 (adj 0): stop io.github.brun0carp.linkcraft due to from pid 5577
+12-28 14:38:08.952   514  1666 W ActivityTaskManager: Force removing ActivityRecord{b40ed2c u0 io.github.brun0carp.linkcraft/.MainActivity} t9 f}}: app died, no saved state
+12-28 14:38:08.955   514  1666 W InputManager-JNI: Input channel object '673a46b io.github.brun0carp.linkcraft/io.github.brun0carp.linkcraft.MainActivity (client)' was disposed without first being removed with the input manager!
+12-28 14:38:08.992  1057  1057 D CarrierSvcBindHelper: onHandleForceStop: [io.github.brun0carp.linkcraft]
+12-28 14:38:09.043   514  1668 V ActivityManager: Got obituary of 4210:io.github.brun0carp.linkcraft
+12-28 14:38:09.074   514   754 D ConnectivityService: releasing NetworkRequest [ REQUEST id=102, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: io.github.brun0carp.linkcraft UnderlyingNetworks: Null] ] (release request)
+12-28 14:38:11.004   514  1666 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.brun0carp.linkcraft/.MainActivity} from uid 2000
+12-28 14:38:11.015   514   545 I ActivityManager: Start proc 5590:io.github.brun0carp.linkcraft/u0a174 for next-top-activity {io.github.brun0carp.linkcraft/io.github.brun0carp.linkcraft.MainActivity}
+12-28 14:38:11.024  5590  5590 I 0carp.linkcraft: Using CollectorTypeCC GC.
+12-28 14:38:11.026   514   874 D CoreBackPreview: Window{953b9cf u0 Splash Screen io.github.brun0carp.linkcraft}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@7f7d265, mPriority=0}
+12-28 14:38:11.028  5590  5590 W 0carp.linkcraft: Unexpected CPU variant for x86: x86_64.
+12-28 14:38:11.028  5590  5590 W 0carp.linkcraft: Known variants: atom, sandybridge, silvermont, kabylake, default
+12-28 14:38:11.108  5590  5590 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~UcWgOpLsERzctZCHvo3clQ==/io.github.brun0carp.linkcraft-MgZhqLxNlexOTZaInpDCVg==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~UcWgOpLsERzctZCHvo3clQ==/io.github.brun0carp.linkcraft-MgZhqLxNlexOTZaInpDCVg==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.brun0carp.linkcraft
+12-28 14:38:11.131  5590  5590 V GraphicsEnvironment: ANGLE Developer option for 'io.github.brun0carp.linkcraft' set to: 'default'
+12-28 14:38:11.131  5590  5590 V GraphicsEnvironment: ANGLE GameManagerService for io.github.brun0carp.linkcraft: false
+12-28 14:38:11.251  5590  5590 W 0carp.linkcraft: Entry not found
+12-28 14:38:11.409   514   545 I ActivityManager: Start proc 5622:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {io.github.brun0carp.linkcraft/org.chromium.content.app.SandboxedProcessService0:0}
+12-28 14:38:11.496  1146  5189 W HeterodyneSyncer: 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-28 14:38:11.501  1146  5189 E bwfc    : 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-28 14:38:11.535   514   530 D ConnectivityService: requestNetwork for uid/pid:10174/5590 activeRequest: null callbackRequest: 132 [NetworkRequest [ REQUEST id=133, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: io.github.brun0carp.linkcraft UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-28 14:38:11.536   514   747 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=133, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: io.github.brun0carp.linkcraft UnderlyingNetworks: Null] ]
+12-28 14:38:11.536   514   747 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=133, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: io.github.brun0carp.linkcraft UnderlyingNetworks: Null] ]
+12-28 14:38:11.536   514   747 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=133, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: io.github.brun0carp.linkcraft UnderlyingNetworks: Null] ]
+12-28 14:38:11.536   514   747 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=133, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: io.github.brun0carp.linkcraft UnderlyingNetworks: Null] ]
+12-28 14:38:11.619   514  1162 D CoreBackPreview: Window{e0881 u0 io.github.brun0carp.linkcraft/io.github.brun0carp.linkcraft.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@e5d2d67, mPriority=0}
+12-28 14:38:11.859   514   533 I ActivityTaskManager: Displayed io.github.brun0carp.linkcraft/.MainActivity: +849ms
+12-28 14:38:11.945  1625  1625 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.brun0carp.linkcraft fieldId=-1 fieldName=null extras=null}, false)
+12-28 14:38:12.363   514  1668 W InputManager-JNI: Input channel object '953b9cf Splash Screen io.github.brun0carp.linkcraft (client)' was disposed without first being removed with the input manager!
+12-28 14:38:12.368   514   530 D CoreBackPreview: Window{953b9cf u0 Splash Screen io.github.brun0carp.linkcraft EXITING}: Setting back callback null
+12-28 14:38:19.502  5590  5643 D 0carp.linkcraft: PlayerBase::PlayerBase()
+12-28 14:38:46.566  5590  5590 I chromium: [INFO:CONSOLE(1)] "Mixed Content: The page at 'https://brun0carp.github.io/minicraft/' was loaded over HTTPS, but attempted to connect to the insecure WebSocket endpoint 'ws://10.0.2.2:18080/'. This endpoint should be available via WSS. Insecure access is deprecated.", source:  (1)
+12-28 14:38:46.566  5590  5590 I chromium: [INFO:CONSOLE(1)] "Connecting to a non-secure WebSocket server from a secure origin is deprecated.", source:  (1)
+12-28 14:38:56.622  1676  1747 I MediaProvider: Open with lower FS for /storage/emulated/0/Download/linkcraft-mundos-2026-12-28.linkcraft.json. Uid: 10174
+12-28 14:38:59.684   514  1000 W NotificationService: Toast already killed. pkg=io.github.brun0carp.linkcraft token=android.os.BinderProxy@16b2b73
+12-28 14:39:12.682  6244  6244 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-28 14:39:12.701  6244  6244 I AndroidRuntime: Using default boot image
+12-28 14:39:12.701  6244  6244 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:39:12.873  6244  6244 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:39:13.915  6244  6244 D AndroidRuntime: Shutting down VM
+12-28 14:39:14.992  1625  1625 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.brun0carp.linkcraft fieldId=-1 fieldName=null extras=null}, false)
+12-28 14:39:15.078  1676  1747 I MediaProvider: Open with lower FS for /storage/emulated/0/Download/linkcraft-mundos-2026-12-28.linkcraft.json. Uid: 10076
+12-28 14:39:15.148  1676  1747 I MediaProvider: Open with lower FS for /storage/emulated/0/Download/linkcraft-mundos-2026-12-28.linkcraft.json. Uid: 10076
+12-28 14:39:15.156  1676  1747 I MediaProvider: Open with lower FS for /storage/emulated/0/Download/linkcraft-mundos-2026-12-28.linkcraft.json. Uid: 10076
+12-28 14:39:15.163  1676  1747 I MediaProvider: Open with lower FS for /storage/emulated/0/Download/linkcraft-mundos-2026-12-28.linkcraft.json. Uid: 10076
+12-28 14:39:15.207  1676  2284 I MediaProvider: Open with lower FS for /storage/emulated/0/Download/linkcraft-mundos-2026-12-28.linkcraft.json. Uid: 10076
+12-28 14:39:15.221  1676  1747 I MediaProvider: Open with lower FS for /storage/emulated/0/Download/linkcraft-mundos-2026-12-28.linkcraft.json. Uid: 10076
+12-28 14:39:26.688  5590  5643 D 0carp.linkcraft: PlayerBase::PlayerBase()
+12-28 14:39:26.699  5590  5599 I 0carp.linkcraft: Background young concurrent copying GC freed 10042(508KB) AllocSpace objects, 3(60KB) LOS objects, 46% free, 2555KB/4783KB, paused 8.156ms,11us total 65.211ms
+12-28 14:39:33.204   514  1657 D CoreBackPreview: Window{e0881 u0 io.github.brun0carp.linkcraft/io.github.brun0carp.linkcraft.MainActivity}: Setting back callback null
+12-28 14:39:33.536   514  2853 W InputManager-JNI: Input channel object 'e0881 io.github.brun0carp.linkcraft/io.github.brun0carp.linkcraft.MainActivity (client)' was disposed without first being removed with the input manager!
+12-28 14:39:34.008   514  1657 W NotificationService: Toast already killed. pkg=io.github.brun0carp.linkcraft token=android.os.BinderProxy@7f2001e
+12-28 14:39:34.924   514  1657 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.brun0carp.linkcraft/.MainActivity} from uid 2000
+12-28 14:39:34.937   514  1815 D CoreBackPreview: Window{d2cacce u0 Splash Screen io.github.brun0carp.linkcraft}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@17ee2fc, mPriority=0}
+12-28 14:39:34.942   514  2853 D ConnectivityService: requestNetwork for uid/pid:10174/5590 activeRequest: null callbackRequest: 138 [NetworkRequest [ REQUEST id=139, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: io.github.brun0carp.linkcraft UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-28 14:39:34.956   514   747 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=139, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: io.github.brun0carp.linkcraft UnderlyingNetworks: Null] ]
+12-28 14:39:34.956   514   747 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=139, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: io.github.brun0carp.linkcraft UnderlyingNetworks: Null] ]
+12-28 14:39:34.956   514   747 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=139, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: io.github.brun0carp.linkcraft UnderlyingNetworks: Null] ]
+12-28 14:39:34.956   514   747 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=139, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: io.github.brun0carp.linkcraft UnderlyingNetworks: Null] ]
+12-28 14:39:34.985   514   545 I ActivityManager: Start proc 6348:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1/u0i2 for  {io.github.brun0carp.linkcraft/org.chromium.content.app.SandboxedProcessService0:1}
+12-28 14:39:35.068   514   873 D CoreBackPreview: Window{fe1b5fb u0 io.github.brun0carp.linkcraft/io.github.brun0carp.linkcraft.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@56ae973, mPriority=0}
+12-28 14:39:35.293  5590  5599 W 0carp.linkcraft: Cleared Reference was only reachable from finalizer (only reported once)
+12-28 14:39:35.295  5590  5599 I 0carp.linkcraft: Background concurrent copying GC freed 6793(444KB) AllocSpace objects, 4(5716KB) LOS objects, 34% free, 45MB/69MB, paused 17.710ms,14us total 316.763ms
+12-28 14:39:35.448   514   533 I ActivityTaskManager: Displayed io.github.brun0carp.linkcraft/.MainActivity: +515ms
+12-28 14:39:35.570  1625  1625 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.brun0carp.linkcraft fieldId=-1 fieldName=null extras=null}, false)
+12-28 14:39:35.853  5590  5599 I 0carp.linkcraft: Background young concurrent copying GC freed 9417(591KB) AllocSpace objects, 15(54MB) LOS objects, 49% free, 24MB/48MB, paused 4.412ms,16us total 156.920ms
+12-28 14:39:36.004   514  1657 D CoreBackPreview: Window{d2cacce u0 Splash Screen io.github.brun0carp.linkcraft EXITING}: Setting back callback null
+12-28 14:39:36.004   514  1761 W InputManager-JNI: Input channel object 'd2cacce Splash Screen io.github.brun0carp.linkcraft (client)' was disposed without first being removed with the input manager!
+12-28 14:40:00.456   514  1000 I ActivityManager: Force stopping io.github.brun0carp.linkcraft appid=10174 user=0: from pid 6433
+12-28 14:40:00.456   514  1000 I ActivityManager: Killing 5590:io.github.brun0carp.linkcraft/u0a174 (adj 0): stop io.github.brun0carp.linkcraft due to from pid 6433
+12-28 14:40:00.457   514  1000 W ActivityTaskManager: Force removing ActivityRecord{4fe6a82 u0 io.github.brun0carp.linkcraft/.MainActivity} t11 f}}: app died, no saved state
+12-28 14:40:00.468   514  1000 W InputManager-JNI: Input channel object 'fe1b5fb io.github.brun0carp.linkcraft/io.github.brun0carp.linkcraft.MainActivity (client)' was disposed without first being removed with the input manager!
+12-28 14:40:00.474  1057  1057 D CarrierSvcBindHelper: onHandleForceStop: [io.github.brun0carp.linkcraft]
+12-28 14:40:00.538   514  1668 V ActivityManager: Got obituary of 5590:io.github.brun0carp.linkcraft
+12-28 14:40:00.539   514   754 D ConnectivityService: releasing NetworkRequest [ REQUEST id=139, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: io.github.brun0carp.linkcraft UnderlyingNetworks: Null] ] (release request)
+12-28 14:40:02.263  5741  5741 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-28 14:40:03.519   514   874 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.brun0carp.linkcraft/.MainActivity} from uid 0
+12-28 14:40:03.529   514   545 I ActivityManager: Start proc 6505:io.github.brun0carp.linkcraft/u0a174 for next-top-activity {io.github.brun0carp.linkcraft/io.github.brun0carp.linkcraft.MainActivity}
+12-28 14:40:03.541  6505  6505 I 0carp.linkcraft: Using CollectorTypeCC GC.
+12-28 14:40:03.542  6505  6505 W 0carp.linkcraft: Unexpected CPU variant for x86: x86_64.
+12-28 14:40:03.542  6505  6505 W 0carp.linkcraft: Known variants: atom, sandybridge, silvermont, kabylake, default
+12-28 14:40:03.555   514  1659 D CoreBackPreview: Window{989f9ba u0 Splash Screen io.github.brun0carp.linkcraft}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@96167c8, mPriority=0}
+12-28 14:40:03.633  6505  6505 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~UcWgOpLsERzctZCHvo3clQ==/io.github.brun0carp.linkcraft-MgZhqLxNlexOTZaInpDCVg==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~UcWgOpLsERzctZCHvo3clQ==/io.github.brun0carp.linkcraft-MgZhqLxNlexOTZaInpDCVg==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.brun0carp.linkcraft
+12-28 14:40:03.641  6505  6505 V GraphicsEnvironment: ANGLE Developer option for 'io.github.brun0carp.linkcraft' set to: 'default'
+12-28 14:40:03.641  6505  6505 V GraphicsEnvironment: ANGLE GameManagerService for io.github.brun0carp.linkcraft: false
+12-28 14:40:03.657  6505  6505 W 0carp.linkcraft: Entry not found
+12-28 14:40:03.794  6505  6533 I cr_VariationsUtils: Failed reading seed file "/data/user/0/io.github.brun0carp.linkcraft/app_webview/variations_seed_new"
+12-28 14:40:03.892   514   545 I ActivityManager: Start proc 6545:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i3 for  {io.github.brun0carp.linkcraft/org.chromium.content.app.SandboxedProcessService0:0}
+12-28 14:40:03.979   514  1659 D ConnectivityService: requestNetwork for uid/pid:10174/6505 activeRequest: null callbackRequest: 141 [NetworkRequest [ REQUEST id=142, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: io.github.brun0carp.linkcraft UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-28 14:40:03.981   514   747 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=142, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: io.github.brun0carp.linkcraft UnderlyingNetworks: Null] ]
+12-28 14:40:03.981   514   747 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=142, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: io.github.brun0carp.linkcraft UnderlyingNetworks: Null] ]
+12-28 14:40:03.981   514   747 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=142, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: io.github.brun0carp.linkcraft UnderlyingNetworks: Null] ]
+12-28 14:40:03.981   514   747 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=142, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: io.github.brun0carp.linkcraft UnderlyingNetworks: Null] ]
+12-28 14:40:04.108   514  3048 D CoreBackPreview: Window{7dd1dcd u0 io.github.brun0carp.linkcraft/io.github.brun0carp.linkcraft.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@734a193, mPriority=0}
+12-28 14:40:04.480   514   533 I ActivityTaskManager: Displayed io.github.brun0carp.linkcraft/.MainActivity: +957ms
+12-28 14:40:04.528  1625  1625 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.brun0carp.linkcraft fieldId=-1 fieldName=null extras=null}, false)
+12-28 14:40:04.945   514   530 D CoreBackPreview: Window{989f9ba u0 Splash Screen io.github.brun0carp.linkcraft EXITING}: Setting back callback null
+12-28 14:40:04.946   514   874 W InputManager-JNI: Input channel object '989f9ba Splash Screen io.github.brun0carp.linkcraft (client)' was disposed without first being removed with the input manager!
+12-28 14:40:12.162   514   536 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{da22529 u0 io.github.brun0carp.linkcraft/.MainActivity} t12}

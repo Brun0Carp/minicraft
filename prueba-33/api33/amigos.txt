@@ -1,0 +1,14 @@
+ANFITRION en la app true LinkCraft 8.0 internet true
+partida abierta true encontrable true Código BA3KBNInvitar | Conectado
+Beto listo true
+Beto invitación Te invitaron a la partida BA3KBN. Escribe tu nombre y pulsa Unirse. BA3KBN
+Beto (conexión directa) ENTRA true 7.8 s ["playing","Conectado"]
+  ruta ["host -> prflx 4 ms"]
+  se ven 1 1
+  bloque app -> navegador 4
+  bloque navegador -> app 5
+  estado Sala «Partida de Ana» (BA3KBN) · 2/4 jugadores · 32 ms errores ["NotAllowedError: A user gesture is required to request Pointer Lock."]
+ANFITRION 20 s en segundo plano: el amigo sigue [false,"Sala «Partida de Ana» (BA3KBN) · 2/4 jugadores · 11 ms"]
+al volver ["paused","Conectado"] true Conectado a Partida de Ana · 2 jugador(es) · 199 ms
+ERRORES APP [] cierres []
+FIN

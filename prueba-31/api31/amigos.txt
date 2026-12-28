@@ -1,0 +1,14 @@
+ANFITRION en la app true LinkCraft 8.0 internet true
+partida abierta true encontrable true Código FRKVACInvitar | Conectado
+Beto listo true
+Beto invitación Te invitaron a la partida FRKVAC. Escribe tu nombre y pulsa Unirse. FRKVAC
+Beto (conexión directa) ENTRA true 6.7 s ["playing","Conectado"]
+  ruta ["host -> prflx 15 ms"]
+  se ven 1 1
+  bloque app -> navegador 4
+  bloque navegador -> app 5
+  estado Sala «Partida de Ana» (FRKVAC) · 2/4 jugadores · 13 ms errores ["NotAllowedError: A user gesture is required to request Pointer Lock."]
+ANFITRION 20 s en segundo plano: el amigo sigue [false,"Sala «Partida de Ana» (FRKVAC) · 2/4 jugadores · 9 ms"]
+al volver ["paused","Conectado"] true Sala «Partida de Ana» (FRKVAC) · 2/4 jugadores · 8 ms
+ERRORES APP [] cierres []
+FIN

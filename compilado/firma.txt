@@ -1,0 +1,19 @@
+Verifies
+Verified using v1 scheme (JAR signing): true
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=LinkCraft, O=Brun0Carp
+Signer #1 certificate SHA-256 digest: 13bc40e58cff2432e0d461a2d5e9564a2fa7ba451b6a27eda4222745f9df5d3f
+Signer #1 certificate SHA-1 digest: 599401aa3f4833380589ea048937cd44616d9c5b
+Signer #1 certificate MD5 digest: 20298d20c8090506048e97dda369b91a
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 4bbbcfc6571dcabe7567c72c4ac8a807e9f80ff4a85800bf8a9efb7335a55d1e
+Signer #1 public key SHA-1 digest: da3e6c92053c60e254e826b76ba0dbb4f47800f4
+Signer #1 public key MD5 digest: 7eac20bee323f736bf5edd2ce4926a8b
+WARNING: JAR signer LINKCRAF.RSA: APK is signed using APK Signature Scheme v2 but these signatures may be stripped without being detected because META-INF/LINKCRAF.SF does not contain anti-stripping protections.
+Verification succesful

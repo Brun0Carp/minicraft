@@ -1,0 +1,811 @@
+--------- beginning of main
+12-28 14:36:17.216   774  3216 I PermissionControllerServiceImpl: Updating user sensitive for uid 10134
+12-28 14:36:17.216   774  3216 I PermissionControllerServiceImpl: Updating user sensitive for uid 10117
+12-28 14:36:17.216   774   801 I PermissionControllerServiceImpl: Updating user sensitive for uid 10116
+12-28 14:36:17.218  1208  1208 I GeofencerStateMachine: sendQueryLocationOptIn
+12-28 14:36:17.230  1208  5422 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-28 14:36:17.230  1208  5420 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.google.android.gms flg=0x45000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-28 14:36:17.236  1442  1483 I Icing   : updateResources: need to parse abvr{com.google.android.gms} [CONTEXT service_id=21 ]
+12-28 14:36:17.237   774   801 I PermissionControllerServiceImpl: Updating user sensitive for uid 10143
+12-28 14:36:17.237   774   801 I PermissionControllerServiceImpl: Updating user sensitive for uid 10138
+12-28 14:36:17.237   774   801 I PermissionControllerServiceImpl: Updating user sensitive for uid 10118
+12-28 14:36:17.237   774   801 I PermissionControllerServiceImpl: Updating user sensitive for uid 10101
+12-28 14:36:17.240  1095  1095 D CarrierSvcBindHelper: No carrier app for: 0
+12-28 14:36:17.241  1208  1208 I GeofencerStateMachine: sendQueryLocationOptIn
+12-28 14:36:17.265  1095  1095 D CarrierSvcBindHelper: No carrier app for: 0
+12-28 14:36:17.272  1208  5420 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-28 14:36:17.276  1208  5417 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.google.android.partnersetup flg=0x45000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-28 14:36:17.279  1095  1095 D CarrierSvcBindHelper: No carrier app for: 0
+12-28 14:36:17.301  1208  5419 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-28 14:36:17.302  1208  5419 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.google.android.videos flg=0x45000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-28 14:36:17.304  1095  1095 D CarrierSvcBindHelper: No carrier app for: 0
+12-28 14:36:17.328  1208  5420 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-28 14:36:17.328  1208  5419 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.google.android.apps.photos flg=0x45000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-28 14:36:17.345  1208  5420 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-28 14:36:17.346  1208  5419 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.google.android.projection.gearhead flg=0x45000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-28 14:36:17.354   514   559 E system_server: No package ID 7f found for ID 0x7f080198.
+12-28 14:36:17.354   514   559 E system_server: No package ID 7f found for ID 0x7f1303e1.
+12-28 14:36:17.354   514   559 E system_server: No package ID 7f found for ID 0x7f1303de.
+12-28 14:36:17.354   514   559 E system_server: No package ID 7f found for ID 0x7f08019a.
+12-28 14:36:17.354   514   559 E system_server: No package ID 7f found for ID 0x7f1303e2.
+12-28 14:36:17.354   514   559 E system_server: No package ID 7f found for ID 0x7f1303df.
+12-28 14:36:17.354   514   559 E system_server: No package ID 7f found for ID 0x7f08019c.
+12-28 14:36:17.354   514   559 E system_server: No package ID 7f found for ID 0x7f1303e3.
+12-28 14:36:17.354   514   559 E system_server: No package ID 7f found for ID 0x7f1303e0.
+12-28 14:36:17.358  1208  5419 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-28 14:36:17.360  1208  5417 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.android.traceur flg=0x45000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-28 14:36:17.364  1208  5417 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-28 14:36:17.374  1208  1208 I NearbyDiscovery: DiscoveryService created [CONTEXT service_id=49 ]
+12-28 14:36:17.384  1208  1208 D BluetoothA2dp: Binding service...
+--------- beginning of system
+12-28 14:36:17.387   514   670 D BluetoothManagerService: Trying to bind to profile: 1, while Bluetooth was disabled
+12-28 14:36:17.388  1208  5430 I NearbyDiscovery: FastPair: HeadsetPieceImage, grant permission files:0 [CONTEXT service_id=49 ]
+12-28 14:36:17.388  1208  5430 I NearbyDiscovery: FastPairEventStream: Initialize event stream [CONTEXT service_id=49 ]
+12-28 14:36:17.401  1208  3350 I GCoreUlr: WorldUpdater received intent Intent { act=com.google.android.location.reporting.ACTION_UPDATE_WORLD cmp=com.google.android.gms/com.google.android.location.reporting.service.DispatchingService (has extras) } with receiverAction android.location.PROVIDERS_CHANGED
+12-28 14:36:17.403  1208  3350 I GCoreUlr: WorldUpdater:android.location.PROVIDERS_CHANGED: Ensuring that reporting is stopped because of reasons: (no Google accounts)
+12-28 14:36:17.404  1208  3350 I GCoreUlr: Unbound from all signal providers.
+12-28 14:36:17.406  1208  3350 I GCoreUlr: WorldUpdater received intent Intent { act=com.google.android.location.reporting.ACTION_UPDATE_WORLD cmp=com.google.android.gms/com.google.android.location.reporting.service.DispatchingService (has extras) } with receiverAction android.location.PROVIDERS_CHANGED
+12-28 14:36:17.407  1208  3350 I GCoreUlr: WorldUpdater:android.location.PROVIDERS_CHANGED: Ensuring that reporting is stopped because of reasons: (no Google accounts)
+12-28 14:36:17.411  1208  3350 I GCoreUlr: Unbound from all signal providers.
+12-28 14:36:17.415  1208  3350 I GCoreUlr: DispatchingService ignoring Intent { act=android.net.wifi.WIFI_STATE_CHANGED flg=0x4000010 (has extras) } because ULR inactive
+12-28 14:36:17.419  1208  5430 I NearbyDiscovery: Show notifications: 0 total, no changes since last shown, no-op. [CONTEXT service_id=49 ]
+12-28 14:36:17.421  1208  1208 I GCoreUlr: Unbound from all signal providers.
+12-28 14:36:17.421  1208  1208 I GCoreUlr: Stopping handler for UlrDispSvcFast
+12-28 14:36:17.428  1208  5430 I NearbyDiscovery: Show notifications: 0 total, no changes since last shown, no-op. [CONTEXT service_id=49 ]
+12-28 14:36:17.428  1208  1208 I NearbyDiscovery: DiscoveryService destroyed [CONTEXT service_id=49 ]
+12-28 14:36:17.436   968  1003 D ModelWriter: removing items from db 
+12-28 14:36:17.436   968  1003 D ModelWriter: java.lang.Exception
+12-28 14:36:17.436   968  1003 D ModelWriter: 	at com.android.launcher3.model.ModelWriter.deleteItemsFromDatabase(SourceFile:4)
+12-28 14:36:17.436   968  1003 D ModelWriter: 	at com.android.launcher3.model.BaseModelUpdateTask.deleteAndBindComponentsRemoved(SourceFile:2)
+12-28 14:36:17.436   968  1003 D ModelWriter: 	at com.android.launcher3.model.PackageUpdatedTask.execute(SourceFile:158)
+12-28 14:36:17.436   968  1003 D ModelWriter: 	at com.android.launcher3.model.BaseModelUpdateTask.run(SourceFile:2)
+12-28 14:36:17.436   968  1003 D ModelWriter: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-28 14:36:17.436   968  1003 D ModelWriter: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-28 14:36:17.436   968  1003 D ModelWriter: 	at android.os.Looper.loop(Looper.java:223)
+12-28 14:36:17.436   968  1003 D ModelWriter: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-28 14:36:18.058   514   832 I ActivityManager: Killing 4666:com.google.android.deskclock/u0a129 (adj 985): empty #17
+12-28 14:36:18.061  1442  1837 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms [CONTEXT service_id=21 ]
+12-28 14:36:18.063   310   310 I Zygote  : Process 4666 exited due to signal 9 (Killed)
+12-28 14:36:18.069   514   562 I libprocessgroup: Successfully killed process cgroup uid 10129 pid 4666 in 10ms
+12-28 14:36:18.085  1442  1837 I Icing   : Indexing done com.google.android.gms-apps [CONTEXT service_id=21 ]
+12-28 14:36:18.142  1442  1837 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms [CONTEXT service_id=21 ]
+12-28 14:36:18.143  1442  1837 I Icing   : Indexing done com.google.android.gms-apps [CONTEXT service_id=21 ]
+12-28 14:36:18.150  1442  1837 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms [CONTEXT service_id=21 ]
+12-28 14:36:18.150  1442  1837 I Icing   : Indexing done com.google.android.gms-apps [CONTEXT service_id=21 ]
+12-28 14:36:18.174  1442  1837 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms [CONTEXT service_id=21 ]
+12-28 14:36:18.175  1442  1837 I Icing   : Indexing done com.google.android.gms-apps [CONTEXT service_id=21 ]
+12-28 14:36:18.175  1442  1837 I Icing   : Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms [CONTEXT service_id=21 ]
+12-28 14:36:18.179  1442  1837 I Icing   : Indexing done com.google.android.gms-internal.3p:MobileApplication [CONTEXT service_id=21 ]
+12-28 14:36:18.214  1442  2990 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms [CONTEXT service_id=21 ]
+12-28 14:36:18.215  1442  2990 I Icing   : Indexing done com.google.android.gms-apps [CONTEXT service_id=21 ]
+12-28 14:36:18.311  1442  2990 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms [CONTEXT service_id=21 ]
+12-28 14:36:18.311  1442  2990 I Icing   : Indexing done com.google.android.gms-apps [CONTEXT service_id=21 ]
+12-28 14:36:18.312  1442  2990 I Icing   : Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms [CONTEXT service_id=21 ]
+12-28 14:36:18.312  1442  2990 I Icing   : Indexing done com.google.android.gms-internal.3p:MobileApplication [CONTEXT service_id=21 ]
+12-28 14:36:18.339  1442  2990 I Icing   : Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms [CONTEXT service_id=21 ]
+12-28 14:36:18.340  1442  2990 I Icing   : Indexing done com.google.android.gms-internal.3p:MobileApplication [CONTEXT service_id=21 ]
+12-28 14:36:18.340  1442  2990 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms [CONTEXT service_id=21 ]
+12-28 14:36:18.341  1442  2990 I Icing   : Indexing done com.google.android.gms-apps [CONTEXT service_id=21 ]
+12-28 14:36:18.348  1442  1837 I Icing   : Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms [CONTEXT service_id=21 ]
+12-28 14:36:18.349  1442  1837 I Icing   : Indexing done com.google.android.gms-internal.3p:MobileApplication [CONTEXT service_id=21 ]
+12-28 14:36:18.380  1442  1837 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms [CONTEXT service_id=21 ]
+12-28 14:36:18.380  1442  1837 I Icing   : Indexing done com.google.android.gms-apps [CONTEXT service_id=21 ]
+12-28 14:36:18.398  1442  2990 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms [CONTEXT service_id=21 ]
+12-28 14:36:18.399  1442  2990 I Icing   : Indexing done com.google.android.gms-apps [CONTEXT service_id=21 ]
+12-28 14:36:18.402  1442  2990 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms [CONTEXT service_id=21 ]
+12-28 14:36:18.403  1442  2990 I Icing   : Indexing done com.google.android.gms-apps [CONTEXT service_id=21 ]
+12-28 14:36:18.406  1442  2990 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms [CONTEXT service_id=21 ]
+12-28 14:36:18.406  1442  2990 I Icing   : Indexing done com.google.android.gms-apps [CONTEXT service_id=21 ]
+12-28 14:36:18.449  1208  5430 E NearbyDiscovery: DiscoveryNearbyMessagesManager failed to background unsubscribe [CONTEXT service_id=49 ]
+12-28 14:36:18.449  1208  5430 E NearbyDiscovery: java.util.concurrent.TimeoutException: Timed out waiting for Task
+12-28 14:36:18.449  1208  5430 E NearbyDiscovery: 	at auct.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):22)
+12-28 14:36:18.449  1208  5430 E NearbyDiscovery: 	at ahoi.b(:com.google.android.gms@201817023@20.18.17 (040800-311416286):5)
+12-28 14:36:18.449  1208  5430 E NearbyDiscovery: 	at ahnz.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):3)
+12-28 14:36:18.449  1208  5430 E NearbyDiscovery: 	at buwi.handleMessage(:com.google.android.gms@201817023@20.18.17 (040800-311416286):6)
+12-28 14:36:18.449  1208  5430 E NearbyDiscovery: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-28 14:36:18.449  1208  5430 E NearbyDiscovery: 	at adxm.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):2)
+12-28 14:36:18.449  1208  5430 E NearbyDiscovery: 	at adxm.dispatchMessage(:com.google.android.gms@201817023@20.18.17 (040800-311416286):14)
+12-28 14:36:18.449  1208  5430 E NearbyDiscovery: 	at android.os.Looper.loop(Looper.java:223)
+12-28 14:36:18.449  1208  5430 E NearbyDiscovery: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-28 14:36:18.449  1208  5430 I NearbyDiscovery: Show notifications: 0 total, no changes since last shown, no-op. [CONTEXT service_id=49 ]
+12-28 14:36:18.450  1208  5430 I NearbyDiscovery: EventStreamLoggingManager: destroy, unbind service [CONTEXT service_id=49 ]
+12-28 14:36:18.450  1208  5430 I NearbyDiscovery: DiscoveryService destroy EventLoop [CONTEXT service_id=49 ]
+12-28 14:36:18.452  1208  1208 E ActivityThread: Service com.google.android.gms.nearby.discovery.service.DiscoveryService has leaked ServiceConnection android.bluetooth.BluetoothProfileConnector$2@60aee3c that was originally bound here
+12-28 14:36:18.452  1208  1208 E ActivityThread: android.app.ServiceConnectionLeaked: Service com.google.android.gms.nearby.discovery.service.DiscoveryService has leaked ServiceConnection android.bluetooth.BluetoothProfileConnector$2@60aee3c that was originally bound here
+12-28 14:36:18.452  1208  1208 E ActivityThread: 	at android.app.LoadedApk$ServiceDispatcher.<init>(LoadedApk.java:1811)
+12-28 14:36:18.452  1208  1208 E ActivityThread: 	at android.app.LoadedApk.getServiceDispatcherCommon(LoadedApk.java:1683)
+12-28 14:36:18.452  1208  1208 E ActivityThread: 	at android.app.LoadedApk.getServiceDispatcher(LoadedApk.java:1662)
+12-28 14:36:18.452  1208  1208 E ActivityThread: 	at android.app.ContextImpl.bindServiceCommon(ContextImpl.java:1819)
+12-28 14:36:18.452  1208  1208 E ActivityThread: 	at android.app.ContextImpl.bindServiceAsUser(ContextImpl.java:1773)
+12-28 14:36:18.452  1208  1208 E ActivityThread: 	at android.content.ContextWrapper.bindServiceAsUser(ContextWrapper.java:775)
+12-28 14:36:18.452  1208  1208 E ActivityThread: 	at android.content.ContextWrapper.bindServiceAsUser(ContextWrapper.java:775)
+12-28 14:36:18.452  1208  1208 E ActivityThread: 	at android.content.ContextWrapper.bindServiceAsUser(ContextWrapper.java:775)
+12-28 14:36:18.452  1208  1208 E ActivityThread: 	at android.content.ContextWrapper.bindServiceAsUser(ContextWrapper.java:775)
+12-28 14:36:18.452  1208  1208 E ActivityThread: 	at android.bluetooth.BluetoothProfileConnector.doBind(BluetoothProfileConnector.java:90)
+12-28 14:36:18.452  1208  1208 E ActivityThread: 	at android.bluetooth.BluetoothProfileConnector.connect(BluetoothProfileConnector.java:130)
+12-28 14:36:18.452  1208  1208 E ActivityThread: 	at android.bluetooth.BluetoothA2dp.<init>(BluetoothA2dp.java:244)
+12-28 14:36:18.452  1208  1208 E ActivityThread: 	at android.bluetooth.BluetoothAdapter.getProfileProxy(BluetoothAdapter.java:2809)
+12-28 14:36:18.452  1208  1208 E ActivityThread: 	at buyv.<init>(:com.google.android.gms@201817023@20.18.17 (040800-311416286):7)
+12-28 14:36:18.452  1208  1208 E ActivityThread: 	at ahnx.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):61)
+12-28 14:36:18.452  1208  1208 E ActivityThread: 	at ahdn.c(:com.google.android.gms@201817023@20.18.17 (040800-311416286):4)
+12-28 14:36:18.452  1208  1208 E ActivityThread: 	at ahdn.b(:com.google.android.gms@201817023@20.18.17 (040800-311416286):3)
+12-28 14:36:18.452  1208  1208 E ActivityThread: 	at ahdn.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):9)
+12-28 14:36:18.452  1208  1208 E ActivityThread: 	at ahdn.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):8)
+12-28 14:36:18.452  1208  1208 E ActivityThread: 	at ahss.<init>(:com.google.android.gms@201817023@20.18.17 (040800-311416286):7)
+12-28 14:36:18.452  1208  1208 E ActivityThread: 	at ahnx.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):34)
+12-28 14:36:18.452  1208  1208 E ActivityThread: 	at ahdn.c(:com.google.android.gms@201817023@20.18.17 (040800-311416286):4)
+12-28 14:36:18.452  1208  1208 E ActivityThread: 	at ahdn.b(:com.google.android.gms@201817023@20.18.17 (040800-311416286):3)
+12-28 14:36:18.452  1208  1208 E ActivityThread: 	at ahdn.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):9)
+12-28 14:36:18.452  1208  1208 E ActivityThread: 	at ahdn.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):8)
+12-28 14:36:18.452  1208  1208 E ActivityThread: 	at ahzb.<init>(:com.google.android.gms@201817023@20.18.17 (040800-311416286):7)
+12-28 14:36:18.452  1208  1208 E ActivityThread: 	at ahnx.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):63)
+12-28 14:36:18.452  1208  1208 E ActivityThread: 	at ahdn.c(:com.google.android.gms@201817023@20.18.17 (040800-311416286):4)
+12-28 14:36:18.452  1208  1208 E ActivityThread: 	at ahdn.b(:com.google.android.gms@201817023@20.18.17 (040800-311416286):3)
+12-28 14:36:18.452  1208  1208 E ActivityThread: 	at ahdn.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):9)
+12-28 14:36:18.452  1208  1208 E ActivityThread: 	at ahdn.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):8)
+12-28 14:36:18.452  1208  1208 E ActivityThread: 	at com.google.android.gms.nearby.discovery.service.DiscoveryChimeraService.onCreate(:com.google.android.gms@201817023@20.18.17 (040800-311416286):2)
+12-28 14:36:18.452  1208  1208 E ActivityThread: 	at cvh.onCreate(:com.google.android.gms@201817023@20.18.17 (040800-311416286):2)
+12-28 14:36:18.452  1208  1208 E ActivityThread: 	at qgh.onCreate(:com.google.android.gms@201817023@20.18.17 (040800-311416286):4)
+12-28 14:36:18.452  1208  1208 E ActivityThread: 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:4192)
+12-28 14:36:18.452  1208  1208 E ActivityThread: 	at android.app.ActivityThread.access$1500(ActivityThread.java:237)
+12-28 14:36:18.452  1208  1208 E ActivityThread: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:1932)
+12-28 14:36:18.452  1208  1208 E ActivityThread: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-28 14:36:18.452  1208  1208 E ActivityThread: 	at android.os.Looper.loop(Looper.java:223)
+12-28 14:36:18.452  1208  1208 E ActivityThread: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+12-28 14:36:18.452  1208  1208 E ActivityThread: 	at java.lang.reflect.Method.invoke(Native Method)
+12-28 14:36:18.452  1208  1208 E ActivityThread: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-28 14:36:18.452  1208  1208 E ActivityThread: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+12-28 14:36:19.628  3352  3946 W anbh    : [{0}] Failed to resolve name. status={1}
+12-28 14:36:19.650  1442  3018 I CheckinCompat: No service .update.SystemUpdateService to disable [CONTEXT service_id=130 ]
+12-28 14:36:19.650  1442  3018 I CheckinCompat: No service .checkin.EventLogService to disable [CONTEXT service_id=130 ]
+12-28 14:36:19.650  1442  3018 I CheckinCompat: No service .checkin.EventLogService$Receiver to disable [CONTEXT service_id=130 ]
+12-28 14:36:19.650  1442  3018 I CheckinCompat: Done disabling old GoogleServicesFramework version [CONTEXT service_id=130 ]
+12-28 14:36:19.665  4759  4777 D CompatibilityChangeReporter: Compat change id reported: 150939131; UID 10135; state: ENABLED
+12-28 14:36:19.667   514   514 I ActivityManager: Killing 4843:com.google.android.onetimeinitializer/u0a149 (adj 985): empty #17
+12-28 14:36:19.668   514   514 I ActivityManager: Killing 4814:com.android.chrome/u0a131 (adj 985): empty #18
+12-28 14:36:19.671   310   310 I Zygote  : Process 4843 exited due to signal 9 (Killed)
+12-28 14:36:19.679   311   311 I Zygote  : Process 4814 exited due to signal 9 (Killed)
+12-28 14:36:19.697   514   562 I libprocessgroup: Successfully killed process cgroup uid 10149 pid 4843 in 29ms
+12-28 14:36:19.697   514   562 I libprocessgroup: Successfully killed process cgroup uid 10131 pid 4814 in 0ms
+12-28 14:36:21.167  1208  5445 E WakeLock: GCM_HB_ALARM release without a matched acquire!
+12-28 14:36:21.167  1208  5445 W WakeLock: GCM_HB_ALARM counter does not exist
+12-28 14:36:21.901   514   832 W UriGrantsManagerService: No permission grants found for com.google.android.apps.photos
+12-28 14:36:21.902   514   832 W UriGrantsManagerService: No permission grants found for com.google.android.apps.photos
+12-28 14:36:21.905   514   832 D CompatibilityChangeReporter: Compat change id reported: 149924527; UID 10138; state: ENABLED
+12-28 14:36:21.905   514   832 D CompatibilityChangeReporter: Compat change id reported: 132649864; UID 10138; state: DISABLED
+12-28 14:36:21.920   514   832 W UriGrantsManagerService: No permission grants found for com.google.android.apps.photos
+12-28 14:36:21.921   514   832 W UriGrantsManagerService: No permission grants found for com.google.android.apps.photos
+12-28 14:36:21.939   514  1927 W UriGrantsManagerService: No permission grants found for com.google.android.apps.photos
+12-28 14:36:21.939   514  1927 W UriGrantsManagerService: No permission grants found for com.google.android.apps.photos
+12-28 14:36:22.086   514  1927 I ActivityManager: Killing 4870:com.google.android.packageinstaller/u0a89 (adj 985): empty #17
+12-28 14:36:22.089   310   310 I Zygote  : Process 4870 exited due to signal 9 (Killed)
+12-28 14:36:22.118   514   562 I libprocessgroup: Successfully killed process cgroup uid 10089 pid 4870 in 31ms
+12-28 14:36:23.119  1208  3350 E GCM     : Missing checkin config file
+12-28 14:36:23.119  1208  3350 W GCM     : GCM FAILED TO INITIALIZE - missing checkin
+12-28 14:36:25.169   514  1927 I ActivityManager: Killing 2262:android.process.media/u0a81 (adj 985): empty #17
+12-28 14:36:25.174   310   310 I Zygote  : Process 2262 exited due to signal 9 (Killed)
+12-28 14:36:25.213   514   562 I libprocessgroup: Successfully killed process cgroup uid 10081 pid 2262 in 43ms
+12-28 14:36:25.899   514   832 I ActivityManager: Killing 4909:com.google.android.gms.ui/u0a117 (adj 985): empty #17
+12-28 14:36:25.904   310   310 I Zygote  : Process 4909 exited due to signal 9 (Killed)
+12-28 14:36:25.921   514   562 I libprocessgroup: Successfully killed process cgroup uid 10117 pid 4909 in 21ms
+--------- beginning of kernel
+12-28 14:36:27.384     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=300000 cc=10 chg=a
+12-28 14:36:29.720   514   514 I ActivityManager: Killing 2478:com.google.android.partnersetup/u0a116 (adj 985): empty #17
+12-28 14:36:29.725   310   310 I Zygote  : Process 2478 exited due to signal 9 (Killed)
+12-28 14:36:29.745   514   562 I libprocessgroup: Successfully killed process cgroup uid 10116 pid 2478 in 24ms
+12-28 14:36:31.143  3352  3946 W anbh    : [{0}] Failed to resolve name. status={1}
+12-28 14:36:32.210   514  3065 I ActivityManager: Killing 5006:com.google.android.projection.gearhead:car/u0a118 (adj 975): empty #17
+12-28 14:36:32.216   310   310 I Zygote  : Process 5006 exited due to signal 9 (Killed)
+12-28 14:36:32.256   514   562 I libprocessgroup: Successfully killed process cgroup uid 10118 pid 5006 in 42ms
+12-28 14:36:37.104  3005  3028 W id.gms.unstabl: Couldn't lock the profile file /data/user/0/com.google.android.gms/app_fb/oat/f.apk.cur.prof: Failed to open file '/data/user/0/com.google.android.gms/app_fb/oat/f.apk.cur.prof': No such file or directory
+12-28 14:36:37.104  3005  3028 W id.gms.unstabl: Could not forcefully load profile /data/user/0/com.google.android.gms/app_fb/oat/f.apk.cur.prof
+12-28 14:36:41.803   514  2971 I ActivityManager: Killing 4935:com.google.android.projection.gearhead:shared/u0a118 (adj 915): empty #17
+12-28 14:36:41.808   310   310 I Zygote  : Process 4935 exited due to signal 9 (Killed)
+12-28 14:36:41.836   514   562 I libprocessgroup: Successfully killed process cgroup uid 10118 pid 4935 in 32ms
+12-28 14:36:41.872   514  1927 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-28 14:36:41.872   514  1927 D PackageManager: Clear ephemeral installer activity
+12-28 14:36:41.873   514  5475 I system_server: The ClassLoaderContext is a special shared library.
+12-28 14:36:41.875   514  1927 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-28 14:36:41.875   514  1927 D PackageManager: Clear ephemeral installer activity
+12-28 14:36:41.877   514  5475 I chatty  : uid=1000(system) Binder:514_3 identical 2 lines
+12-28 14:36:41.880   514  5475 I system_server: The ClassLoaderContext is a special shared library.
+12-28 14:36:41.882  5040  5479 I SetupWizard: [ClearcutLogsUploaderService] User did not optin for usage reporting.
+12-28 14:36:41.882  5040  5479 I SetupWizard: [ary] Deleting metrics of sessionType = 0
+12-28 14:36:41.884   514  5475 I system_server: The ClassLoaderContext is a special shared library.
+12-28 14:36:41.906   514  5475 I chatty  : uid=1000(system) Binder:514_3 identical 19 lines
+12-28 14:36:41.906   514  5475 I system_server: The ClassLoaderContext is a special shared library.
+12-28 14:36:41.914   442  1741 V installd: DexInv: --- BEGIN '/apex/com.android.os.statsd/javalib/service-statsd.jar' ---
+12-28 14:36:41.923  5483  5483 W dex2oat32: Unexpected CPU variant for X86 using defaults: x86_64
+12-28 14:36:41.924  5483  5483 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=verify --classpath-dir=/apex/com.android.os.statsd/javalib --class-loader-context=PCL[];PCL[/system/framework/com.android.location.provider.jar:/system/framework/services.jar:/system/framework/ethernet-service.jar:/apex/com.android.permission/javalib/service-permission.jar:/apex/com.android.wifi/javalib/service-wifi.jar:/apex/com.android.ipsec/javalib/android.net.ipsec.ike.jar] --generate-mini-debug-info --compact-dex-level=none --compilation-reason=boot
+12-28 14:36:41.925  5483  5483 I dex2oat32: setting boot class path to /apex/com.android.art/javalib/core-oj.jar:/apex/com.android.art/javalib/core-libart.jar:/apex/com.android.art/javalib/core-icu4j.jar:/apex/com.android.art/javalib/okhttp.jar:/apex/com.android.art/javalib/bouncycastle.jar:/apex/com.android.art/javalib/apache-xml.jar:/system/framework/framework.jar:/system/framework/ext.jar:/system/framework/telephony-common.jar:/system/framework/voip-common.jar:/system/framework/ims-common.jar:/system/framework/framework-atb-backward-compatibility.jar
+12-28 14:36:41.953  5483  5483 I dex2oat32: dex2oat took 30.501ms (32.256ms cpu) (threads: 4) arena alloc=0B (0B) java alloc=65KB (67368B) native alloc=1270KB (1300976B) free=1494KB (1530496B)
+12-28 14:36:41.956   442  1741 V installd: DexInv: --- END '/apex/com.android.os.statsd/javalib/service-statsd.jar' (success) ---
+12-28 14:36:41.957   514  5475 I system_server: The ClassLoaderContext is a special shared library.
+12-28 14:36:42.041   514  5475 I chatty  : uid=1000(system) Binder:514_3 identical 92 lines
+12-28 14:36:42.042   514  5475 I system_server: The ClassLoaderContext is a special shared library.
+12-28 14:36:42.042   514  5475 I BackgroundDexOptService: Pinning optimized code {android}
+12-28 14:36:42.042   514  5475 D IorapForwardingService: onPackagesUpdated: android
+12-28 14:36:42.908   514   559 E system_server: No package ID 7f found for ID 0x7f080205.
+12-28 14:36:42.908   514   559 E system_server: No package ID 7f found for ID 0x7f130252.
+12-28 14:36:42.910   514   551 I RoleManagerService: Granting default roles...
+12-28 14:36:42.914   514   613 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS | 
+12-28 14:36:42.923  1095  1095 D CarrierSvcBindHelper: No carrier app for: 0
+12-28 14:36:42.925   514   514 I Telecom : DefaultDialerCache: Refreshing default dialer for user 0: now com.android.dialer: DDC.oR@AJs
+12-28 14:36:42.943  1208  5490 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.google.android.gm flg=0x45000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-28 14:36:42.946   774   801 I PermissionControllerServiceImpl: Updating user sensitive for uid 10135
+12-28 14:36:42.950  1208  5491 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-28 14:36:42.980  1442  2807 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=AppsCorpus serviceId=36 [CONTEXT service_id=21 ]
+12-28 14:36:43.009  1442  3018 W Icing   : No valid account for uploading user actions [CONTEXT service_id=21 ]
+12-28 14:36:43.023  1442  3018 I Icing   : Usage reports ok 1, Failed Usage reports 0, indexed 0, rejected 0 [CONTEXT service_id=21 ]
+12-28 14:36:43.046  1442  2807 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=null serviceId=30 [CONTEXT service_id=21 ]
+12-28 14:36:43.048  1442  5505 W Icing   : No valid account for uploading user actions [CONTEXT service_id=21 ]
+12-28 14:36:43.051  1442  5505 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0 [CONTEXT service_id=21 ]
+12-28 14:36:44.024  1442  5505 I Icing   : Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms [CONTEXT service_id=21 ]
+12-28 14:36:44.028  1442  5505 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms [CONTEXT service_id=21 ]
+12-28 14:36:44.037  1442  5505 I Icing   : Indexing done com.google.android.gms-internal.3p:MobileApplication [CONTEXT service_id=21 ]
+12-28 14:36:44.038  1442  5505 I Icing   : Indexing done com.google.android.gms-apps [CONTEXT service_id=21 ]
+12-28 14:36:49.077  3352  3946 W anbh    : [{0}] Failed to resolve name. status={1}
+12-28 14:36:50.289  1208  3350 E GCM     : Missing checkin config file
+12-28 14:36:50.290  1208  3350 W GCM     : GCM FAILED TO INITIALIZE - missing checkin
+12-28 14:37:00.002   749   749 D KeyguardClockSwitch: Updating clock: 237
+12-28 14:37:04.756   514  1394 I ActivityManager: Killing 1600:android.process.acore/u0a79 (adj 985): empty #17
+12-28 14:37:04.760   514  1232 D CountryDetector: No listener is left
+12-28 14:37:04.761   310   310 I Zygote  : Process 1600 exited due to signal 9 (Killed)
+12-28 14:37:04.785   514   562 I libprocessgroup: Successfully killed process cgroup uid 10079 pid 1600 in 29ms
+12-28 14:37:10.832  1968  1968 I BgTaskExecutorImpl: Starting EXCLUSIVE background task INTERNAL_PERIODIC_TASK_SYNC.
+12-28 14:37:10.863  1968  1968 I BgTaskExecutorImpl: Starting PERIODIC background task ACTIVITY_LEVEL_TASK.
+12-28 14:37:10.865  1968  1968 I BgTaskExecutorImpl: Starting PERIODIC background task AWARE_TIP_WORKER_PROCESS_TIPS.
+12-28 14:37:10.868  1968  1968 I BgTaskExecutorImpl: Starting PERIODIC background task BACKGROUNDRETRY_CACHE_SWEEP.
+12-28 14:37:10.868  1968  2390 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/growthtracking/shared/GrowthTrackingData.pb.tmp
+12-28 14:37:10.869  1968  1968 I BgTaskExecutorImpl: Starting PERIODIC background task CLEAR_DATA_DETECTOR.
+12-28 14:37:10.876  1968  5540 I FirstRunClassifier: First run of com.google.android.googlequicksearchbox on this device detected
+12-28 14:37:10.876   514  2974 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-28 14:37:10.876   514  2974 D PackageManager: Clear ephemeral installer activity
+12-28 14:37:10.882  1968  1968 I BgTaskExecutorImpl: Starting PERIODIC background task CONTACT_AFFINITY_MODEL_CONTACTS_CHANGE_REFRESH.
+12-28 14:37:10.885  1968  1968 I BgTaskExecutorImpl: Starting PERIODIC background task CONTACT_AFFINITY_MODEL_PERIODIC_REFRESH.
+12-28 14:37:10.903  1968  2377 W SearchServiceCore: Abort, client detached.
+12-28 14:37:10.905   514  2974 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10079; state: DISABLED
+12-28 14:37:10.905   514   561 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10079; state: ENABLED
+12-28 14:37:10.909  1968  2377 I chatty  : uid=10123(com.google.android.googlequicksearchbox) EventBus0 identical 12 lines
+12-28 14:37:10.909  1968  2377 W SearchServiceCore: Abort, client detached.
+12-28 14:37:10.910   310   310 D Zygote  : Forked child process 5555
+12-28 14:37:10.912  1968  1968 I BgTaskExecutorImpl: Starting PERIODIC background task FETCH_ADVERTISING_INFO.
+12-28 14:37:10.912   514   561 I ActivityManager: Start proc 5555:android.process.acore/u0a79 for content provider {com.android.providers.contacts/com.android.providers.contacts.ContactsProvider2}
+12-28 14:37:10.914  1968  1968 I BgTaskExecutorImpl: Starting PERIODIC background task MDD_CHARGING_TASK.
+12-28 14:37:10.914  5555  5555 W d.process.acor: Unexpected CPU variant for X86 using defaults: x86_64
+12-28 14:37:10.920   415   430 I adbd    : jdwp connection from 5555
+12-28 14:37:10.921  1968  2377 W SearchServiceCore: Abort, client detached.
+12-28 14:37:10.921  1968  2377 I chatty  : uid=10123(com.google.android.googlequicksearchbox) EventBus0 identical 2 lines
+12-28 14:37:10.921  1968  2377 W SearchServiceCore: Abort, client detached.
+12-28 14:37:10.924  1968  1968 I BgTaskExecutorImpl: Starting PERIODIC background task MDD_MAINTENANCE_TASK.
+12-28 14:37:10.928  5555  5555 I d.process.acor: The ClassLoaderContext is a special shared library.
+12-28 14:37:10.941  5555  5555 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-28 14:37:10.942  5555  5555 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-28 14:37:10.944  5555  5555 I d.process.acor: The ClassLoaderContext is a special shared library.
+12-28 14:37:10.947  1968  2377 W SearchServiceCore: Abort, client detached.
+12-28 14:37:10.947  1968  2377 I chatty  : uid=10123(com.google.android.googlequicksearchbox) EventBus0 identical 2 lines
+12-28 14:37:10.947  1968  2377 W SearchServiceCore: Abort, client detached.
+12-28 14:37:10.949  5555  5555 I d.process.acor: The ClassLoaderContext is a special shared library.
+12-28 14:37:10.950  5555  5555 I ContactsPerf: VoicemailContentProvider.onCreate start
+12-28 14:37:10.951  5555  5555 I ContactsPerf: VoicemailContentProvider.onCreate finish
+12-28 14:37:10.953  1968  1968 I BgTaskExecutorImpl: Starting PERIODIC background task MDH_WIPEOUT.
+12-28 14:37:10.956  1968  5567 D PhFileGroupPop: Failed to add file group 
+12-28 14:37:10.963   514  2727 D CountryDetector: The first listener is added
+12-28 14:37:10.956  1968  5567 I chatty  : uid=10123(com.google.android.googlequicksearchbox) Blocking Thread identical 5 lines
+12-28 14:37:10.957  1968  5567 D PhFileGroupPop: Failed to add file group 
+12-28 14:37:10.963  5555  5555 I ContactsDatabaseHelper: updateUseStrictPhoneNumberComparison: US
+12-28 14:37:10.964  5555  5555 D ActivityThread: Loading provider contacts;com.android.contacts: com.android.providers.contacts.ContactsProvider2
+12-28 14:37:10.965  1968  5567 E com.google.common.v.a.d: RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@c2a349} with executor MoreExecutors.directExecutor()
+12-28 14:37:10.965  1968  5567 E com.google.common.v.a.d: java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+12-28 14:37:10.965  1968  5567 E com.google.common.v.a.d: 	at com.google.android.libraries.mdi.download.i.ax.a(SourceFile:3)
+12-28 14:37:10.965  1968  5567 E com.google.common.v.a.d: 	at com.google.common.v.a.bq.run(SourceFile:7)
+12-28 14:37:10.965  1968  5567 E com.google.common.v.a.d: 	at com.google.common.v.a.aw.execute(SourceFile:3)
+12-28 14:37:10.965  1968  5567 E com.google.common.v.a.d: 	at com.google.common.v.a.d.b(SourceFile:73)
+12-28 14:37:10.965  1968  5567 E com.google.common.v.a.d: 	at com.google.common.v.a.d.a(SourceFile:25)
+12-28 14:37:10.965  1968  5567 E com.google.common.v.a.d: 	at com.google.common.v.a.bu.a(SourceFile:2)
+12-28 14:37:10.965  1968  5567 E com.google.common.v.a.d: 	at com.google.android.libraries.mdi.download.i.az.a(SourceFile:29)
+12-28 14:37:10.965  1968  5567 E com.google.common.v.a.d: 	at com.google.android.libraries.mdi.download.dy.a(SourceFile:128)
+12-28 14:37:10.965  1968  5567 E com.google.common.v.a.d: 	at com.google.android.libraries.mdi.download.dy.b(SourceFile:93)
+12-28 14:37:10.965  1968  5567 E com.google.common.v.a.d: 	at com.google.android.apps.gsa.staticplugins.cb.c.a(SourceFile:1)
+12-28 14:37:10.965  1968  5567 E com.google.common.v.a.d: 	at com.google.android.apps.gsa.tasks.b.c.a(SourceFile:20)
+12-28 14:37:10.965  1968  5567 E com.google.common.v.a.d: 	at com.google.android.apps.gsa.tasks.b.a.a(Unknown Source:4)
+12-28 14:37:10.965  1968  5567 E com.google.common.v.a.d: 	at com.google.android.libraries.gsa.l.a.n.a(Unknown Source:2)
+12-28 14:37:10.965  1968  5567 E com.google.common.v.a.d: 	at com.google.android.apps.gsa.shared.logger.g.a.a.l.a(SourceFile:3)
+12-28 14:37:10.965  1968  5567 E com.google.common.v.a.d: 	at com.google.android.apps.gsa.shared.logger.g.a.a.f.a(Unknown Source:4)
+12-28 14:37:10.965  1968  5567 E com.google.common.v.a.d: 	at com.google.common.v.a.dm.b(SourceFile:7)
+12-28 14:37:10.965  1968  5567 E com.google.common.v.a.d: 	at com.google.common.v.a.cg.run(SourceFile:11)
+12-28 14:37:10.965  1968  5567 E com.google.common.v.a.d: 	at com.google.common.v.a.do.run(SourceFile:8)
+12-28 14:37:10.965  1968  5567 E com.google.common.v.a.d: 	at com.google.apps.tiktok.concurrent.aq.run(SourceFile:1)
+12-28 14:37:10.965  1968  5567 E com.google.common.v.a.d: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-28 14:37:10.965  1968  5567 E com.google.common.v.a.d: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-28 14:37:10.965  1968  5567 E com.google.common.v.a.d: 	at com.google.apps.tiktok.concurrent.f.run(Unknown Source:3)
+12-28 14:37:10.965  1968  5567 E com.google.common.v.a.d: 	at java.lang.Thread.run(Thread.java:923)
+12-28 14:37:10.966  1968  5567 D PhFileGroupPop: Failed to add file group 
+12-28 14:37:10.973  1968  5567 E com.google.common.v.a.d: RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@f84bdd6} with executor MoreExecutors.directExecutor()
+12-28 14:37:10.973  1968  5567 E com.google.common.v.a.d: java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+12-28 14:37:10.973  1968  5567 E com.google.common.v.a.d: 	at com.google.android.libraries.mdi.download.i.ax.a(SourceFile:3)
+12-28 14:37:10.973  1968  5567 E com.google.common.v.a.d: 	at com.google.common.v.a.bq.run(SourceFile:7)
+12-28 14:37:10.973  1968  5567 E com.google.common.v.a.d: 	at com.google.common.v.a.aw.execute(SourceFile:3)
+12-28 14:37:10.973  1968  5567 E com.google.common.v.a.d: 	at com.google.common.v.a.d.b(SourceFile:73)
+12-28 14:37:10.973  1968  5567 E com.google.common.v.a.d: 	at com.google.common.v.a.d.a(SourceFile:25)
+12-28 14:37:10.973  1968  5567 E com.google.common.v.a.d: 	at com.google.common.v.a.bu.a(SourceFile:2)
+12-28 14:37:10.973  1968  5567 E com.google.common.v.a.d: 	at com.google.android.libraries.mdi.download.i.az.a(SourceFile:29)
+12-28 14:37:10.973  1968  5567 E com.google.common.v.a.d: 	at com.google.android.libraries.mdi.download.dy.a(SourceFile:128)
+12-28 14:37:10.973  1968  5567 E com.google.common.v.a.d: 	at com.google.android.libraries.mdi.download.dy.b(SourceFile:93)
+12-28 14:37:10.973  1968  5567 E com.google.common.v.a.d: 	at com.google.android.apps.gsa.staticplugins.cb.c.a(SourceFile:1)
+12-28 14:37:10.973  1968  5567 E com.google.common.v.a.d: 	at com.google.android.apps.gsa.tasks.b.c.a(SourceFile:20)
+12-28 14:37:10.973  1968  5567 E com.google.common.v.a.d: 	at com.google.android.apps.gsa.tasks.b.a.a(Unknown Source:4)
+12-28 14:37:10.973  1968  5567 E com.google.common.v.a.d: 	at com.google.android.libraries.gsa.l.a.n.a(Unknown Source:2)
+12-28 14:37:10.973  1968  5567 E com.google.common.v.a.d: 	at com.google.android.apps.gsa.shared.logger.g.a.a.l.a(SourceFile:3)
+12-28 14:37:10.973  1968  5567 E com.google.common.v.a.d: 	at com.google.android.apps.gsa.shared.logger.g.a.a.f.a(Unknown Source:4)
+12-28 14:37:10.973  1968  5567 E com.google.common.v.a.d: 	at com.google.common.v.a.dm.b(SourceFile:7)
+12-28 14:37:10.973  1968  5567 E com.google.common.v.a.d: 	at com.google.common.v.a.cg.run(SourceFile:11)
+12-28 14:37:10.973  1968  5567 E com.google.common.v.a.d: 	at com.google.common.v.a.do.run(SourceFile:8)
+12-28 14:37:10.973  1968  5567 E com.google.common.v.a.d: 	at com.google.apps.tiktok.concurrent.aq.run(SourceFile:1)
+12-28 14:37:10.973  1968  5567 E com.google.common.v.a.d: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-28 14:37:10.973  1968  5567 E com.google.common.v.a.d: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-28 14:37:10.973  1968  5567 E com.google.common.v.a.d: 	at com.google.apps.tiktok.concurrent.f.run(Unknown Source:3)
+12-28 14:37:10.973  1968  5567 E com.google.common.v.a.d: 	at java.lang.Thread.run(Thread.java:923)
+12-28 14:37:10.975  1968  5567 E com.google.common.v.a.d: RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@cc5882d} with executor MoreExecutors.directExecutor()
+12-28 14:37:10.975  1968  5567 E com.google.common.v.a.d: java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+12-28 14:37:10.975  1968  5567 E com.google.common.v.a.d: 	at com.google.android.libraries.mdi.download.i.ax.a(SourceFile:3)
+12-28 14:37:10.975  1968  5567 E com.google.common.v.a.d: 	at com.google.common.v.a.bq.run(SourceFile:7)
+12-28 14:37:10.975  1968  5567 E com.google.common.v.a.d: 	at com.google.common.v.a.aw.execute(SourceFile:3)
+12-28 14:37:10.975  1968  5567 E com.google.common.v.a.d: 	at com.google.common.v.a.d.b(SourceFile:73)
+12-28 14:37:10.975  1968  5567 E com.google.common.v.a.d: 	at com.google.common.v.a.d.a(SourceFile:25)
+12-28 14:37:10.975  1968  5567 E com.google.common.v.a.d: 	at com.google.common.v.a.bu.a(SourceFile:2)
+12-28 14:37:10.975  1968  5567 E com.google.common.v.a.d: 	at com.google.android.libraries.mdi.download.i.az.a(SourceFile:29)
+12-28 14:37:10.975  1968  5567 E com.google.common.v.a.d: 	at com.google.android.libraries.mdi.download.dy.a(SourceFile:128)
+12-28 14:37:10.975  1968  5567 E com.google.common.v.a.d: 	at com.google.android.libraries.mdi.download.dy.b(SourceFile:93)
+12-28 14:37:10.975  1968  5567 E com.google.common.v.a.d: 	at com.google.android.apps.gsa.staticplugins.cb.c.a(SourceFile:1)
+12-28 14:37:10.975  1968  5567 E com.google.common.v.a.d: 	at com.google.android.apps.gsa.tasks.b.c.a(SourceFile:20)
+12-28 14:37:10.975  1968  5567 E com.google.common.v.a.d: 	at com.google.android.apps.gsa.tasks.b.a.a(Unknown Source:4)
+12-28 14:37:10.975  1968  5567 E com.google.common.v.a.d: 	at com.google.android.libraries.gsa.l.a.n.a(Unknown Source:2)
+12-28 14:37:10.975  1968  5567 E com.google.common.v.a.d: 	at com.google.android.apps.gsa.shared.logger.g.a.a.l.a(SourceFile:3)
+12-28 14:37:10.975  1968  5567 E com.google.common.v.a.d: 	at com.google.android.apps.gsa.shared.logger.g.a.a.f.a(Unknown Source:4)
+12-28 14:37:10.975  1968  5567 E com.google.common.v.a.d: 	at com.google.common.v.a.dm.b(SourceFile:7)
+12-28 14:37:10.975  1968  5567 E com.google.common.v.a.d: 	at com.google.common.v.a.cg.run(SourceFile:11)
+12-28 14:37:10.975  1968  5567 E com.google.common.v.a.d: 	at com.google.common.v.a.do.run(SourceFile:8)
+12-28 14:37:10.975  1968  5567 E com.google.common.v.a.d: 	at com.google.apps.tiktok.concurrent.aq.run(SourceFile:1)
+12-28 14:37:10.975  1968  5567 E com.google.common.v.a.d: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-28 14:37:10.975  1968  5567 E com.google.common.v.a.d: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-28 14:37:10.975  1968  5567 E com.google.common.v.a.d: 	at com.google.apps.tiktok.concurrent.f.run(Unknown Source:3)
+12-28 14:37:10.975  1968  5567 E com.google.common.v.a.d: 	at java.lang.Thread.run(Thread.java:923)
+12-28 14:37:10.977  1968  5567 E com.google.common.v.a.d: RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@b4602f3} with executor MoreExecutors.directExecutor()
+12-28 14:37:10.977  1968  5567 E com.google.common.v.a.d: java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+12-28 14:37:10.977  1968  5567 E com.google.common.v.a.d: 	at com.google.android.libraries.mdi.download.i.ax.a(SourceFile:3)
+12-28 14:37:10.977  1968  5567 E com.google.common.v.a.d: 	at com.google.common.v.a.bq.run(SourceFile:7)
+12-28 14:37:10.977  1968  5567 E com.google.common.v.a.d: 	at com.google.common.v.a.aw.execute(SourceFile:3)
+12-28 14:37:10.977  1968  5567 E com.google.common.v.a.d: 	at com.google.common.v.a.d.b(SourceFile:73)
+12-28 14:37:10.977  1968  5567 E com.google.common.v.a.d: 	at com.google.common.v.a.d.a(SourceFile:25)
+12-28 14:37:10.977  1968  5567 E com.google.common.v.a.d: 	at com.google.common.v.a.bu.a(SourceFile:2)
+12-28 14:37:10.977  1968  5567 E com.google.common.v.a.d: 	at com.google.android.libraries.mdi.download.i.az.a(SourceFile:29)
+12-28 14:37:10.977  1968  5567 E com.google.common.v.a.d: 	at com.google.android.libraries.mdi.download.dy.a(SourceFile:128)
+12-28 14:37:10.977  1968  5567 E com.google.common.v.a.d: 	at com.google.android.libraries.mdi.download.dy.b(SourceFile:93)
+12-28 14:37:10.977  1968  5567 E com.google.common.v.a.d: 	at com.google.android.apps.gsa.staticplugins.cb.c.a(SourceFile:1)
+12-28 14:37:10.977  1968  5567 E com.google.common.v.a.d: 	at com.google.android.apps.gsa.tasks.b.c.a(SourceFile:20)
+12-28 14:37:10.977  1968  5567 E com.google.common.v.a.d: 	at com.google.android.apps.gsa.tasks.b.a.a(Unknown Source:4)
+12-28 14:37:10.977  1968  5567 E com.google.common.v.a.d: 	at com.google.android.libraries.gsa.l.a.n.a(Unknown Source:2)
+12-28 14:37:10.977  1968  5567 E com.google.common.v.a.d: 	at com.google.android.apps.gsa.shared.logger.g.a.a.l.a(SourceFile:3)
+12-28 14:37:10.977  1968  5567 E com.google.common.v.a.d: 	at com.google.android.apps.gsa.shared.logger.g.a.a.f.a(Unknown Source:4)
+12-28 14:37:10.977  1968  5567 E com.google.common.v.a.d: 	at com.google.common.v.a.dm.b(SourceFile:7)
+12-28 14:37:10.977  1968  5567 E com.google.common.v.a.d: 	at com.google.common.v.a.cg.run(SourceFile:11)
+12-28 14:37:10.977  1968  5567 E com.google.common.v.a.d: 	at com.google.common.v.a.do.run(SourceFile:8)
+12-28 14:37:10.977  1968  5567 E com.google.common.v.a.d: 	at com.google.apps.tiktok.concurrent.aq.run(SourceFile:1)
+12-28 14:37:10.977  1968  5567 E com.google.common.v.a.d: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-28 14:37:10.977  1968  5567 E com.google.common.v.a.d: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-28 14:37:10.977  1968  5567 E com.google.common.v.a.d: 	at com.google.apps.tiktok.concurrent.f.run(Unknown Source:3)
+12-28 14:37:10.977  1968  5567 E com.google.common.v.a.d: 	at java.lang.Thread.run(Thread.java:923)
+12-28 14:37:10.977  5093  5152 W PlayMovies: ewa.a:3 Start clean up task with reason 2
+12-28 14:37:10.977  5093  5152 W PlayMovies: 
+12-28 14:37:10.978  5093  5152 W PlayMovies: ewa.a:4 Start cleanup unpinned content
+12-28 14:37:10.978  5093  5152 W PlayMovies: 
+12-28 14:37:10.979  5093  5152 W PlayMovies: ewa.a:32 Done cleanup unpinned content: removed 0 files
+12-28 14:37:10.979  5093  5152 W PlayMovies: 
+12-28 14:37:10.989  5555  5598 D ContactsDatabaseHelper: WAL enabled for contacts2.db: true
+12-28 14:37:10.990  1968  5599 I MDH     : [Storage] Creating database v2
+12-28 14:37:10.990  1968  5599 I MDH     : Creating MDH wipeout table.
+12-28 14:37:10.991  1968  5599 I MDH     : Creating MDH subscription table.
+12-28 14:37:10.999  1968  5599 V MDH     : Opening MDH wipeout table.
+12-28 14:37:11.005  1968  2377 W SearchServiceCore: Abort, client detached.
+12-28 14:37:11.005  1968  2377 I chatty  : uid=10123(com.google.android.googlequicksearchbox) EventBus0 identical 2 lines
+12-28 14:37:11.005  1968  2377 W SearchServiceCore: Abort, client detached.
+12-28 14:37:11.010  5555  5602 I ContactLocale: AddressBook Labels [[en_US]]: […, A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z, Α, Β, Γ, Δ, Ε, Ζ, Η, Θ, Ι, Κ, Λ, Μ, Ν, Ξ, Ο, Π, Ρ, Σ, Τ, Υ, Φ, Χ, Ψ, Ω, …, А, Б, В, Г, Д, Ђ, Е, Є, Ж, З, И, І, Й, Ј, К, Л, Љ, М, Н, Њ, О, П, Р, С, Т, Ћ, У, Ф, Х, Ц, Ч, Џ, Ш, Щ, Ю, Я, …, א, ב, ג, ד, ה, ו, ז, ח, ט, י, כ, ל, מ, נ, ס, ע, פ, צ, ק, ר, ש, ת, …, ا, ب, ت, ث, ج, ح, خ, د, ذ, ر, ز, س, ش, ص, ض, ط, ظ, ع, غ, ف, ق, ك, ل, م, ن, ه, و, ي, …, ก, ข, ฃ, ค, ฅ, ฆ, ง, จ, ฉ, ช, ซ, ฌ, ญ, ฎ, ฏ, ฐ, ฑ, ฒ, ณ, ด, ต, ถ, ท, ธ, น, บ, ป, ผ, ฝ, พ, ฟ, ภ, ม, ย, ร, ฤ, ล, ฦ, ว, ศ, ษ, ส, ห, ฬ, อ, ฮ, …, ㄱ, ㄴ, ㄷ, ㄹ, ㅁ, ㅂ, ㅅ, ㅇ, ㅈ, ㅊ, ㅋ, ㅌ, ㅍ, ㅎ, …, あ, か, さ, た, な, は, ま, や, ら, わ, #, …]
+12-28 14:37:11.011  1968  5550 E MDD     : MDDManager Failed to init shared file metadata.
+12-28 14:37:11.012  1968  1968 I BgTaskExecutorImpl: Starting PERIODIC background task UPDATE_GSERVICES_CONFIG.
+12-28 14:37:11.014  1968  5581 I GservicesUpdateTask: Updating Gservices keys
+12-28 14:37:11.018  1968  2377 W SearchServiceCore: Abort, client detached.
+12-28 14:37:11.018  1968  2377 I chatty  : uid=10123(com.google.android.googlequicksearchbox) EventBus0 identical 2 lines
+12-28 14:37:11.018  1968  2377 W SearchServiceCore: Abort, client detached.
+12-28 14:37:11.021  1968  1968 I BgTaskExecutorImpl: Starting PERIODIC background task UPDATE_LAUNCHER_SHORTCUT.
+12-28 14:37:11.022  5555  5602 D ContactsDatabaseHelper: WAL enabled for profile.db: false
+12-28 14:37:11.022  1968  5541 I LogsBasedTopContactLook: We received a null logged in account name.
+12-28 14:37:11.023  1968  2377 W SearchServiceCore: Abort, client detached.
+12-28 14:37:11.052  1968  2377 I chatty  : uid=10123(com.google.android.googlequicksearchbox) EventBus0 identical 7 lines
+12-28 14:37:11.052  1968  2377 W SearchServiceCore: Abort, client detached.
+12-28 14:37:11.053  1968  2390 I PolicyConfigSyncManager: Refresh account policy.
+12-28 14:37:11.054  1968  2377 W SearchServiceCore: Abort, client detached.
+12-28 14:37:11.057  5067  5086 I ProxyGalProvider: QueryGalProvider in Legacy provider.
+12-28 14:37:11.057  5067  5087 I ProxyGalProvider: QueryGalProvider in Legacy provider.
+12-28 14:37:11.063  5555  5598 I ContactDirectoryManager: deleted 0 stale rows which don't have any relevant directory
+12-28 14:37:11.063  5555  5598 I ContactDirectoryManager: Discovered 0 contact directories in 12ms
+12-28 14:37:11.066  5555  5602 I ContactDirectoryManager: deleted 0 stale rows which don't have any relevant directory
+12-28 14:37:11.066  5555  5602 I ContactDirectoryManager: Discovered 0 contact directories in 14ms
+12-28 14:37:11.070  1968  2384 I PolicyConfigSyncManager: Refresh account policy.
+12-28 14:37:11.910   514   551 I RoleManagerService: Granting default roles...
+12-28 14:37:11.913   514   613 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS | 
+12-28 14:37:11.921   514   514 I Telecom : DefaultDialerCache: Refreshing default dialer for user 0: now com.android.dialer: DDC.oR@AKI
+12-28 14:37:11.922  1968  2377 W CPDataMediator: Failed to get primary cards from work profile
+12-28 14:37:11.922  1968  2377 W CPDataMediator: com.google.android.enterprise.profileaware.b.c: No profile available
+12-28 14:37:11.922  1968  2377 W CPDataMediator: 	at com.google.android.enterprise.profileaware.l.g(SourceFile:63)
+12-28 14:37:11.922  1968  2377 W CPDataMediator: 	at com.google.android.enterprise.profileaware.l.e(SourceFile:53)
+12-28 14:37:11.922  1968  2377 W CPDataMediator: 	at com.google.android.enterprise.profileaware.l.c(SourceFile:12)
+12-28 14:37:11.922  1968  2377 W CPDataMediator: 	at com.google.android.enterprise.profileaware.l.a(SourceFile:26)
+12-28 14:37:11.922  1968  2377 W CPDataMediator: 	at com.google.android.apps.gsa.staticplugins.opa.smartspace.crossprofile.aa.a(SourceFile:6)
+12-28 14:37:11.922  1968  2377 W CPDataMediator: 	at com.google.android.apps.gsa.staticplugins.opa.smartspace.crossprofile.f.a(SourceFile:26)
+12-28 14:37:11.922  1968  2377 W CPDataMediator: 	at com.google.android.apps.gsa.staticplugins.opa.smartspace.crossprofile.m.c(SourceFile:17)
+12-28 14:37:11.922  1968  2377 W CPDataMediator: 	at com.google.android.apps.gsa.staticplugins.opa.smartspace.crossprofile.ae.b(SourceFile:4)
+12-28 14:37:11.922  1968  2377 W CPDataMediator: 	at com.google.android.apps.gsa.staticplugins.smartspace.ab.a(SourceFile:984)
+12-28 14:37:11.922  1968  2377 W CPDataMediator: 	at com.google.android.apps.gsa.staticplugins.smartspace.ab.a(SourceFile:289)
+12-28 14:37:11.922  1968  2377 W CPDataMediator: 	at com.google.android.apps.gsa.search.core.aq.dp.a.b.a(SourceFile:2)
+12-28 14:37:11.922  1968  2377 W CPDataMediator: 	at com.google.android.apps.gsa.search.core.service.f.a.j.a(SourceFile:64)
+12-28 14:37:11.922  1968  2377 W CPDataMediator: 	at com.google.android.apps.gsa.search.core.service.f.a.j.a(SourceFile:39)
+12-28 14:37:11.922  1968  2377 W CPDataMediator: 	at com.google.android.apps.gsa.search.core.service.f.a.g.run(Unknown Source:1)
+12-28 14:37:11.922  1968  2377 W CPDataMediator: 	at com.google.android.apps.gsa.search.core.service.f.a.j.a(SourceFile:26)
+12-28 14:37:11.922  1968  2377 W CPDataMediator: 	at com.google.android.apps.gsa.search.core.service.f.a.h.a(SourceFile:20)
+12-28 14:37:11.922  1968  2377 W CPDataMediator: 	at com.google.common.v.a.bq.run(SourceFile:7)
+12-28 14:37:11.922  1968  2377 W CPDataMediator: 	at com.google.common.v.a.aw.execute(SourceFile:3)
+12-28 14:37:11.922  1968  2377 W CPDataMediator: 	at com.google.common.v.a.d.b(SourceFile:73)
+12-28 14:37:11.922  1968  2377 W CPDataMediator: 	at com.google.common.v.a.d.a(SourceFile:25)
+12-28 14:37:11.922  1968  2377 W CPDataMediator: 	at com.google.common.v.a.bu.a(SourceFile:2)
+12-28 14:37:11.922  1968  2377 W CPDataMediator: 	at com.google.android.apps.gsa.search.core.service.f.a.e.run(Unknown Source:12)
+12-28 14:37:11.922  1968  2377 W CPDataMediator: 	at com.google.android.apps.gsa.search.core.service.f.a.j.a(SourceFile:26)
+12-28 14:37:11.922  1968  2377 W CPDataMediator: 	at com.google.android.apps.gsa.search.core.service.f.a.j.b(SourceFile:32)
+12-28 14:37:11.922  1968  2377 W CPDataMediator: 	at com.google.android.apps.gsa.search.core.service.f.a.j.a(SourceFile:23)
+12-28 14:37:11.922  1968  2377 W CPDataMediator: 	at com.google.android.apps.gsa.search.core.aq.dp.a.k.a(SourceFile:2)
+12-28 14:37:11.922  1968  2377 W CPDataMediator: 	at com.google.android.apps.gsa.staticplugins.x.b.b.a(SourceFile:19)
+12-28 14:37:11.922  1968  2377 W CPDataMediator: 	at com.google.android.apps.gsa.search.core.service.q.a(SourceFile:126)
+12-28 14:37:11.922  1968  2377 W CPDataMediator: 	at com.google.android.apps.gsa.search.core.service.q.c(SourceFile:95)
+12-28 14:37:11.922  1968  2377 W CPDataMediator: 	at com.google.android.apps.gsa.search.core.service.b.run(Unknown Source:1)
+12-28 14:37:11.922  1968  2377 W CPDataMediator: 	at com.google.android.libraries.gsa.l.a.k.run(Unknown Source:2)
+12-28 14:37:11.922  1968  2377 W CPDataMediator: 	at com.google.android.apps.gsa.shared.logger.g.a.a.l.a(SourceFile:18)
+12-28 14:37:11.922  1968  2377 W CPDataMediator: 	at com.google.android.apps.gsa.shared.logger.g.a.a.a.run(Unknown Source:4)
+12-28 14:37:11.922  1968  2377 W CPDataMediator: 	at com.google.android.apps.gsa.shared.util.c.a.bx.a(SourceFile:2)
+12-28 14:37:11.922  1968  2377 W CPDataMediator: 	at com.google.android.apps.gsa.shared.util.c.a.ca.run(SourceFile:1)
+12-28 14:37:11.922  1968  2377 W CPDataMediator: 	at com.google.android.apps.gsa.shared.util.c.a.aa.run(Unknown Source:2)
+12-28 14:37:11.922  1968  2377 W CPDataMediator: 	at com.google.android.apps.gsa.shared.util.c.a.aj.a(SourceFile:3)
+12-28 14:37:11.922  1968  2377 W CPDataMediator: 	at com.google.android.apps.gsa.shared.util.c.a.ag.run(Unknown Source:2)
+12-28 14:37:11.922  1968  2377 W CPDataMediator: 	at com.google.android.apps.gsa.shared.util.c.a.e.run(Unknown Source:2)
+12-28 14:37:11.922  1968  2377 W CPDataMediator: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
+12-28 14:37:11.922  1968  2377 W CPDataMediator: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-28 14:37:11.922  1968  2377 W CPDataMediator: 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:301)
+12-28 14:37:11.922  1968  2377 W CPDataMediator: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-28 14:37:11.922  1968  2377 W CPDataMediator: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-28 14:37:11.922  1968  2377 W CPDataMediator: 	at java.lang.Thread.run(Thread.java:923)
+12-28 14:37:11.922  1968  2377 W CPDataMediator: 	at com.google.android.apps.gsa.shared.util.c.a.g.run(SourceFile:8)
+12-28 14:37:11.923  1968  2377 W SearchServiceCore: Abort, client detached.
+12-28 14:37:11.928  1095  1095 D CarrierSvcBindHelper: No carrier app for: 0
+12-28 14:37:11.937  1968  2375 W LocationOracle: No location history returned by ContextManager
+12-28 14:37:11.938  1968  2377 I NetworkRecognitionRnr: Using pair HTTP connection
+12-28 14:37:11.941  1968  3134 I PairHttpConnection: [Upload] Connected
+12-28 14:37:11.946   968  2459 W QsbUiManager: Doodle is not valid.
+12-28 14:37:11.946   968  2459 W QsbUiManager: Doodle bitmap is not valid.
+12-28 14:37:11.949  1208  5611 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.google.android.googlequicksearchbox flg=0x45000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-28 14:37:11.950  1208  5612 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-28 14:37:11.964  1968  2384 W LocationOracle: No location history returned by ContextManager
+12-28 14:37:11.967   774  3216 I PermissionControllerServiceImpl: Updating user sensitive for uid 10123
+12-28 14:37:11.968  1968  2389 D StrictMode: StrictMode policy violation: android.os.strictmode.DiskReadViolation
+12-28 14:37:11.968  1968  2389 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk(StrictMode.java:1596)
+12-28 14:37:11.968  1968  2389 D StrictMode: 	at android.database.sqlite.SQLiteConnection.applyBlockGuardPolicy(SQLiteConnection.java:1197)
+12-28 14:37:11.968  1968  2389 D StrictMode: 	at android.database.sqlite.SQLiteConnection.executeForCursorWindow(SQLiteConnection.java:998)
+12-28 14:37:11.968  1968  2389 D StrictMode: 	at android.database.sqlite.SQLiteSession.executeForCursorWindow(SQLiteSession.java:838)
+12-28 14:37:11.968  1968  2389 D StrictMode: 	at android.database.sqlite.SQLiteQuery.fillWindow(SQLiteQuery.java:62)
+12-28 14:37:11.968  1968  2389 D StrictMode: 	at android.database.sqlite.SQLiteCursor.fillWindow(SQLiteCursor.java:153)
+12-28 14:37:11.968  1968  2389 D StrictMode: 	at android.database.sqlite.SQLiteCursor.getCount(SQLiteCursor.java:140)
+12-28 14:37:11.968  1968  2389 D StrictMode: 	at android.database.CursorToBulkCursorAdaptor.getBulkCursorDescriptor(CursorToBulkCursorAdaptor.java:161)
+12-28 14:37:11.968  1968  2389 D StrictMode: 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:116)
+12-28 14:37:11.968  1968  2389 D StrictMode: 	at android.os.Binder.execTransactInternal(Binder.java:1154)
+12-28 14:37:11.968  1968  2389 D StrictMode: 	at android.os.Binder.execTransact(Binder.java:1123)
+12-28 14:37:11.968  1968  2389 D StrictMode: # via Binder call with stack:
+12-28 14:37:11.968  1968  2389 D StrictMode: 	at android.os.StrictMode.readAndHandleBinderCallViolations(StrictMode.java:2358)
+12-28 14:37:11.968  1968  2389 D StrictMode: 	at android.os.Parcel.readExceptionCode(Parcel.java:2318)
+12-28 14:37:11.968  1968  2389 D StrictMode: 	at android.database.DatabaseUtils.readExceptionFromParcel(DatabaseUtils.java:139)
+12-28 14:37:11.968  1968  2389 D StrictMode: 	at android.content.ContentProviderProxy.query(ContentProviderNative.java:472)
+12-28 14:37:11.968  1968  2389 D StrictMode: 	at android.content.ContentResolver.query(ContentResolver.java:1183)
+12-28 14:37:11.968  1968  2389 D StrictMode: 	at android.content.ContentResolver.query(ContentResolver.java:1115)
+12-28 14:37:11.968  1968  2389 D StrictMode: 	at android.content.ContentResolver.query(ContentResolver.java:1071)
+12-28 14:37:11.968  1968  2389 D StrictMode: 	at com.google.android.h.b.a(SourceFile:1)
+12-28 14:37:11.968  1968  2389 D StrictMode: 	at com.google.android.apps.gsa.search.core.google.az.a(SourceFile:6)
+12-28 14:37:11.968  1968  2389 D StrictMode: 	at com.google.android.apps.gsa.search.core.google.az.d(SourceFile:2)
+12-28 14:37:11.968  1968  2389 D StrictMode: 	at com.google.android.apps.gsa.search.core.google.bj.a(SourceFile:6)
+12-28 14:37:11.968  1968  2389 D StrictMode: 	at com.google.android.apps.gsa.search.core.google.cb.a(SourceFile:215)
+12-28 14:37:11.968  1968  2389 D StrictMode: 	at com.google.android.apps.gsa.search.core.google.cb.a(SourceFile:199)
+12-28 14:37:11.968  1968  2389 D StrictMode: 	at com.google.android.apps.gsa.search.core.google.cb.c(SourceFile:192)
+12-28 14:37:11.968  1968  2389 D StrictMode: 	at com.google.android.apps.gsa.staticplugins.i.e.a(SourceFile:23)
+12-28 14:37:11.968  1968  2389 D StrictMode: 	at com.google.android.apps.gsa.staticplugins.i.b.b.a(Unknown Source:1)
+12-28 14:37:11.968  1968  2389 D StrictMode: 	at com.google.android.libraries.gsa.l.a.m.call(Unknown Source:2)
+12-28 14:37:11.968  1968  2389 D StrictMode: 	at com.google.android.apps.gsa.shared.logger.g.a.a.l.a(SourceFile:13)
+12-28 14:37:11.968  1968  2389 D StrictMode: 	at com.google.android.apps.gsa.shared.logger.g.a.a.d.call(Unknown Source:4)
+12-28 14:37:11.968  1968  2389 D StrictMode: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-28 14:37:11.968  1968  2389 D StrictMode: 	at com.google.apps.tiktok.concurrent.aq.run(SourceFile:1)
+12-28 14:37:11.968  1968  2389 D StrictMode: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-28 14:37:11.968  1968  2389 D StrictMode: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-28 14:37:11.968  1968  2389 D StrictMode: 	at com.google.apps.tiktok.concurrent.f.run(Unknown Source:3)
+12-28 14:37:11.968  1968  2389 D StrictMode: 	at java.lang.Thread.run(Thread.java:923)
+12-28 14:37:11.977  1968  2389 W LocationOracle: getBestLocation(): no location is available
+12-28 14:37:11.985  1968  3136 E ACS.ResponseHandler: #onNonFatalError: com.google.android.apps.gsa.shared.speech.b.j: errorCode: 65572, engine: 2
+12-28 14:37:11.985  1968  3136 E ACS.ResponseHandler: com.google.android.apps.gsa.shared.util.b.e: ACS.ResponseHandler: #onNonFatalError: com.google.android.apps.gsa.shared.speech.b.j: errorCode: 65572, engine: 2
+12-28 14:37:11.985  1968  3136 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.b.f.a(SourceFile:17)
+12-28 14:37:11.985  1968  3136 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.b.f.f(SourceFile:11)
+12-28 14:37:11.985  1968  3136 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.staticplugins.g.ak.a(SourceFile:3)
+12-28 14:37:11.985  1968  3136 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.staticplugins.do.a.f.a(SourceFile:9)
+12-28 14:37:11.985  1968  3136 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.s3.s.d(SourceFile:40)
+12-28 14:37:11.985  1968  3136 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.s3.r.run(SourceFile:8)
+12-28 14:37:11.985  1968  3136 E ACS.ResponseHandler: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
+12-28 14:37:11.985  1968  3136 E ACS.ResponseHandler: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-28 14:37:11.985  1968  3136 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.e.run(Unknown Source:2)
+12-28 14:37:11.985  1968  3136 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.ba.run(SourceFile:1)
+12-28 14:37:11.985  1968  3136 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.ba.run(SourceFile:1)
+12-28 14:37:11.985  1968  3136 E ACS.ResponseHandler: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-28 14:37:11.985  1968  3136 E ACS.ResponseHandler: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-28 14:37:11.985  1968  3136 E ACS.ResponseHandler: 	at java.lang.Thread.run(Thread.java:923)
+12-28 14:37:11.985  1968  3136 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.g.run(SourceFile:8)
+12-28 14:37:11.988   514  1394 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10116; state: DISABLED
+12-28 14:37:11.988   514   561 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10116; state: ENABLED
+12-28 14:37:12.005   310   310 D Zygote  : Forked child process 5628
+12-28 14:37:12.006   514   561 I ActivityManager: Start proc 5628:com.google.android.partnersetup/u0a116 for content provider {com.google.android.partnersetup/com.google.android.partnersetup.RlzAppProvider}
+12-28 14:37:12.010  5628  5628 W id.partnersetu: Unexpected CPU variant for X86 using defaults: x86_64
+12-28 14:37:12.019   415   430 I adbd    : jdwp connection from 5628
+12-28 14:37:12.025  1208  3180 W GCoreFlp: No location to return for getLastLocation()
+12-28 14:37:12.030  1968  2384 W CPDataMediator: Failed to get primary cards from work profile
+12-28 14:37:12.030  1968  2384 W CPDataMediator: com.google.android.enterprise.profileaware.b.c: No profile available
+12-28 14:37:12.030  1968  2384 W CPDataMediator: 	at com.google.android.enterprise.profileaware.l.g(SourceFile:63)
+12-28 14:37:12.030  1968  2384 W CPDataMediator: 	at com.google.android.enterprise.profileaware.l.e(SourceFile:53)
+12-28 14:37:12.030  1968  2384 W CPDataMediator: 	at com.google.android.enterprise.profileaware.l.c(SourceFile:12)
+12-28 14:37:12.030  1968  2384 W CPDataMediator: 	at com.google.android.enterprise.profileaware.l.a(SourceFile:26)
+12-28 14:37:12.030  1968  2384 W CPDataMediator: 	at com.google.android.apps.gsa.staticplugins.opa.smartspace.crossprofile.aa.a(SourceFile:6)
+12-28 14:37:12.030  1968  2384 W CPDataMediator: 	at com.google.android.apps.gsa.staticplugins.opa.smartspace.crossprofile.f.a(SourceFile:26)
+12-28 14:37:12.030  1968  2384 W CPDataMediator: 	at com.google.android.apps.gsa.staticplugins.opa.smartspace.crossprofile.m.a(SourceFile:26)
+12-28 14:37:12.030  1968  2384 W CPDataMediator: 	at com.google.android.apps.gsa.staticplugins.opa.smartspace.crossprofile.ae.c(SourceFile:6)
+12-28 14:37:12.030  1968  2384 W CPDataMediator: 	at com.google.android.apps.gsa.staticplugins.opa.smartspace.crossprofile.p.a(SourceFile:5)
+12-28 14:37:12.030  1968  2384 W CPDataMediator: 	at com.google.android.apps.gsa.staticplugins.opa.smartspace.k.n.a(Unknown Source:1)
+12-28 14:37:12.030  1968  2384 W CPDataMediator: 	at com.google.android.libraries.gsa.l.a.p.a(Unknown Source:2)
+12-28 14:37:12.030  1968  2384 W CPDataMediator: 	at com.google.android.apps.gsa.shared.logger.g.a.a.l.a(SourceFile:8)
+12-28 14:37:12.030  1968  2384 W CPDataMediator: 	at com.google.android.apps.gsa.shared.logger.g.a.a.h.a(Unknown Source:4)
+12-28 14:37:12.030  1968  2384 W CPDataMediator: 	at com.google.common.v.a.f.a(SourceFile:3)
+12-28 14:37:12.030  1968  2384 W CPDataMediator: 	at com.google.common.v.a.h.run(SourceFile:21)
+12-28 14:37:12.030  1968  2384 W CPDataMediator: 	at com.google.common.v.a.co.run(SourceFile:1)
+12-28 14:37:12.030  1968  2384 W CPDataMediator: 	at com.google.apps.tiktok.concurrent.aq.run(SourceFile:1)
+12-28 14:37:12.030  1968  2384 W CPDataMediator: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-28 14:37:12.030  1968  2384 W CPDataMediator: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-28 14:37:12.030  1968  2384 W CPDataMediator: 	at com.google.apps.tiktok.concurrent.f.run(Unknown Source:3)
+12-28 14:37:12.030  1968  2384 W CPDataMediator: 	at java.lang.Thread.run(Thread.java:923)
+12-28 14:37:12.030  1968  2384 W LocationOracle: No location returned by GMS core getLastLocation()
+12-28 14:37:12.032  5628  5628 I id.partnersetu: The ClassLoaderContext is a special shared library.
+12-28 14:37:12.034  1968  3134 W PairHttpConnection: Could not get EndOfData, throwing '65545'
+12-28 14:37:12.034  1968  3134 W PairHttpConnection: com.google.android.apps.gsa.shared.o.d: Error code: 262211
+12-28 14:37:12.034  1968  3134 W PairHttpConnection: 	at com.google.android.libraries.gsa.e.a.c.r.a(SourceFile:47)
+12-28 14:37:12.034  1968  3134 W PairHttpConnection: 	at com.google.android.libraries.gsa.e.a.c.r.a(SourceFile:52)
+12-28 14:37:12.034  1968  3134 W PairHttpConnection: 	at com.google.android.libraries.gsa.e.a.c.k.a(Unknown Source:1)
+12-28 14:37:12.034  1968  3134 W PairHttpConnection: 	at com.google.common.v.a.f.a(SourceFile:3)
+12-28 14:37:12.034  1968  3134 W PairHttpConnection: 	at com.google.common.v.a.h.run(SourceFile:21)
+12-28 14:37:12.034  1968  3134 W PairHttpConnection: 	at com.google.common.v.a.aw.execute(SourceFile:3)
+12-28 14:37:12.034  1968  3134 W PairHttpConnection: 	at com.google.common.v.a.d.b(SourceFile:73)
+12-28 14:37:12.034  1968  3134 W PairHttpConnection: 	at com.google.common.v.a.d.a(SourceFile:72)
+12-28 14:37:12.034  1968  3134 W PairHttpConnection: 	at com.google.common.v.a.d.a(SourceFile:175)
+12-28 14:37:12.034  1968  3134 W PairHttpConnection: 	at com.google.common.v.a.bt.run(SourceFile:2)
+12-28 14:37:12.034  1968  3134 W PairHttpConnection: 	at com.google.common.v.a.aw.execute(SourceFile:3)
+12-28 14:37:12.034  1968  3134 W PairHttpConnection: 	at com.google.common.v.a.d.b(SourceFile:73)
+12-28 14:37:12.034  1968  3134 W PairHttpConnection: 	at com.google.common.v.a.d.a(SourceFile:72)
+12-28 14:37:12.034  1968  3134 W PairHttpConnection: 	at com.google.common.v.a.d.b(SourceFile:167)
+12-28 14:37:12.034  1968  3134 W PairHttpConnection: 	at com.google.common.v.a.c.run(SourceFile:25)
+12-28 14:37:12.034  1968  3134 W PairHttpConnection: 	at com.google.common.v.a.aw.execute(SourceFile:3)
+12-28 14:37:12.034  1968  3134 W PairHttpConnection: 	at com.google.common.v.a.d.b(SourceFile:73)
+12-28 14:37:12.034  1968  3134 W PairHttpConnection: 	at com.google.common.v.a.d.a(SourceFile:72)
+12-28 14:37:12.034  1968  3134 W PairHttpConnection: 	at com.google.common.v.a.d.a(SourceFile:175)
+12-28 14:37:12.034  1968  3134 W PairHttpConnection: 	at com.google.android.apps.gsa.shared.util.c.y.run(Unknown Source:1)
+12-28 14:37:12.034  1968  3134 W PairHttpConnection: 	at com.google.common.v.a.aw.execute(SourceFile:3)
+12-28 14:37:12.034  1968  3134 W PairHttpConnection: 	at com.google.common.v.a.az.b(SourceFile:13)
+12-28 14:37:12.034  1968  3134 W PairHttpConnection: 	at com.google.common.v.a.az.a(SourceFile:11)
+12-28 14:37:12.034  1968  3134 W PairHttpConnection: 	at com.google.common.v.a.ci.done(SourceFile:6)
+12-28 14:37:12.034  1968  3134 W PairHttpConnection: 	at java.util.concurrent.FutureTask.finishCompletion(FutureTask.java:383)
+12-28 14:37:12.034  1968  3134 W PairHttpConnection: 	at java.util.concurrent.FutureTask.set(FutureTask.java:234)
+12-28 14:37:12.034  1968  3134 W PairHttpConnection: 	at java.util.concurrent.FutureTask.run(FutureTask.java:274)
+12-28 14:37:12.034  1968  3134 W PairHttpConnection: 	at com.google.apps.tiktok.concurrent.aq.run(SourceFile:1)
+12-28 14:37:12.034  1968  3134 W PairHttpConnection: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-28 14:37:12.034  1968  3134 W PairHttpConnection: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-28 14:37:12.034  1968  3134 W PairHttpConnection: 	at com.google.apps.tiktok.concurrent.f.run(Unknown Source:3)
+12-28 14:37:12.034  1968  3134 W PairHttpConnection: 	at java.lang.Thread.run(Thread.java:923)
+12-28 14:37:12.035  1968  3134 E ACS.ResponseHandler: #onNonFatalError: com.google.android.apps.gsa.shared.speech.b.n: errorCode: 65561, engine: 2
+12-28 14:37:12.035  1968  3134 E ACS.ResponseHandler: com.google.android.apps.gsa.shared.util.b.e: ACS.ResponseHandler: #onNonFatalError: com.google.android.apps.gsa.shared.speech.b.n: errorCode: 65561, engine: 2
+12-28 14:37:12.035  1968  3134 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.b.f.a(SourceFile:17)
+12-28 14:37:12.035  1968  3134 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.b.f.f(SourceFile:11)
+12-28 14:37:12.035  1968  3134 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.staticplugins.g.ak.a(SourceFile:3)
+12-28 14:37:12.035  1968  3134 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.staticplugins.do.a.f.b(SourceFile:4)
+12-28 14:37:12.035  1968  3134 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.s3.p.a(SourceFile:20)
+12-28 14:37:12.035  1968  3134 E ACS.ResponseHandler: 	at com.google.bw.g.a.f.a(SourceFile:10)
+12-28 14:37:12.035  1968  3134 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.speech.l.a.g.a(SourceFile:12)
+12-28 14:37:12.035  1968  3134 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.speech.l.a.g.a(SourceFile:33)
+12-28 14:37:12.035  1968  3134 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.speech.l.a.g.a(SourceFile:45)
+12-28 14:37:12.035  1968  3134 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.s3.q.d(SourceFile:35)
+12-28 14:37:12.035  1968  3134 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.s3.r.run(SourceFile:8)
+12-28 14:37:12.035  1968  3134 E ACS.ResponseHandler: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
+12-28 14:37:12.035  1968  3134 E ACS.ResponseHandler: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-28 14:37:12.035  1968  3134 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.e.run(Unknown Source:2)
+12-28 14:37:12.035  1968  3134 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.ba.run(SourceFile:1)
+12-28 14:37:12.035  1968  3134 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.ba.run(SourceFile:1)
+12-28 14:37:12.035  1968  3134 E ACS.ResponseHandler: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-28 14:37:12.035  1968  3134 E ACS.ResponseHandler: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-28 14:37:12.035  1968  3134 E ACS.ResponseHandler: 	at java.lang.Thread.run(Thread.java:923)
+12-28 14:37:12.035  1968  3134 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.g.run(SourceFile:8)
+12-28 14:37:12.035  1968  3134 I NetworkRecognitionRnr: Using pair HTTP connection
+12-28 14:37:12.036  5628  5628 I id.partnersetu: The ClassLoaderContext is a special shared library.
+12-28 14:37:12.036  1968  3135 I PairHttpConnection: [Upload] Connected
+12-28 14:37:12.037  5628  5628 D nativeloader: classloader namespace configured for unbundled product apk. library_path=/product/priv-app/PartnerSetupPrebuilt/lib/x86_64:/product/lib64:/system/product/lib64
+12-28 14:37:12.040  1442  2807 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=AppsCorpus serviceId=36 [CONTEXT service_id=21 ]
+12-28 14:37:12.041  5628  5628 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-28 14:37:12.041  5628  5628 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-28 14:37:12.043  1208  3180 W GCoreFlp: No location to return for getLastLocation()
+12-28 14:37:12.048  1968  3133 E ACS.ResponseHandler: #onNonFatalError: com.google.android.apps.gsa.shared.speech.b.j: errorCode: 65572, engine: 2
+12-28 14:37:12.048  1968  3133 E ACS.ResponseHandler: com.google.android.apps.gsa.shared.util.b.e: ACS.ResponseHandler: #onNonFatalError: com.google.android.apps.gsa.shared.speech.b.j: errorCode: 65572, engine: 2
+12-28 14:37:12.048  1968  3133 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.b.f.a(SourceFile:17)
+12-28 14:37:12.048  1968  3133 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.b.f.f(SourceFile:11)
+12-28 14:37:12.048  1968  3133 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.staticplugins.g.ak.a(SourceFile:3)
+12-28 14:37:12.048  1968  3133 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.staticplugins.do.a.f.a(SourceFile:9)
+12-28 14:37:12.048  1968  3133 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.s3.s.d(SourceFile:40)
+12-28 14:37:12.048  1968  3133 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.s3.r.run(SourceFile:8)
+12-28 14:37:12.048  1968  3133 E ACS.ResponseHandler: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
+12-28 14:37:12.048  1968  3133 E ACS.ResponseHandler: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-28 14:37:12.048  1968  3133 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.e.run(Unknown Source:2)
+12-28 14:37:12.048  1968  3133 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.ba.run(SourceFile:1)
+12-28 14:37:12.048  1968  3133 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.ba.run(SourceFile:1)
+12-28 14:37:12.048  1968  3133 E ACS.ResponseHandler: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-28 14:37:12.048  1968  3133 E ACS.ResponseHandler: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-28 14:37:12.048  1968  3133 E ACS.ResponseHandler: 	at java.lang.Thread.run(Thread.java:923)
+12-28 14:37:12.048  1968  3133 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.g.run(SourceFile:8)
+12-28 14:37:12.049  1968  2384 W LocationOracle: No location history returned by ContextManager
+12-28 14:37:12.051  1968  2375 W LocationOracle: No location returned by GMS core getLastLocation()
+12-28 14:37:12.051   968  2690 D ProtoStore: deleting smartspace_current
+12-28 14:37:12.051   968  2690 D ProtoStore: no cached data
+12-28 14:37:12.051   968  2690 D ProtoStore: no cached data
+12-28 14:37:12.057  1968  3135 W PairHttpConnection: Could not get EndOfData, throwing '65545'
+12-28 14:37:12.057  1968  3135 W PairHttpConnection: com.google.android.apps.gsa.shared.o.d: Error code: 262211
+12-28 14:37:12.057  1968  3135 W PairHttpConnection: 	at com.google.android.libraries.gsa.e.a.c.r.a(SourceFile:47)
+12-28 14:37:12.057  1968  3135 W PairHttpConnection: 	at com.google.android.libraries.gsa.e.a.c.r.a(SourceFile:52)
+12-28 14:37:12.057  1968  3135 W PairHttpConnection: 	at com.google.android.libraries.gsa.e.a.c.k.a(Unknown Source:1)
+12-28 14:37:12.057  1968  3135 W PairHttpConnection: 	at com.google.common.v.a.f.a(SourceFile:3)
+12-28 14:37:12.057  1968  3135 W PairHttpConnection: 	at com.google.common.v.a.h.run(SourceFile:21)
+12-28 14:37:12.057  1968  3135 W PairHttpConnection: 	at com.google.common.v.a.aw.execute(SourceFile:3)
+12-28 14:37:12.057  1968  3135 W PairHttpConnection: 	at com.google.common.v.a.d.b(SourceFile:73)
+12-28 14:37:12.057  1968  3135 W PairHttpConnection: 	at com.google.common.v.a.d.a(SourceFile:72)
+12-28 14:37:12.057  1968  3135 W PairHttpConnection: 	at com.google.common.v.a.d.a(SourceFile:175)
+12-28 14:37:12.057  1968  3135 W PairHttpConnection: 	at com.google.common.v.a.bt.run(SourceFile:2)
+12-28 14:37:12.057  1968  3135 W PairHttpConnection: 	at com.google.common.v.a.aw.execute(SourceFile:3)
+12-28 14:37:12.057  1968  3135 W PairHttpConnection: 	at com.google.common.v.a.d.b(SourceFile:73)
+12-28 14:37:12.057  1968  3135 W PairHttpConnection: 	at com.google.common.v.a.d.a(SourceFile:72)
+12-28 14:37:12.057  1968  3135 W PairHttpConnection: 	at com.google.common.v.a.d.b(SourceFile:167)
+12-28 14:37:12.057  1968  3135 W PairHttpConnection: 	at com.google.common.v.a.c.run(SourceFile:25)
+12-28 14:37:12.057  1968  3135 W PairHttpConnection: 	at com.google.common.v.a.aw.execute(SourceFile:3)
+12-28 14:37:12.057  1968  3135 W PairHttpConnection: 	at com.google.common.v.a.d.b(SourceFile:73)
+12-28 14:37:12.057  1968  3135 W PairHttpConnection: 	at com.google.common.v.a.d.a(SourceFile:72)
+12-28 14:37:12.057  1968  3135 W PairHttpConnection: 	at com.google.common.v.a.d.a(SourceFile:175)
+12-28 14:37:12.057  1968  3135 W PairHttpConnection: 	at com.google.android.apps.gsa.shared.util.c.y.run(Unknown Source:1)
+12-28 14:37:12.057  1968  3135 W PairHttpConnection: 	at com.google.common.v.a.aw.execute(SourceFile:3)
+12-28 14:37:12.057  1968  3135 W PairHttpConnection: 	at com.google.common.v.a.az.b(SourceFile:13)
+12-28 14:37:12.057  1968  3135 W PairHttpConnection: 	at com.google.common.v.a.az.a(SourceFile:11)
+12-28 14:37:12.057  1968  3135 W PairHttpConnection: 	at com.google.common.v.a.ci.done(SourceFile:6)
+12-28 14:37:12.057  1968  3135 W PairHttpConnection: 	at java.util.concurrent.FutureTask.finishCompletion(FutureTask.java:383)
+12-28 14:37:12.057  1968  3135 W PairHttpConnection: 	at java.util.concurrent.FutureTask.set(FutureTask.java:234)
+12-28 14:37:12.057  1968  3135 W PairHttpConnection: 	at java.util.concurrent.FutureTask.run(FutureTask.java:274)
+12-28 14:37:12.057  1968  3135 W PairHttpConnection: 	at com.google.apps.tiktok.concurrent.aq.run(SourceFile:1)
+12-28 14:37:12.057  1968  3135 W PairHttpConnection: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-28 14:37:12.057  1968  3135 W PairHttpConnection: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-28 14:37:12.057  1968  3135 W PairHttpConnection: 	at com.google.apps.tiktok.concurrent.f.run(Unknown Source:3)
+12-28 14:37:12.057  1968  3135 W PairHttpConnection: 	at java.lang.Thread.run(Thread.java:923)
+12-28 14:37:12.057  1968  3135 E ACS.ResponseHandler: #onFatalError: com.google.android.apps.gsa.shared.speech.b.p: errorCode: 65545, engine: 2
+12-28 14:37:12.057  1968  3135 E ACS.ResponseHandler: com.google.android.apps.gsa.shared.util.b.e: ACS.ResponseHandler: #onFatalError: com.google.android.apps.gsa.shared.speech.b.p: errorCode: 65545, engine: 2
+12-28 14:37:12.057  1968  3135 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.b.f.a(SourceFile:17)
+12-28 14:37:12.057  1968  3135 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.b.f.f(SourceFile:11)
+12-28 14:37:12.057  1968  3135 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.staticplugins.g.ak.b(SourceFile:1)
+12-28 14:37:12.057  1968  3135 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.staticplugins.do.a.f.b(SourceFile:7)
+12-28 14:37:12.057  1968  3135 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.s3.p.a(SourceFile:20)
+12-28 14:37:12.057  1968  3135 E ACS.ResponseHandler: 	at com.google.bw.g.a.f.a(SourceFile:10)
+12-28 14:37:12.057  1968  3135 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.speech.l.a.g.a(SourceFile:12)
+12-28 14:37:12.057  1968  3135 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.speech.l.a.g.a(SourceFile:33)
+12-28 14:37:12.057  1968  3135 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.speech.l.a.g.a(SourceFile:45)
+12-28 14:37:12.057  1968  3135 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.s3.q.d(SourceFile:35)
+12-28 14:37:12.057  1968  3135 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.s3.r.run(SourceFile:8)
+12-28 14:37:12.057  1968  3135 E ACS.ResponseHandler: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
+12-28 14:37:12.057  1968  3135 E ACS.ResponseHandler: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-28 14:37:12.057  1968  3135 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.e.run(Unknown Source:2)
+12-28 14:37:12.057  1968  3135 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.ba.run(SourceFile:1)
+12-28 14:37:12.057  1968  3135 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.ba.run(SourceFile:1)
+12-28 14:37:12.057  1968  3135 E ACS.ResponseHandler: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-28 14:37:12.057  1968  3135 E ACS.ResponseHandler: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-28 14:37:12.057  1968  3135 E ACS.ResponseHandler: 	at java.lang.Thread.run(Thread.java:923)
+12-28 14:37:12.057  1968  3135 E ACS.ResponseHandler: 	at com.google.android.apps.gsa.shared.util.c.a.g.run(SourceFile:8)
+12-28 14:37:12.068  1442  3018 W Icing   : No valid account for uploading user actions [CONTEXT service_id=21 ]
+12-28 14:37:12.079  1442  3018 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0 [CONTEXT service_id=21 ]
+12-28 14:37:12.079  1442  2825 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=null serviceId=30 [CONTEXT service_id=21 ]
+12-28 14:37:12.082  1442  5653 W Icing   : No valid account for uploading user actions [CONTEXT service_id=21 ]
+12-28 14:37:12.085  1442  5653 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0 [CONTEXT service_id=21 ]
+12-28 14:37:13.081  1442  5653 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms [CONTEXT service_id=21 ]
+12-28 14:37:13.094  1442  5653 I Icing   : Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms [CONTEXT service_id=21 ]
+12-28 14:37:13.098  1442  5653 I Icing   : Indexing done com.google.android.gms-apps [CONTEXT service_id=21 ]
+12-28 14:37:13.098  1442  5653 I Icing   : Indexing done com.google.android.gms-internal.3p:MobileApplication [CONTEXT service_id=21 ]
+12-28 14:37:13.287  3352  3946 W anbh    : [{0}] Failed to resolve name. status={1}
+12-28 14:37:14.715   514   611 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.drive.ApiService.RESET_AFTER_BOOT flg=0x4 cmp=com.google.android.gms/.drive.api.ApiService (has extras) } U=0: not found
+12-28 14:37:14.716   514   560 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10152; state: DISABLED
+12-28 14:37:14.716   514   561 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10152; state: DISABLED
+12-28 14:37:14.719  1968  1968 I BgTaskExecutorImpl: Starting NONEXCLUSIVE background task DOODLE_SCHEDULE_SYNC_TASK.
+12-28 14:37:14.738   310   310 D Zygote  : Forked child process 5657
+12-28 14:37:14.739   514   561 I ActivityManager: Start proc 5657:com.google.android.apps.wallpaper/u0a152 for broadcast {com.google.android.apps.wallpaper/com.android.wallpaper.module.DailyLoggingAlarmReceiver}
+12-28 14:37:14.741  5657  5657 W .apps.wallpape: Unexpected CPU variant for X86 using defaults: x86_64
+12-28 14:37:14.746   415   430 I adbd    : jdwp connection from 5657
+12-28 14:37:14.753  5657  5657 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-28 14:37:14.754  5657  5657 I .apps.wallpape: The ClassLoaderContext is a special shared library.
+12-28 14:37:14.755  5657  5657 I .apps.wallpape: The ClassLoaderContext is a special shared library.
+12-28 14:37:14.757  5657  5657 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-28 14:37:14.757  5657  5657 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-28 14:37:14.772  5657  5684 W DiskBasedLogger: Disk-based log buffer doesn't exist, so there's nothing to clean up.
+12-28 14:37:19.757  5657  5678 I .apps.wallpape: Waiting for a blocking GC ProfileSaver
+12-28 14:37:34.794   514  3665 I ActivityManager: Killing 5156:com.google.android.youtube/u0a147 (adj 985): empty #17
+12-28 14:37:34.794   514  3665 I ActivityManager: Killing 5093:com.google.android.videos/u0a143 (adj 985): empty #18
+12-28 14:37:34.795   514  3665 I ActivityManager: Killing 3005:com.google.android.gms.unstable/u0a117 (adj 995): empty #19
+12-28 14:37:34.799  1208  3350 E GCM     : Missing checkin config file
+12-28 14:37:34.799  1208  3350 W GCM     : GCM FAILED TO INITIALIZE - missing checkin
+12-28 14:37:34.805   514  3065 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ TRACK_DEFAULT id=37, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10143 AdministratorUids: [] RequestorUid: 10143 RequestorPackageName: com.google.android.videos] ], android.os.BinderProxy@6483c8a)
+12-28 14:37:34.806   514   684 D ConnectivityService: releasing NetworkRequest [ TRACK_DEFAULT id=37, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10143 AdministratorUids: [] RequestorUid: 10143 RequestorPackageName: com.google.android.videos] ] (release request)
+12-28 14:37:34.806   311   311 I Zygote  : Process 5093 exited due to signal 9 (Killed)
+12-28 14:37:34.808   514   670 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ TRACK_DEFAULT id=38, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10147 AdministratorUids: [] RequestorUid: 10147 RequestorPackageName: com.google.android.youtube] ], android.os.BinderProxy@bf002fb)
+12-28 14:37:34.808   514  2727 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ TRACK_DEFAULT id=40, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10147 AdministratorUids: [] RequestorUid: 10147 RequestorPackageName: com.google.android.youtube] ], android.os.BinderProxy@f3bef18)
+12-28 14:37:34.808   514  3065 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ LISTEN id=39, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND Uid: 10147 AdministratorUids: [] RequestorUid: 10147 RequestorPackageName: com.google.android.youtube] ], android.os.BinderProxy@3ee4d71)
+12-28 14:37:34.808   310   310 I Zygote  : Process 5156 exited due to signal 9 (Killed)
+12-28 14:37:34.808   514   684 D ConnectivityService: releasing NetworkRequest [ TRACK_DEFAULT id=38, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10147 AdministratorUids: [] RequestorUid: 10147 RequestorPackageName: com.google.android.youtube] ] (release request)
+12-28 14:37:34.808   514   684 D ConnectivityService: releasing NetworkRequest [ TRACK_DEFAULT id=40, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10147 AdministratorUids: [] RequestorUid: 10147 RequestorPackageName: com.google.android.youtube] ] (release request)
+12-28 14:37:34.809   310   310 I Zygote  : Process 3005 exited due to signal 9 (Killed)
+12-28 14:37:34.810   749   749 V KeyguardUpdateMonitor: onSubscriptionInfoChanged()
+12-28 14:37:34.810  1095  1095 D Telephony: isEmergencyPreferredAccount: subId=1, activeData=1
+12-28 14:37:34.810  1095  1095 D Telephony: isEmergencyPreferredAccount: Device does not require preference.
+12-28 14:37:34.811   749   749 V KeyguardUpdateMonitor: SubInfo:{id=1 iccId=89014103211118510720 simSlotIndex=0 carrierId=1 displayName=T-Mobile carrierName=No service nameSource=3 iconTint=-16746133 number=+15555215554 dataRoaming=0 iconBitmap=android.graphics.Bitmap@67c90c4 mcc=310 mnc=260 countryIso=us isEmbedded=false nativeAccessRules=null cardString=89014103211118510720 cardId=-1 isOpportunistic=false groupUUID=null isGroupDisabled=false profileClass=-1 ehplmns=null hplmns=null subscriptionType=0 groupOwner=null carrierConfigAccessRules=null areUiccApplicationsEnabled=true}
+12-28 14:37:34.812   749   749 V KeyguardUpdateMonitor: onSubscriptionInfoChanged()
+12-28 14:37:34.812   749   749 V KeyguardUpdateMonitor: SubInfo:{id=1 iccId=89014103211118510720 simSlotIndex=0 carrierId=1 displayName=T-Mobile carrierName=No service nameSource=3 iconTint=-16746133 number=+15555215554 dataRoaming=0 iconBitmap=android.graphics.Bitmap@2bd8bad mcc=310 mnc=260 countryIso=us isEmbedded=false nativeAccessRules=null cardString=89014103211118510720 cardId=-1 isOpportunistic=false groupUUID=null isGroupDisabled=false profileClass=-1 ehplmns=null hplmns=null subscriptionType=0 groupOwner=null carrierConfigAccessRules=null areUiccApplicationsEnabled=true}
+12-28 14:37:34.813   749   749 V KeyguardUpdateMonitor: onSubscriptionInfoChanged()
+12-28 14:37:34.813  1095  1095 D Telephony: isEmergencyPreferredAccount: subId=1, activeData=1
+12-28 14:37:34.813  1095  1095 D Telephony: isEmergencyPreferredAccount: Device does not require preference.
+12-28 14:37:34.814   749   749 V KeyguardUpdateMonitor: SubInfo:{id=1 iccId=89014103211118510720 simSlotIndex=0 carrierId=1 displayName=T-Mobile carrierName=No service nameSource=3 iconTint=-16746133 number=+15555215554 dataRoaming=0 iconBitmap=android.graphics.Bitmap@115ee2 mcc=310 mnc=260 countryIso=us isEmbedded=false nativeAccessRules=null cardString=89014103211118510720 cardId=-1 isOpportunistic=false groupUUID=null isGroupDisabled=false profileClass=-1 ehplmns=null hplmns=null subscriptionType=0 groupOwner=null carrierConfigAccessRules=null areUiccApplicationsEnabled=true}
+12-28 14:37:34.814  1095  1095 D Telephony: isEmergencyPreferredAccount: subId=1, activeData=1
+12-28 14:37:34.814  1095  1095 D Telephony: isEmergencyPreferredAccount: Device does not require preference.
+12-28 14:37:34.833   514   562 I libprocessgroup: Successfully killed process cgroup uid 10147 pid 5156 in 38ms
+12-28 14:37:34.833   514   562 I libprocessgroup: Successfully killed process cgroup uid 10143 pid 5093 in 0ms
+12-28 14:37:34.833   514   562 I libprocessgroup: Successfully killed process cgroup uid 10117 pid 3005 in 0ms
+12-28 14:37:43.347   185   185 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+12-28 14:37:43.348  5718  5718 I Gralloc4: mapper 4.x is not supported
+12-28 14:37:43.359  5718  5718 D HostConnection: createUnique: call
+12-28 14:37:43.362  5718  5718 D HostConnection: HostConnection::get() New Host Connection established 0x7122ecd6f710, tid 5718
+12-28 14:37:43.375  5718  5718 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-28 14:37:43.578  5722  5722 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-28 14:37:43.579  5722  5722 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
+12-28 14:37:43.579  5722  5722 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-28 14:37:43.579  5722  5722 I AndroidRuntime: Using default boot image
+12-28 14:37:43.579  5722  5722 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-28 14:37:43.579  5722  5722 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:37:43.580  5722  5722 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-28 14:37:43.581  5722  5722 I app_process: Core platform API reporting enabled, enforcing=false
+12-28 14:37:43.576  5722  5722 W app_process: type=1400 audit(0.0:29): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=9311 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-28 14:37:43.576  5722  5722 I chatty  : uid=2000(shell) app_process identical 2 lines
+12-28 14:37:43.576  5722  5722 W app_process: type=1400 audit(0.0:32): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=9311 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-28 14:37:43.624  5722  5722 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-28 14:37:43.624  5722  5722 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
+12-28 14:37:43.628  5722  5722 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-28 14:37:43.630  5722  5722 I app_process: The ClassLoaderContext is a special shared library.
+12-28 14:37:43.631  5722  5722 I app_process: The ClassLoaderContext is a special shared library.
+12-28 14:37:43.640  5722  5722 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-28 14:37:43.642  5722  5722 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:37:43.652  5722  5738 V UiAutomation: Init UiAutomation@7a41a6[id=1, flags=0]
+12-28 14:37:44.671   514  1796 D CompatibilityChangeReporter: Compat change id reported: 149924527; UID 2000; state: ENABLED
+12-28 14:37:44.671   514  1796 D CompatibilityChangeReporter: Compat change id reported: 132649864; UID 2000; state: DISABLED
+12-28 14:37:44.676  5722  5722 W AccessibilityNodeInfoDumper: Fetch time: 6ms
+12-28 14:37:44.676   514  1929 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@d43a0eb
+12-28 14:37:44.676  5722  5738 V UiAutomation: Init UiAutomation@7a41a6[id=-1, flags=0]
+12-28 14:37:44.679  5722  5722 D AndroidRuntime: Shutting down VM

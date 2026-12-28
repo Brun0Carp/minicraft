@@ -1,0 +1,96 @@
+--------- beginning of system
+I/ActivityManager( 1517): Waited long enough for: ServiceRecord{33df7d1b u0 com.android.calendar/.alerts.InitAlarmsService}
+--------- beginning of main
+D/AndroidRuntime( 2750): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+D/AndroidRuntime( 2750): CheckJNI is OFF
+E/memtrack( 2750): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2750): failed to load memtrack module: -2
+D/AndroidRuntime( 2750): Calling main entry com.android.commands.am.Am
+I/ActivityManager( 1517): START u0 {flg=0x10000000 cmp=io.github.brun0carp.linkcraft/.MainActivity} from uid 0 on display 0
+V/WindowManager( 1517): addAppToken: AppWindowToken{15a22954 token=Token{171610a7 ActivityRecord{24248566 u0 io.github.brun0carp.linkcraft/.MainActivity t4}}} to stack=1 task=4 at 0
+V/WindowManager( 1517): Adding window Window{110ab2b5 u0 Starting io.github.brun0carp.linkcraft} at 3 of 8 (after Window{11a5e1ad u0 AtchDlg:com.android.launcher/com.android.launcher2.Launcher})
+E/libprocessgroup( 2763): failed to make and chown /acct/uid_10053: Read-only file system
+W/Zygote  ( 2763): createProcessGroup failed, kernel missing CONFIG_CGROUP_CPUACCT?
+I/ActivityManager( 1517): Start proc 2763:io.github.brun0carp.linkcraft/u0a53 for activity io.github.brun0carp.linkcraft/.MainActivity
+D/EGL_emulation( 2228): eglMakeCurrent: 0xadc34fa0: ver 3 0
+D/gralloc_ranchu( 1172): gralloc_alloc: Creating ashmem region of size 10108928
+E/        ( 1172): goldfish_dma_create_region: failed to allocate DMA region. errno=25
+E/gralloc_ranchu( 1172): gralloc_alloc: Failed to create goldfish DMA region
+I/WebViewFactory( 2763): Loading com.android.webview version 39 (4174727-x86) (code 300007)
+I/LibraryLoader( 2763): Time to load native libraries: 54 ms (timestamps 776-830)
+I/LibraryLoader( 2763): Expected native library version number "",actual native library version number ""
+V/WebViewChromiumFactoryProvider( 2763): Binding Chromium to main looper Looper (main, tid 1) {27f40b54}
+I/LibraryLoader( 2763): Expected native library version number "",actual native library version number ""
+I/chromium( 2763): [INFO:library_loader_hooks.cc(104)] Chromium logging enabled: level = 0, default verbosity = 0
+I/BrowserStartupController( 2763): Initializing chromium process, singleProcess=true
+W/art     ( 2763): Attempt to remove local handle scope entry from IRT, ignoring
+D/EGL_emulation( 1877): eglMakeCurrent: 0xa2894220: ver 3 0
+D/EGL_emulation( 1877): eglMakeCurrent: 0xa2894220: ver 3 0
+D/EGL_emulation( 1877): eglMakeCurrent: 0xa2894220: ver 3 0
+D/EGL_emulation( 1877): eglMakeCurrent: 0xa2894220: ver 3 0
+W/AudioManagerAndroid( 2763): Requires BLUETOOTH permission
+W/chromium( 2763): [WARNING:resource_bundle.cc(304)] locale_file_path.empty()
+I/chromium( 2763): [INFO:aw_browser_main_parts.cc(65)] Load from apk succesful, fd=28 off=46184 len=3037
+I/chromium( 2763): [INFO:aw_browser_main_parts.cc(78)] Loading webviewchromium.pak from, fd:29 off:229484 len:1089587
+D/EGL_emulation( 1877): eglMakeCurrent: 0xa2894220: ver 3 0
+D/EGL_emulation( 1877): eglMakeCurrent: 0xa2894220: ver 3 0
+D/        ( 2763): HostConnection::get() New Host Connection established 0xb3cf1f10, tid 2763
+D/EGL_emulation( 1877): eglMakeCurrent: 0xa2894220: ver 3 0
+D/EGL_emulation( 1877): eglMakeCurrent: 0xa2894220: ver 3 0
+D/EGL_emulation( 2763): eglCreateContext: 0xb3e9d400: maj 3 min 0 rcv 3
+D/EGL_emulation( 2763): eglMakeCurrent: 0xb3e9d400: ver 3 0
+E/eglCodecCommon( 2763): glUtilsParamSize: unknow param 0x00008cdf
+E/eglCodecCommon( 2763): glUtilsParamSize: unknow param 0x00008824
+D/EGL_emulation( 1877): eglMakeCurrent: 0xa2894220: ver 3 0
+D/EGL_emulation( 1877): eglMakeCurrent: 0xa2894220: ver 3 0
+W/chromium( 2763): [WARNING:data_reduction_proxy_settings.cc(331)] SPDY proxy OFF at startup
+W/art     ( 2763): Attempt to remove local handle scope entry from IRT, ignoring
+W/AwContents( 2763): onDetachedFromWindow called when already detached. Ignoring
+W/ScreenOrientationListener( 2763): Removing an inexistent observer!
+D/OpenGLRenderer( 2763): Use EGL_SWAP_BEHAVIOR_PRESERVED: true
+D/Atlas   ( 2763): Validating map...
+V/WindowManager( 1517): Adding window Window{c88fd08 u0 io.github.brun0carp.linkcraft/io.github.brun0carp.linkcraft.MainActivity} at 3 of 9 (before Window{110ab2b5 u0 Starting io.github.brun0carp.linkcraft})
+I/OpenGLRenderer( 2763): Initialized EGL, version 1.4
+D/        ( 2763): HostConnection::get() New Host Connection established 0xa2061a10, tid 2807
+D/EGL_emulation( 2763): eglCreateContext: 0xb3fe5c40: maj 3 min 0 rcv 3
+D/EGL_emulation( 2763): eglMakeCurrent: 0xb3fe5c40: ver 3 0
+E/eglCodecCommon( 2763): glUtilsParamSize: unknow param 0x00008cdf
+E/eglCodecCommon( 2763): glUtilsParamSize: unknow param 0x00008824
+D/OpenGLRenderer( 2763): Enabling debug mode 0
+D/EGL_emulation( 2763): eglMakeCurrent: 0xb3fe5c40: ver 3 0
+D/gralloc_ranchu( 1172): gralloc_alloc: Creating ashmem region of size 10108928
+E/        ( 1172): goldfish_dma_create_region: failed to allocate DMA region. errno=25
+E/gralloc_ranchu( 1172): gralloc_alloc: Failed to create goldfish DMA region
+I/ActivityManager( 1517): Displayed io.github.brun0carp.linkcraft/.MainActivity: +1s321ms
+D/AndroidRuntime( 2750): Shutting down VM
+D/InitAlarmsService( 2360): Clearing and rescheduling alarms.
+I/MediaFocusControl( 1517):  AudioFocus  abandonAudioFocus() from android.media.AudioManager@10c483c1com.android.music.MediaPlaybackService$3@2c171766
+D/ConnectivityService( 1517): Failed to find a new network - expiring NetTransition Wakelock
+D/gralloc_ranchu( 1172): gralloc_alloc: Creating ashmem region of size 10108928
+E/        ( 1172): goldfish_dma_create_region: failed to allocate DMA region. errno=25
+E/gralloc_ranchu( 1172): gralloc_alloc: Failed to create goldfish DMA region
+D/        ( 2905): HostConnection::get() New Host Connection established 0xb60503d0, tid 2905
+D/AndroidRuntime( 2910): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+D/AndroidRuntime( 2910): CheckJNI is OFF
+E/memtrack( 2910): Couldn't load memtrack module (No such file or directory)
+E/android.os.Debug( 2910): failed to load memtrack module: -2
+D/AndroidRuntime( 2910): Calling main entry com.android.commands.uiautomator.Launcher
+E/AccessibilityNodeInfoDumper( 2910): failed to dump window to file
+E/AccessibilityNodeInfoDumper( 2910): java.io.FileNotFoundException: /sdcard/u.xml: open failed: EROFS (Read-only file system)
+E/AccessibilityNodeInfoDumper( 2910): 	at libcore.io.IoBridge.open(IoBridge.java:456)
+E/AccessibilityNodeInfoDumper( 2910): 	at java.io.FileOutputStream.<init>(FileOutputStream.java:87)
+E/AccessibilityNodeInfoDumper( 2910): 	at java.io.FileOutputStream.<init>(FileOutputStream.java:72)
+E/AccessibilityNodeInfoDumper( 2910): 	at java.io.FileWriter.<init>(FileWriter.java:42)
+E/AccessibilityNodeInfoDumper( 2910): 	at com.android.uiautomator.core.AccessibilityNodeInfoDumper.dumpWindowToFile(AccessibilityNodeInfoDumper.java:82)
+E/AccessibilityNodeInfoDumper( 2910): 	at com.android.commands.uiautomator.DumpCommand.run(DumpCommand.java:99)
+E/AccessibilityNodeInfoDumper( 2910): 	at com.android.commands.uiautomator.Launcher.main(Launcher.java:83)
+E/AccessibilityNodeInfoDumper( 2910): 	at com.android.internal.os.RuntimeInit.nativeFinishInit(Native Method)
+E/AccessibilityNodeInfoDumper( 2910): 	at com.android.internal.os.RuntimeInit.main(RuntimeInit.java:249)
+E/AccessibilityNodeInfoDumper( 2910): Caused by: android.system.ErrnoException: open failed: EROFS (Read-only file system)
+E/AccessibilityNodeInfoDumper( 2910): 	at libcore.io.Posix.open(Native Method)
+E/AccessibilityNodeInfoDumper( 2910): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:186)
+E/AccessibilityNodeInfoDumper( 2910): 	at libcore.io.IoBridge.open(IoBridge.java:442)
+E/AccessibilityNodeInfoDumper( 2910): 	... 8 more
+W/AccessibilityNodeInfoDumper( 2910): Fetch time: 0ms
+W/WindowManager( 1517): Attempted to remove non-existing token: android.os.Binder@27186520
+D/AndroidRuntime( 2910): Shutting down VM

@@ -1,0 +1,4 @@
+LinkCraft 8.0 (código 80000) · /usr/local/lib/android/sdk/build-tools/37.0.0 · /usr/local/lib/android/sdk/platforms/android-35/android.jar
+Note: src/io/github/brun0carp/linkcraft/MainActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+-rw-r--r-- 1 runner runner 1919995 Dec 28 14:34 /home/runner/work/minicraft/minicraft/salida/LinkCraft-sin-firmar.apk

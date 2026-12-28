@@ -1,0 +1,8 @@
+Android 5.1.1 API 22 x86 · WebView ?
+INSTALAR Performing Push Install
+	pkg: /data/local/tmp/LinkCraft.apk
+Success
+LinkCraft.apk: 1 file pushed, 0 skipped. 2827.6 MB/s (1933263 bytes in 0.001s)
+ABRIR Starting: Intent { cmp=io.github.brun0carp.linkcraft/.MainActivity } Status: ok Activity: io.github.brun0carp.linkcraft/.MainActivity ThisTime: 1321 TotalTime: 1321 WaitTime: 1326 Complete
+SIN DEPURACION: puede ser el aviso de WebView antiguo null
+FIN

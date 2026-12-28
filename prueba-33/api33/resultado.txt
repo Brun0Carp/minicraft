@@ -1,0 +1,35 @@
+Android 13 API 33 x86_64 · WebView Current WebView package (name, version): (com.google.android.webview, 109.0.5414.123)
+INSTALAR Performing Streamed Install
+Success
+ABRIR Starting: Intent { cmp=io.github.brun0carp.linkcraft/.MainActivity } Status: ok LaunchState: COLD Activity: io.github.brun0carp.linkcraft/.MainActivity TotalTime: 1995 WaitTime: 2012 Complete
+MENU sin internet: true LinkCraft 8.0 Chrome/109.0.5414.123 puente true errores []
+fuentes [1,1] webgl2 true pantalla [393,851,2.75] botones ocultos ["none","none"]
+controles táctiles true
+pantalla worldsScreen
+pantalla createScreen
+teclado: alto de la página 548 nombre Prueba
+sin teclado 851 createScreen
+JUGANDO true errores []
+fps 11.5 audio running
+ATRAS en juego -> paused pauseScreen
+ATRAS en pausa -> playing
+girado [851,393] playing mismo juego 33
+en segundo plano, oculto: true
+vuelve: paused false
+REABIERTO true true
+mundos guardados true
+RETOMAR 1 true objetos {"id":4,"count":33,"dmg":0} posición [12.5,41,0.5] [12.5,41,0.5]
+ws:// en red local ABRE 1 · copiar ok
+EXPORTAR directo total 16
+-rwxrwx--- 1 u0_a167 media_rw 8284 2026-12-28 14:38 linkcraft-mundos-2026-12-28.linkcraft.json
+IMPORTAR linkcraft-mundos-2026-12-28.linkcraft.json mundos antes 1 después 2 · sigue abierto true
+menu mainMenu
+ATRAS x2 cierra la app: true
+ABRE con internet true true
+título LinkCraft 8.0 archivos run-as: package not debuggable: io.github.brun0carp.linkcraft root restarting adbd as root
+datos total 0 <?xml version='1.0' encoding='utf-8' standalone='yes' ?> <map> <int name="fallos" value="0" /> </map>
+SEGUNDA VEZ, sin internet true true LinkCraft 8.0
+arranque confirmado <?xml version='1.0' encoding='utf-8' standalone='yes' ?> <map> <int name="fallos" value="0" /> </map>
+CIERRES INESPERADOS: []
+ERRORES JS []
+FIN

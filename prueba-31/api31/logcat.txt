@@ -1,0 +1,112 @@
+12-28 14:35:55.612  1145  1365 W bqwt    : 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@225014047@22.50.14 (190800-0):5)
+12-28 14:35:55.629   549  1163 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.brun0carp.linkcraft/.MainActivity} from uid 2000
+12-28 14:35:55.632  1145  1365 E bque    : 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@225014047@22.50.14 (190800-0):5)
+12-28 14:35:55.643   815   876 D StartingSurfaceDrawer: addSplashScreen io.github.brun0carp.linkcraft theme=7f040000 task=13 suggestType=3
+12-28 14:35:55.676   549   598 I ActivityManager: Start proc 3887:io.github.brun0carp.linkcraft/u0a145 for pre-top-activity {io.github.brun0carp.linkcraft/io.github.brun0carp.linkcraft.MainActivity}
+12-28 14:35:55.798  3887  3887 V GraphicsEnvironment: ANGLE Developer option for 'io.github.brun0carp.linkcraft' set to: 'default'
+12-28 14:35:55.916  1145  1359 W bqwt    : 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@225014047@22.50.14 (190800-0):5)
+12-28 14:35:55.985  1145  1359 E bque    : 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@225014047@22.50.14 (190800-0):5)
+12-28 14:35:56.191  3887  3941 I cr_VariationsUtils: Failed reading seed file "/data/user/0/io.github.brun0carp.linkcraft/app_webview/variations_seed_new"
+12-28 14:35:56.191  3887  3941 I cr_VariationsUtils: Failed reading seed file "/data/user/0/io.github.brun0carp.linkcraft/app_webview/variations_seed"
+12-28 14:35:56.252   549   598 I ActivityManager: Start proc 3968:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {io.github.brun0carp.linkcraft/org.chromium.content.app.SandboxedProcessService0:0}
+12-28 14:35:56.323   549  2679 D ConnectivityService: requestNetwork for uid/pid:10145/3887 activeRequest: null callbackRequest: 85 [NetworkRequest [ REQUEST id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10145 RequestorUid: 10145 RequestorPkg: io.github.brun0carp.linkcraft] ]] callback flags: 0 priority: 2147483647
+12-28 14:35:56.328   549   751 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10145 RequestorUid: 10145 RequestorPkg: io.github.brun0carp.linkcraft] ]
+12-28 14:35:56.328   549   751 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10145 RequestorUid: 10145 RequestorPkg: io.github.brun0carp.linkcraft] ]
+12-28 14:35:56.328   549   751 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10145 RequestorUid: 10145 RequestorPkg: io.github.brun0carp.linkcraft] ]
+12-28 14:35:56.571  4015  4051 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-28 14:35:56.877   549   586 I ActivityTaskManager: Displayed io.github.brun0carp.linkcraft/.MainActivity: +1s242ms
+12-28 14:35:57.895   549  1897 W InputManager-JNI: Input channel object 'bd5a026 Splash Screen io.github.brun0carp.linkcraft (client)' was disposed without first being removed with the input manager!
+12-28 14:36:01.117  1306  2851 V Backup  : [ClearcutLoggerWithVerifier] Logging to Clearcut eventCode: 30, event: # daqe@99bd3974
+12-28 14:36:01.440  1145  2581 W bqwt    : 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@225014047@22.50.14 (190800-0):5)
+12-28 14:36:01.482  1145  2581 E bque    : 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@225014047@22.50.14 (190800-0):5)
+12-28 14:36:02.451   549  1897 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.brun0carp.linkcraft flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+12-28 14:36:02.452   549   597 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.brun0carp.linkcraft flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-28 14:36:02.453   549   597 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.brun0carp.linkcraft flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-28 14:36:02.453   549   597 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.brun0carp.linkcraft flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-28 14:36:02.453   549   597 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.brun0carp.linkcraft flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-28 14:36:02.461  1145  2478 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:io.github.brun0carp.linkcraft flg=0x5000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-28 14:36:17.906  1145  1364 W bqwt    : 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@225014047@22.50.14 (190800-0):5)
+12-28 14:36:17.923  1145  1364 E bque    : 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@225014047@22.50.14 (190800-0):5)
+12-28 14:36:24.286   549  1896 D ContentCapturePerUserService: Notified activity assist data for activity: Token{85c365b ActivityRecord{1f23774 u0 io.github.brun0carp.linkcraft/.MainActivity t13}} without a session Id
+12-28 14:36:25.481  1464  1464 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=Text imeActionName=GO dump=[inputType=0xc0a1 imeOptions=0x12000002 privateImeOptions=null actionLabel=null actionId=0 initialSelStart=7 initialSelEnd=7 initialCapsMode=0x0 hintText=null label=null packageName=io.github.brun0carp.linkcraft autofillId=1073741824 fieldId=-1 fieldName=null extras=null hintLocales=null contentMimeTypes=null ], IncognitoMode = false, DeviceLocked = false
+12-28 14:36:28.315  1464  1464 I ConversationToQueryExtension: ConversationToQueryExtension.isEnabledForHostApp():220 Conv2Query not enabled due to current app [io.github.brun0carp.linkcraft] not in allowlist
+12-28 14:36:28.315  1464  1464 I ConversationToQueryExtension: ConversationToQueryExtension.isEnabledForHostApp():220 Conv2Query not enabled due to current app [io.github.brun0carp.linkcraft] not in allowlist
+12-28 14:36:28.337  1464  1464 I ConversationToQueryExtension: ConversationToQueryExtension.isEnabledForHostApp():220 Conv2Query not enabled due to current app [io.github.brun0carp.linkcraft] not in allowlist
+12-28 14:36:29.754   549  2679 D ContentCapturePerUserService: Notified activity assist data for activity: Token{85c365b ActivityRecord{1f23774 u0 io.github.brun0carp.linkcraft/.MainActivity t13}} without a session Id
+12-28 14:37:14.133   549  1167 I WindowManager: finishDrawing of orientation change: Window{b4eb2ac u0 io.github.brun0carp.linkcraft/io.github.brun0carp.linkcraft.MainActivity} 693ms
+12-28 14:37:14.159   549   590 I WindowManager: Screen frozen for +1s84ms due to Window{b4eb2ac u0 io.github.brun0carp.linkcraft/io.github.brun0carp.linkcraft.MainActivity}
+12-28 14:37:21.055   549   744 I WindowManager: finishDrawing of orientation change: Window{b4eb2ac u0 io.github.brun0carp.linkcraft/io.github.brun0carp.linkcraft.MainActivity} 510ms
+12-28 14:37:21.080   549   590 I WindowManager: Screen frozen for +751ms due to Window{b4eb2ac u0 io.github.brun0carp.linkcraft/io.github.brun0carp.linkcraft.MainActivity}
+12-28 14:37:29.406   549  1161 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.brun0carp.linkcraft/.MainActivity} from uid 2000
+12-28 14:37:38.505   549  1161 I ActivityManager: Force stopping io.github.brun0carp.linkcraft appid=10145 user=0: from pid 5580
+12-28 14:37:38.506   549  1161 I ActivityManager: Killing 3887:io.github.brun0carp.linkcraft/u0a145 (adj 0): stop io.github.brun0carp.linkcraft due to from pid 5580
+12-28 14:37:38.507   549  1161 W ActivityTaskManager: Force removing ActivityRecord{1f23774 u0 io.github.brun0carp.linkcraft/.MainActivity t13 f}}: app died, no saved state
+12-28 14:37:38.523   549  1161 W InputManager-JNI: Input channel object 'b4eb2ac io.github.brun0carp.linkcraft/io.github.brun0carp.linkcraft.MainActivity (client)' was disposed without first being removed with the input manager!
+12-28 14:37:38.530   549   758 D ConnectivityService: releasing NetworkRequest [ REQUEST id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10145 RequestorUid: 10145 RequestorPkg: io.github.brun0carp.linkcraft] ] (release request)
+12-28 14:37:38.550   549  1770 V ActivityManager: Got obituary of 3887:io.github.brun0carp.linkcraft
+12-28 14:37:40.582   549   643 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.brun0carp.linkcraft/.MainActivity} from uid 2000
+12-28 14:37:40.584   815   876 D StartingSurfaceDrawer: addSplashScreen io.github.brun0carp.linkcraft theme=7f040000 task=14 suggestType=3
+12-28 14:37:40.596   549   598 I ActivityManager: Start proc 5592:io.github.brun0carp.linkcraft/u0a145 for pre-top-activity {io.github.brun0carp.linkcraft/io.github.brun0carp.linkcraft.MainActivity}
+12-28 14:37:40.647  5592  5592 V GraphicsEnvironment: ANGLE Developer option for 'io.github.brun0carp.linkcraft' set to: 'default'
+12-28 14:37:40.835  5592  5617 I cr_VariationsUtils: Failed reading seed file "/data/user/0/io.github.brun0carp.linkcraft/app_webview/variations_seed_new"
+12-28 14:37:40.836  5592  5617 I cr_VariationsUtils: Failed reading seed file "/data/user/0/io.github.brun0carp.linkcraft/app_webview/variations_seed"
+12-28 14:37:40.887   549   598 I ActivityManager: Start proc 5635:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {io.github.brun0carp.linkcraft/org.chromium.content.app.SandboxedProcessService0:0}
+12-28 14:37:40.918   549  2164 D ConnectivityService: requestNetwork for uid/pid:10145/5592 activeRequest: null callbackRequest: 129 [NetworkRequest [ REQUEST id=130, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10145 RequestorUid: 10145 RequestorPkg: io.github.brun0carp.linkcraft] ]] callback flags: 0 priority: 2147483647
+12-28 14:37:40.920   549   751 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=130, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10145 RequestorUid: 10145 RequestorPkg: io.github.brun0carp.linkcraft] ]
+12-28 14:37:40.920   549   751 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=130, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10145 RequestorUid: 10145 RequestorPkg: io.github.brun0carp.linkcraft] ]
+12-28 14:37:40.920   549   751 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=130, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10145 RequestorUid: 10145 RequestorPkg: io.github.brun0carp.linkcraft] ]
+12-28 14:37:41.308   549   586 I ActivityTaskManager: Displayed io.github.brun0carp.linkcraft/.MainActivity: +724ms
+12-28 14:37:41.713   549  2661 W InputManager-JNI: Input channel object 'c73c330 Splash Screen io.github.brun0carp.linkcraft (client)' was disposed without first being removed with the input manager!
+12-28 14:37:49.158   549   667 I InputDispatcher: 229fed9 io.github.brun0carp.linkcraft/io.github.brun0carp.linkcraft.MainActivity (server) spent 2657ms processing MotionEvent(deviceId=-1, eventTime=158014000000, source=0x00001002, displayId=0, action=UP, actionButton=0x00000000, flags=0x00000000, metaState=0x00000000, buttonState=0x00000000, classification=NONE, edgeFlags=0x00000000, xPrecision=1.0, yPrecision=1.0, xCursorPosition=nan, yCursorPosition=nan, pointers=[0: (541.0, 1019.0)]), policyFlags=0x6b000000
+12-28 14:38:25.203  5592  5592 I chromium: [INFO:CONSOLE(1)] "Mixed Content: The page at 'https://brun0carp.github.io/minicraft/' was loaded over HTTPS, but attempted to connect to the insecure WebSocket endpoint 'ws://10.0.2.2:18080/'. This endpoint should be available via WSS. Insecure access is deprecated.", source:  (1)
+12-28 14:38:25.203  5592  5592 I chromium: [INFO:CONSOLE(1)] "Connecting to a non-secure WebSocket server from a secure origin is deprecated.", source:  (1)
+12-28 14:38:33.165  1537  1572 I MediaProvider: Open with lower FS for /storage/emulated/0/Download/linkcraft-mundos-2026-12-28.linkcraft.json. Uid: 10145
+12-28 14:38:36.096   549  1166 W NotificationService: Toast already killed. pkg=io.github.brun0carp.linkcraft token=android.os.BinderProxy@aa67fe1
+12-28 14:38:49.600  6980  6980 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-28 14:38:49.602  6980  6980 I AndroidRuntime: Using default boot image
+12-28 14:38:49.602  6980  6980 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:38:49.672  6980  6980 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:38:50.751  6980  6980 D AndroidRuntime: Shutting down VM
+12-28 14:38:51.968  1537  1591 I MediaProvider: Open with lower FS for /storage/emulated/0/Download/linkcraft-mundos-2026-12-28.linkcraft.json. Uid: 10063
+12-28 14:38:52.128  1537  6999 I MediaProvider: Open with lower FS for /storage/emulated/0/Download/linkcraft-mundos-2026-12-28.linkcraft.json. Uid: 10063
+12-28 14:38:52.223  1537  6999 I MediaProvider: Open with lower FS for /storage/emulated/0/Download/linkcraft-mundos-2026-12-28.linkcraft.json. Uid: 10063
+12-28 14:38:52.226  1537  6999 I MediaProvider: Open with lower FS for /storage/emulated/0/Download/linkcraft-mundos-2026-12-28.linkcraft.json. Uid: 10063
+12-28 14:38:52.230  1537  6999 I MediaProvider: Open with lower FS for /storage/emulated/0/Download/linkcraft-mundos-2026-12-28.linkcraft.json. Uid: 10063
+12-28 14:38:52.236  1537  6999 I MediaProvider: Open with lower FS for /storage/emulated/0/Download/linkcraft-mundos-2026-12-28.linkcraft.json. Uid: 10063
+12-28 14:39:11.282   549  2201 W InputManager-JNI: Input channel object '229fed9 io.github.brun0carp.linkcraft/io.github.brun0carp.linkcraft.MainActivity (client)' was disposed without first being removed with the input manager!
+12-28 14:39:11.423   549  1593 W NotificationService: Toast already killed. pkg=io.github.brun0carp.linkcraft token=android.os.BinderProxy@efda3dc
+12-28 14:39:12.626   549  1593 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.brun0carp.linkcraft/.MainActivity} from uid 2000
+12-28 14:39:12.628   815   876 D StartingSurfaceDrawer: addSplashScreen io.github.brun0carp.linkcraft theme=7f040000 task=15 suggestType=3
+12-28 14:39:12.646   549  2679 D ConnectivityService: requestNetwork for uid/pid:10145/5592 activeRequest: null callbackRequest: 155 [NetworkRequest [ REQUEST id=156, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10145 RequestorUid: 10145 RequestorPkg: io.github.brun0carp.linkcraft] ]] callback flags: 0 priority: 2147483647
+12-28 14:39:12.652   549   751 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=156, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10145 RequestorUid: 10145 RequestorPkg: io.github.brun0carp.linkcraft] ]
+12-28 14:39:12.652   549   751 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=156, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10145 RequestorUid: 10145 RequestorPkg: io.github.brun0carp.linkcraft] ]
+12-28 14:39:12.653   549   751 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=156, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10145 RequestorUid: 10145 RequestorPkg: io.github.brun0carp.linkcraft] ]
+12-28 14:39:12.746   549   598 I ActivityManager: Start proc 7074:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1/u0i2 for  {io.github.brun0carp.linkcraft/org.chromium.content.app.SandboxedProcessService0:1}
+12-28 14:39:13.149   549   586 I ActivityTaskManager: Displayed io.github.brun0carp.linkcraft/.MainActivity: +521ms
+12-28 14:39:13.566   549  1593 W InputManager-JNI: Input channel object 'bc661e0 Splash Screen io.github.brun0carp.linkcraft (client)' was disposed without first being removed with the input manager!
+12-28 14:39:38.293   549  1770 I ActivityManager: Force stopping io.github.brun0carp.linkcraft appid=10145 user=0: from pid 7159
+12-28 14:39:38.294   549  1770 I ActivityManager: Killing 5592:io.github.brun0carp.linkcraft/u0a145 (adj 0): stop io.github.brun0carp.linkcraft due to from pid 7159
+12-28 14:39:38.296   549  1770 W ActivityTaskManager: Force removing ActivityRecord{8d1f012 u0 io.github.brun0carp.linkcraft/.MainActivity t15 f}}: app died, no saved state
+12-28 14:39:38.298   549  1770 W InputManager-JNI: Input channel object '496c541 io.github.brun0carp.linkcraft/io.github.brun0carp.linkcraft.MainActivity (client)' was disposed without first being removed with the input manager!
+12-28 14:39:38.323   549  1168 V ActivityManager: Got obituary of 5592:io.github.brun0carp.linkcraft
+12-28 14:39:38.327   549   758 D ConnectivityService: releasing NetworkRequest [ REQUEST id=156, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10145 RequestorUid: 10145 RequestorPkg: io.github.brun0carp.linkcraft] ] (release request)
+12-28 14:39:39.182  5710  5710 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-28 14:39:41.375   549  1897 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.brun0carp.linkcraft/.MainActivity} from uid 0
+12-28 14:39:41.378   815   876 D StartingSurfaceDrawer: addSplashScreen io.github.brun0carp.linkcraft theme=7f040000 task=16 suggestType=1
+12-28 14:39:41.385   549   598 I ActivityManager: Start proc 7232:io.github.brun0carp.linkcraft/u0a145 for pre-top-activity {io.github.brun0carp.linkcraft/io.github.brun0carp.linkcraft.MainActivity}
+12-28 14:39:41.441  7232  7232 V GraphicsEnvironment: ANGLE Developer option for 'io.github.brun0carp.linkcraft' set to: 'default'
+12-28 14:39:41.557  7232  7256 I cr_VariationsUtils: Failed reading seed file "/data/user/0/io.github.brun0carp.linkcraft/app_webview/variations_seed_new"
+12-28 14:39:41.557  7232  7256 I cr_VariationsUtils: Failed reading seed file "/data/user/0/io.github.brun0carp.linkcraft/app_webview/variations_seed"
+12-28 14:39:41.586   549   598 I ActivityManager: Start proc 7270:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i3 for  {io.github.brun0carp.linkcraft/org.chromium.content.app.SandboxedProcessService0:0}
+12-28 14:39:41.662   549  1166 D ConnectivityService: requestNetwork for uid/pid:10145/7232 activeRequest: null callbackRequest: 158 [NetworkRequest [ REQUEST id=159, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10145 RequestorUid: 10145 RequestorPkg: io.github.brun0carp.linkcraft] ]] callback flags: 0 priority: 2147483647
+12-28 14:39:41.666   549   751 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=159, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10145 RequestorUid: 10145 RequestorPkg: io.github.brun0carp.linkcraft] ]
+12-28 14:39:41.666   549   751 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=159, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10145 RequestorUid: 10145 RequestorPkg: io.github.brun0carp.linkcraft] ]
+12-28 14:39:41.666   549   751 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=159, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10145 RequestorUid: 10145 RequestorPkg: io.github.brun0carp.linkcraft] ]
+12-28 14:39:42.159   549   586 I ActivityTaskManager: Displayed io.github.brun0carp.linkcraft/.MainActivity: +780ms
+12-28 14:39:42.703   549  1166 W InputManager-JNI: Input channel object 'ab659aa Splash Screen io.github.brun0carp.linkcraft (client)' was disposed without first being removed with the input manager!
+12-28 14:39:49.888   549   589 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{adbc47f u0 io.github.brun0carp.linkcraft/.MainActivity t16}
+12-28 14:39:51.556   549   667 I InputDispatcher: 559293c io.github.brun0carp.linkcraft/io.github.brun0carp.linkcraft.MainActivity (server) spent 2011ms processing FocusEvent(hasFocus=false)
+12-28 14:39:54.975  7413  7517 I PhenotypeBackgroundRecv: Successfully stored update snapshot for com.google.android.libraries.consentverifier#com.google.android.apps.messaging
+12-28 14:39:54.976  7413  7413 W ConfigurationUpdatedRec: Received update for unknown package com.google.android.libraries.consentverifier#com.google.android.apps.messaging; known packages [com.google.android.apps.messaging#com.google.android.apps.messaging]
+12-28 14:39:57.363  1145  7943 W PhenotypeConfigurationU: Update for unknown DeviceConfig package com.google.android.libraries.consentverifier#com.google.android.gms [CONTEXT service_id=204 ]
+12-28 14:39:57.363  1145  7943 W PhenotypeConfigurationU: bqxl: No package exists for config package: com.google.android.libraries.consentverifier#com.google.android.gms
