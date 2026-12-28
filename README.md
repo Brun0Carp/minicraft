@@ -1,4 +1,4 @@
-# LinkCraft 7.2
+# LinkCraft 7.3
 
 Juego de supervivencia y construcción con bloques que corre en el navegador, en **un solo archivo HTML**. Antes se llamaba MiniCraft. La 5.0 cierra la evolución que empezó en MiniCraft 4.0. Los mundos, ajustes, logros y servidores de MiniCraft siguen funcionando.
 
@@ -194,6 +194,16 @@ Cada versión intermedia está detallada en el juego, en **Novedades**.
 - Cada entrada está dibujada a mano (lápiz y acuarela generados a partir del icono, del modelo 3D o como boceto del paisaje) y escrita en primera persona a partir de los datos del juego.
 - 6.0.1: arreglado el giro de las criaturas al golpearlas; menos memoria en el celular y aviso para bajar la calidad si el navegador se cerró de golpe.
 
+**Las reglas del mundo (7.3)**
+- **Luz:** motor nuevo que avanza bloque a bloque, no atraviesa paredes y se recalcula solo donde hubo un cambio. La carga del terreno al moverse es más rápida.
+- **Monstruos:** aparecen solo sin luz de bloque (en cuevas a cualquier hora, afuera de noche), a más de 24 bloques, en grupos pequeños y con cupo propio para las cuevas. Se puede marcar en el suelo dónde aparecen.
+- **Física y plantas:** la arena y la grava caen, las hojas se secan al talar, el césped se extiende, el hielo se derrite con luz y los cultivos piden luz 9.
+- **Reglas del mundo:** pantalla en la pausa con diez reglas, compartidas en las salas.
+- **Circuitos:** comparador y observador.
+- **Aldeanos:** cambian de oficio con un bloque de trabajo cerca, si nunca comerciaste con ellos.
+- **Comandos nuevos:** `/colocar`, `/rellenar`, `/localizar`, `/efecto`, `/experiencia`, `/regla`, `/luz` y `/zonas`. La lista completa sale con `/ayuda`.
+- **Ajuste nuevo:** Distancia de simulación.
+
 **Jugar con amigos (7.2)**
 - Partidas en tiempo real con un código, sin servidor aparte: el programa de `server/server.js` corre dentro del juego de quien la crea.
 - Mundo nuevo o copia de uno propio, lista de partidas guardadas, reconexión automática y botón «Invitar».
@@ -249,7 +259,7 @@ Cada versión intermedia está detallada en el juego, en **Novedades**.
 
 ## Explicación de los cambios
 
-- **Un solo HTML.** El juego sigue siendo un único `index.html` hecho por secciones numeradas (§1 núcleo, §2 bloques… §49 multijugador 4.9, §50 LinkCraft 5.0… §65 a §73 LinkCraft 7.0).
+- **Un solo HTML.** El juego sigue siendo un único `index.html` hecho por secciones numeradas (§1 núcleo, §2 bloques… §49 multijugador 4.9, §50 LinkCraft 5.0… §65 a §73 LinkCraft 7.0, §74 y §75 aplicación y partidas con amigos, §76 motor de luz, §77 reglas del mundo).
   - Cada versión agrega su sección y engancha sus cambios en las funciones existentes envolviéndolas, sin reemplazar sistemas completos.
   - Así no se eliminó ninguna función anterior.
 - **Compatibilidad de mundos:**

@@ -64,7 +64,7 @@ Ejemplo: `node server.js --port=9000 --max=10 --rooms=20 --password=amigos`
 
 En la consola del servidor: `help`, `rooms` (todas las salas), `list` (quién está en cada una), `say <texto>`, `kick <nombre>`, `time [CÓDIGO] <day|night|0..1>`, `weather [CÓDIGO] <clear|rain|storm|fog>`, `close <CÓDIGO>` (borra una sala), `save`, `stop`.
 
-En el chat del juego (tecla T): `/list`, `/codigo`, `/semilla`, `/help`, `/e <mensaje>` (chat de equipo), `/expulsar <nombre>` y `/evento` (anfitrión), y `/tiempo` y `/clima` para el anfitrión y los jugadores de confianza si la sala tiene los trucos activados. Los comandos personales del juego (`/modo`, `/dar`, `/invocar`, `/tp`, `/curar`…) funcionan igual que en un jugador.
+En el chat del juego (tecla T): `/list`, `/codigo`, `/semilla`, `/help`, `/e <mensaje>` (chat de equipo), `/expulsar <nombre>` y `/evento` (anfitrión), y `/tiempo` y `/clima` para el anfitrión y los jugadores de confianza si la sala tiene los trucos activados. Las reglas del mundo (7.3) se cambian desde **Pausa → Reglas del mundo**: puede hacerlo el anfitrión y, con los trucos activados, los jugadores de confianza. Los comandos personales del juego (`/modo`, `/dar`, `/invocar`, `/tp`, `/curar`…) funcionan igual que en un jugador.
 
 ## Qué se comparte
 

@@ -69,6 +69,9 @@ const MAX_MSG = 512 * 1024, SAVE_EVERY = 30000, UNLOAD_AFTER = 5 * 60000, OWNER_
 const WEATHERS = ['clear', 'rain', 'storm', 'fog'], BUILD = ['all', 'trusted', 'host'];
 const DEFAULT_CODE = 'INICIO', CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const DROP_LIFE = 300000, MAX_DROPS = 600;
+// 7.3: reglas del mundo (clave → valor máximo); el juego aplica cada una
+const RULES = { mobs: 1, animals: 1, day: 1, weather: 1, keepInv: 1, fall: 1, regen: 1, gravity: 1, decay: 1, growth: 4 };
+const cleanRules = (o) => { const r = {}; if (o && typeof o === 'object') for (const k in RULES) if (isInt(o[k], 0, RULES[k])) r[k] = o[k]; return r; };
 // 4.9
 const FEATURES = ['teams', 'tchest', 'trade', 'claims', 'locks', 'perm', 'coop', 'gev', 'invite', 'pings'];
 const TEAM_COLORS = ['#e05050', '#4a8ef0', '#4cc35a', '#e8b83a', '#a463e0', '#f08a3a', '#3ac3c8', '#e070b8'];
@@ -107,7 +110,7 @@ class Room {
   constructor(code, file) {
     this.code = code; this.file = file;
     this.W = { v: 2, gen: 5, seed: 0, mode: 'survival', time: 0.045, days: 0, weather: 'clear', weatherT: 600, tiles: {}, players: {}, bosses: {},
-      name: 'Sala', owner: null, trusted: [], banned: [], max: Math.min(8, cfg.max), pvp: true, cheats: true, build: 'all', priv: false, pass: '', created: Date.now(),
+      name: 'Sala', owner: null, trusted: [], banned: [], max: Math.min(8, cfg.max), pvp: true, cheats: true, build: 'all', priv: false, pass: '', rules: {}, created: Date.now(),
       teams: {}, claims: [], locks: {}, perm: {}, coop: null, names: {} };
     this.trades = new Map();        // comercios abiertos: id → { a, b, offer: {a, b}, ready: {a, b} }
     this.teamInv = new Map();
@@ -132,6 +135,7 @@ class Room {
         if (d.v >= 2) Object.assign(W, { name: String(d.name || W.name).slice(0, 32), owner: d.owner || null, trusted: Array.isArray(d.trusted) ? d.trusted : [],
           banned: Array.isArray(d.banned) ? d.banned : [], max: isInt(d.max, 1, 64) ? d.max : W.max, pvp: d.pvp !== false, cheats: d.cheats !== false,
           build: BUILD.includes(d.build) ? d.build : 'all', priv: !!d.priv, pass: String(d.pass || ''), created: d.created || Date.now() });
+        W.rules = cleanRules(d.rules);
         // 4.9
         W.teams = d.teams && typeof d.teams === 'object' ? d.teams : {};
         for (const t of Object.values(W.teams)) { t.members = Array.isArray(t.members) ? t.members : []; t.inv = Array.isArray(t.inv) ? t.inv.slice(0, TEAM_SLOTS) : []; }
@@ -277,7 +281,7 @@ class Room {
     const back = this.pendingLeave.get(c.key); if (back) { clearTimeout(back.t); this.pendingLeave.delete(c.key); resume = true; this.broadcast({ type: 'leave', id: back.id }); }
     c.send({ type: 'welcome', id: c.id, name, server: cfg.name, room: this.info(), resume: !!resume, seed: W.seed, gen: W.gen, mode: W.mode, pvp: W.pvp, dayLength: DAY_LENGTH,
       time: W.time, days: W.days, weather: W.weather, edits: this.packEdits(), tiles: W.tiles, players: this.playerList(c), you: saved ? saved.d : null,
-      drops: [...this.drops].map(([did, d]) => [did, d.s, d.p, Math.round((Date.now() - d.t) / 1000)]), bosses: Object.keys(W.bosses), feat: FEATURES });
+      drops: [...this.drops].map(([did, d]) => [did, d.s, d.p, Math.round((Date.now() - d.t) / 1000)]), bosses: Object.keys(W.bosses), feat: FEATURES, rules: W.rules });
     this.clients.set(c.id, c); this.emptySince = 0;
     this.broadcast({ type: 'join', id: c.id, name }, c);
     this.sys(resume ? `${name} se reconectó` : `${name} entró a la sala`, c);
@@ -310,8 +314,8 @@ class Room {
     const W = this.W, now = Date.now();
     for (const [did, d] of this.drops) { if (now - d.t < DROP_LIFE) break; this.drops.delete(did); this.broadcast({ type: 'picked', did, by: 0 }); }
     if (!this.clients.size) return;                    // el mundo se detiene sin jugadores
-    W.time += dt / DAY_LENGTH; if (W.time >= 1) { W.time -= 1; W.days++; }
-    W.weatherT -= dt; this.dirty = true;
+    if (W.rules.day !== 0) { W.time += dt / DAY_LENGTH; if (W.time >= 1) { W.time -= 1; W.days++; } }
+    if (W.rules.weather !== 0) W.weatherT -= dt; this.dirty = true;
     if (W.weatherT <= 0) {
       if (W.weather === 'clear') { const r = Math.random(); W.weather = r < 0.6 ? 'rain' : r < 0.8 ? 'storm' : 'fog'; W.weatherT = 120 + Math.random() * 240; }
       else { W.weather = 'clear'; W.weatherT = 420 + Math.random() * 900; }
@@ -846,6 +850,12 @@ function chatCommand(c, line) {
       const map = { despejado: 'clear', lluvia: 'rain', tormenta: 'storm', niebla: 'fog' }, w = map[arg] || arg;
       if (!WEATHERS.includes(w)) return tell('Uso: /clima despejado | lluvia | tormenta | niebla');
       W.weather = w; W.weatherT = 600; R.dirty = true; R.broadcast({ type: 'weather', w }); R.sys(`${c.name} cambió el clima`); break;
+    }
+    case 'rule': case 'regla': {
+      if (!R.isHost(c) && needCheat()) return;
+      const k = args[0], v = parseInt(args[1], 10);
+      if (!(k in RULES) || !isInt(v, 0, RULES[k])) return tell('Las reglas se cambian desde Pausa → Reglas del mundo');
+      W.rules[k] = v; R.dirty = true; R.broadcast({ type: 'rules', r: { [k]: v } }); R.sys(`${c.name} cambió las reglas del mundo`); break;
     }
     case 'kick': case 'expulsar': {
       const t = [...R.clients.values()].find((o) => o.name.toLowerCase() === args.join(' ').toLowerCase());

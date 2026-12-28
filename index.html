@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>LinkCraft 7.2</title>
+<title>LinkCraft 7.3</title>
 <!--
   ============================================================================
   LINKCRAFT 5.0 (antes MiniCraft) — supervivencia voxel en un único HTML
@@ -1209,6 +1209,14 @@
   #mpResume[hidden] { display: none; }
   @media (orientation: portrait) { body.touch #am75Chip { top: calc(238px + env(safe-area-inset-top)); } body.touch:has(#am75Chip.show) #chatLog { top: calc(292px + env(safe-area-inset-top)); } }
   @media (orientation: landscape) and (max-height: 520px) { body.touch:has(#am75Chip.show) #chatLog { top: calc(98px + env(safe-area-inset-top)); } }
+/* 7.3: reglas del mundo */
+#rulesList{display:flex;flex-direction:column;gap:6px;max-height:min(calc(100vh - 235px),430px);overflow-y:auto;margin:8px 0 12px;padding-right:4px;text-align:left}
+.rule77{align-items:center;gap:12px}
+.rule77 span{flex:1;min-width:0}
+.rule77 small{display:block;opacity:.78;font-size:.82em;line-height:1.3;margin-top:2px}
+.rule77 select{flex:0 0 auto;max-width:46%}
+#rulesNote{font-size:.9em}
+.job77{border-color:#6fbf4a}
 </style>
 </head>
 <body>
@@ -1292,7 +1300,7 @@
   <div class="menuWrap">
     <div class="title">
       <h1 data-text="LINKCRAFT">LINKCRAFT</h1>
-      <span class="ver">¡Versión 7.2!</span>
+      <span class="ver">¡Versión 7.3!</span>
       <p class="subtitle">Supervivencia y construcción voxel</p>
     </div>
     <div class="card menuCard">
@@ -1302,7 +1310,7 @@
       <div class="row"><button id="btnSettings" class="btn"><i class="bico" data-icon="settings"></i>Ajustes</button><button id="btnAbout" class="btn"><i class="bico" data-icon="about"></i>Cómo jugar</button></div>
     </div>
   </div>
-  <div class="menuFoot"><span>LinkCraft 7.2</span><span id="touchHint">Controles táctiles activados</span><span>Three.js · WebGL</span></div>
+  <div class="menuFoot"><span>LinkCraft 7.3</span><span id="touchHint">Controles táctiles activados</span><span>Three.js · WebGL</span></div>
 </div>
 <div id="aboutScreen" class="screen">
   <div class="card about">
@@ -1595,8 +1603,17 @@
     <button id="pRoom" class="btn netOnly">👥 Sala y jugadores</button>
     <button id="pGroup" class="btn net49Only">🤝 Grupo: equipo, comercio, terrenos y misiones</button>
     <button id="pFull" class="btn fsOnly">⛶ Pantalla completa</button>
+    <button id="pRules" class="btn">⚖ Reglas del mundo</button>
     <button id="pSettings" class="btn">Ajustes</button>
     <button id="pQuit" class="btn">Guardar y salir al menú</button>
+  </div>
+</div>
+<div id="rulesScreen" class="screen">
+  <div class="card">
+    <h2>⚖ Reglas del mundo</h2>
+    <p id="rulesNote"></p>
+    <div id="rulesList"></div>
+    <button id="rulesClose" class="btn primary">Volver</button>
   </div>
 </div>
 <div id="deathScreen" class="screen">
@@ -1727,6 +1744,9 @@ const MAX_MSG = 512 * 1024, SAVE_EVERY = 30000, UNLOAD_AFTER = 5 * 60000, OWNER_
 const WEATHERS = ['clear', 'rain', 'storm', 'fog'], BUILD = ['all', 'trusted', 'host'];
 const DEFAULT_CODE = 'INICIO', CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const DROP_LIFE = 300000, MAX_DROPS = 600;
+// 7.3: reglas del mundo (clave → valor máximo); el juego aplica cada una
+const RULES = { mobs: 1, animals: 1, day: 1, weather: 1, keepInv: 1, fall: 1, regen: 1, gravity: 1, decay: 1, growth: 4 };
+const cleanRules = (o) => { const r = {}; if (o && typeof o === 'object') for (const k in RULES) if (isInt(o[k], 0, RULES[k])) r[k] = o[k]; return r; };
 // 4.9
 const FEATURES = ['teams', 'tchest', 'trade', 'claims', 'locks', 'perm', 'coop', 'gev', 'invite', 'pings'];
 const TEAM_COLORS = ['#e05050', '#4a8ef0', '#4cc35a', '#e8b83a', '#a463e0', '#f08a3a', '#3ac3c8', '#e070b8'];
@@ -1765,7 +1785,7 @@ class Room {
   constructor(code, file) {
     this.code = code; this.file = file;
     this.W = { v: 2, gen: 5, seed: 0, mode: 'survival', time: 0.045, days: 0, weather: 'clear', weatherT: 600, tiles: {}, players: {}, bosses: {},
-      name: 'Sala', owner: null, trusted: [], banned: [], max: Math.min(8, cfg.max), pvp: true, cheats: true, build: 'all', priv: false, pass: '', created: Date.now(),
+      name: 'Sala', owner: null, trusted: [], banned: [], max: Math.min(8, cfg.max), pvp: true, cheats: true, build: 'all', priv: false, pass: '', rules: {}, created: Date.now(),
       teams: {}, claims: [], locks: {}, perm: {}, coop: null, names: {} };
     this.trades = new Map();        // comercios abiertos: id → { a, b, offer: {a, b}, ready: {a, b} }
     this.teamInv = new Map();
@@ -1790,6 +1810,7 @@ class Room {
         if (d.v >= 2) Object.assign(W, { name: String(d.name || W.name).slice(0, 32), owner: d.owner || null, trusted: Array.isArray(d.trusted) ? d.trusted : [],
           banned: Array.isArray(d.banned) ? d.banned : [], max: isInt(d.max, 1, 64) ? d.max : W.max, pvp: d.pvp !== false, cheats: d.cheats !== false,
           build: BUILD.includes(d.build) ? d.build : 'all', priv: !!d.priv, pass: String(d.pass || ''), created: d.created || Date.now() });
+        W.rules = cleanRules(d.rules);
         // 4.9
         W.teams = d.teams && typeof d.teams === 'object' ? d.teams : {};
         for (const t of Object.values(W.teams)) { t.members = Array.isArray(t.members) ? t.members : []; t.inv = Array.isArray(t.inv) ? t.inv.slice(0, TEAM_SLOTS) : []; }
@@ -1935,7 +1956,7 @@ class Room {
     const back = this.pendingLeave.get(c.key); if (back) { clearTimeout(back.t); this.pendingLeave.delete(c.key); resume = true; this.broadcast({ type: 'leave', id: back.id }); }
     c.send({ type: 'welcome', id: c.id, name, server: cfg.name, room: this.info(), resume: !!resume, seed: W.seed, gen: W.gen, mode: W.mode, pvp: W.pvp, dayLength: DAY_LENGTH,
       time: W.time, days: W.days, weather: W.weather, edits: this.packEdits(), tiles: W.tiles, players: this.playerList(c), you: saved ? saved.d : null,
-      drops: [...this.drops].map(([did, d]) => [did, d.s, d.p, Math.round((Date.now() - d.t) / 1000)]), bosses: Object.keys(W.bosses), feat: FEATURES });
+      drops: [...this.drops].map(([did, d]) => [did, d.s, d.p, Math.round((Date.now() - d.t) / 1000)]), bosses: Object.keys(W.bosses), feat: FEATURES, rules: W.rules });
     this.clients.set(c.id, c); this.emptySince = 0;
     this.broadcast({ type: 'join', id: c.id, name }, c);
     this.sys(resume ? `${name} se reconectó` : `${name} entró a la sala`, c);
@@ -1968,8 +1989,8 @@ class Room {
     const W = this.W, now = Date.now();
     for (const [did, d] of this.drops) { if (now - d.t < DROP_LIFE) break; this.drops.delete(did); this.broadcast({ type: 'picked', did, by: 0 }); }
     if (!this.clients.size) return;                    // el mundo se detiene sin jugadores
-    W.time += dt / DAY_LENGTH; if (W.time >= 1) { W.time -= 1; W.days++; }
-    W.weatherT -= dt; this.dirty = true;
+    if (W.rules.day !== 0) { W.time += dt / DAY_LENGTH; if (W.time >= 1) { W.time -= 1; W.days++; } }
+    if (W.rules.weather !== 0) W.weatherT -= dt; this.dirty = true;
     if (W.weatherT <= 0) {
       if (W.weather === 'clear') { const r = Math.random(); W.weather = r < 0.6 ? 'rain' : r < 0.8 ? 'storm' : 'fog'; W.weatherT = 120 + Math.random() * 240; }
       else { W.weather = 'clear'; W.weatherT = 420 + Math.random() * 900; }
@@ -2504,6 +2525,12 @@ function chatCommand(c, line) {
       const map = { despejado: 'clear', lluvia: 'rain', tormenta: 'storm', niebla: 'fog' }, w = map[arg] || arg;
       if (!WEATHERS.includes(w)) return tell('Uso: /clima despejado | lluvia | tormenta | niebla');
       W.weather = w; W.weatherT = 600; R.dirty = true; R.broadcast({ type: 'weather', w }); R.sys(`${c.name} cambió el clima`); break;
+    }
+    case 'rule': case 'regla': {
+      if (!R.isHost(c) && needCheat()) return;
+      const k = args[0], v = parseInt(args[1], 10);
+      if (!(k in RULES) || !isInt(v, 0, RULES[k])) return tell('Las reglas se cambian desde Pausa → Reglas del mundo');
+      W.rules[k] = v; R.dirty = true; R.broadcast({ type: 'rules', r: { [k]: v } }); R.sys(`${c.name} cambió las reglas del mundo`); break;
     }
     case 'kick': case 'expulsar': {
       const t = [...R.clients.values()].find((o) => o.name.toLowerCase() === args.join(' ').toLowerCase());
@@ -4464,6 +4491,32 @@ const SAPLING_TREE = { [OAK_SAPLING]: 'oak', [BIRCH_SAPLING]: 'birch', [SPRUCE_S
   };
 }
 
+/* ---------- §2k Comparador y observador (7.3) ---------- */
+const COMPARATOR = 1083, OBSERVER = 1084;
+for (const n of ['comp_off', 'comp_on', 'obs_front', 'obs_side', 'obs_top', 'obs_back', 'obs_back_on']) { T[n] = TILE_NAMES.length; TILE_NAMES.push(n); }
+defBlock(COMPARATOR, 'Comparador', 'Circuito: mide cuánto hay en el contenedor que tiene detrás y da energía hacia delante al llegar al nivel elegido. Úsalo para elegir el nivel: 25, 50, 75 o 100 %. Si recibe energía por un costado, se bloquea.', T.comp_off,
+  { opaque: false, solid: true, mech: true, hardness: 0.3, support: true, shape: 'logic', logicGate: 'comp', interact: 'comp77',
+    boxes: (m, nb, mode) => (mode === 'collide' ? B34([[0, 0, 0, 16, 2, 16]]) : B34([[0, 0, 0, 16, 2, 16], [7, 2, 2, 9, 5, 4], [3, 2, 11, 5, 7, 13], [11, 2, 11, 13, 7, 13]], m & 3)),
+    tileFn: (f, m, bi) => (bi > 0 ? (m & 4 ? T.wire_on : T.wire_off) : f === 3 ? (m & 4 ? T.comp_on : T.comp_off) : T.smooth_stone) });
+defBlock(OBSERVER, 'Observador', 'Circuito: mira el bloque que tiene delante y, cada vez que cambia, da un pulso corto de energía por detrás. Al colocarlo, mira hacia donde miras tú.', { side: T.obs_side, front: T.obs_front, top: T.obs_top },
+  { hardness: 3, tool: 'pickaxe', level: 0, src: 'observer', iconMeta: 2,
+    tileFn: (f, m) => { const d = m & 7, F = (k) => (k < 4 ? [4, 1, 5, 0][k] : k === 4 ? 3 : 2), o = d < 4 ? (d + 2) % 4 : d === 4 ? 5 : 4; return f === F(d) ? T.obs_front : f === F(o) ? (m & 8 ? T.obs_back_on : T.obs_back) : f === 2 || f === 3 ? T.obs_top : T.obs_side; } });
+{
+  const _pe = paintExtraTiles;
+  paintExtraTiles = function (h) {
+    _pe(h);
+    const { paint, rnd } = h, N = (v) => (rnd() - 0.5) * v;
+    const stone = (x, y) => { const e = x === 0 || y === 0 || x === 15 || y === 15, n = N(12); return e ? [74 + n, 76 + n, 82 + n] : [112 + n, 114 + n, 120 + n]; };
+    const comp = (t, on) => paint(t, (x, y) => { const bar = y >= 3 && y <= 13 && x % 4 === 1 && x > 2 && x < 14 && 14 - y <= (x - 1) * 0.9; return bar ? (on ? [255, 90, 60] : [96, 44, 34]) : [168 + N(8), 168, 172]; });
+    comp(T.comp_off, false); comp(T.comp_on, true);
+    paint(T.obs_side, (x, y) => (y >= 6 && y <= 9 && x > 1 && x < 14 ? [58 + N(8), 60, 66] : stone(x, y)));
+    paint(T.obs_top, (x, y) => (Math.abs(x - 7.5) < 1.6 && y > 1 && y < 14 ? [58 + N(8), 60, 66] : stone(x, y)));
+    paint(T.obs_front, (x, y) => { const l = Math.hypot(x - 4.5, y - 6) < 2.4, r = Math.hypot(x - 11, y - 6) < 2.4, pu = (x === 4 || x === 5 || x === 11 || x === 10) && (y === 6 || y === 5); return pu ? [24, 24, 30] : l || r ? [206, 214, 224] : y === 12 && x > 3 && x < 12 ? [40, 42, 48] : stone(x, y); });
+    const bk = (t, on) => paint(t, (x, y) => { const r = Math.hypot(x - 7.5, y - 7.5); return r < 2.4 ? (on ? [255, 96, 60] : [96, 40, 32]) : r < 3.6 ? [40, 42, 48] : stone(x, y); });
+    bk(T.obs_back, false); bk(T.obs_back_on, true);
+  };
+}
+
 /* ==========================================================================
    §5 BIOMAS Y GENERACIÓN PROCEDURAL
    --------------------------------------------------------------------------
@@ -5164,6 +5217,7 @@ class World {
     const ci = lx | (lz << 4), oldHm = c.hm[ci];
     if (B_OPAQUE[id] && y + 1 > oldHm) c.hm[ci] = y + 1;
     else if (!B_OPAQUE[id] && y + 1 === oldHm) { let yy = y - 1; while (yy >= 0 && !B_OPAQUE[c.blocks[ci | (yy << 8)]]) yy--; c.hm[ci] = yy + 1; }
+    LUZ.change(this, c, x, y, z, old, id);
     // Fuentes de luz
     if (B_LIGHT[old]) c.lights = c.lights.filter((l) => !(l[0] === x && l[1] === y && l[2] === z));
     if (B_LIGHT[id]) c.lights.push([x, y, z, B_LIGHT[id]]);
@@ -6154,37 +6208,8 @@ function buildSection(ch, s, nb) {
     colHm[(dz + 3) * 22 + dx + 3] = c.hm[ci];
     if (dx >= -2 && dx <= 17 && dz >= -2 && dz <= 17) colBiome[(dz + 2) * 20 + dx + 2] = c.biome[ci];
   }
-  // 3) Luz del cielo por celda
-  for (let pz = 0; pz < PAD; pz++) for (let px = 0; px < PAD; px++) {
-    for (let py = 0; py < PAD; py++) {
-      const wy = y0 + py - 1;
-      let best = 0;
-      for (let dz = -2; dz <= 2; dz++) for (let dx = -2; dx <= 2; dx++) {
-        const d = (dx < 0 ? -dx : dx) + (dz < 0 ? -dz : dz);
-        if (d > 2) continue;
-        const depth = colHm[(pz + dz + 2) * 22 + px + dx + 2] - wy;
-        const v = (depth <= 0 ? 15 : 15 - depth * 3) - d * 3;
-        if (v > best) best = v;
-      }
-      pSky[px + pz * PAD + py * PAD2] = best;
-    }
-  }
-  // 4) Luz de bloques (antorchas, hornos encendidos)
-  pBlk.fill(0);
-  const wx0 = ch.cx * 16 - 1, wz0 = ch.cz * 16 - 1, wy0 = y0 - 1;
-  for (const c of nb) for (const l of c.lights) {
-    const [lx, ly, lz, lv] = l;
-    const r = lv - 1;
-    if (lx + r < wx0 || lx - r > wx0 + 17 || lz + r < wz0 || lz - r > wz0 + 17 || ly + r < wy0 || ly - r > wy0 + 17) continue;
-    const ax = Math.max(0, lx - r - wx0), bx = Math.min(17, lx + r - wx0);
-    const ay = Math.max(0, ly - r - wy0), by = Math.min(17, ly + r - wy0);
-    const az = Math.max(0, lz - r - wz0), bz = Math.min(17, lz + r - wz0);
-    for (let py = ay; py <= by; py++) for (let pz = az; pz <= bz; pz++) for (let px = ax; px <= bx; px++) {
-      const v = lv - Math.abs(px + wx0 - lx) - Math.abs(py + wy0 - ly) - Math.abs(pz + wz0 - lz);
-      const p = px + pz * PAD + py * PAD2;
-      if (v > pBlk[p]) pBlk[p] = v;
-    }
-  }
+  // 3) y 4) Luz del cielo y de los bloques: ya calculada por el motor de luz (§76)
+  lightVolume76(s, nb);
   // 5) Tintes de bioma suavizados (radio 2)
   for (let lz = 0; lz < 16; lz++) for (let lx = 0; lx < 16; lx++) {
     let gr = 0, gg = 0, gb = 0, fr = 0, fg = 0, fb = 0, sw = 0;
@@ -6383,6 +6408,7 @@ class ChunkManager {
     this.center = [0, 0];
     this.stats = { gen: 0, mesh: 0 };
     world.onChange = (x, y, z, old, id, hm) => this.onBlockChange(x, y, z, old, id, hm);
+    world.onLight = (cx, cz, s) => this.markSection(cx, cz, s, false);
   }
   neighbors(cx, cz) {
     const out = [];
@@ -6406,18 +6432,7 @@ class ChunkManager {
       if ((dx === -1 && lx > 1) || (dx === 1 && lx < 14) || (dz === -1 && lz > 1) || (dz === 1 && lz < 14) || (dy === -1 && ly > 0) || (dy === 1 && ly < 15)) continue;
       this.markSection(cx + dx, cz + dz, s + dy, true);
     }
-    // cambio de luz de bloque: todas las secciones al alcance
-    if (B_LIGHT[old] || B_LIGHT[id]) {
-      for (let dx = -1; dx <= 1; dx++) for (let dz = -1; dz <= 1; dz++) for (let dy = -1; dy <= 1; dy++) this.markSection(cx + dx, cz + dz, s + dy, false);
-    }
-    // cambio en el mapa de alturas: la sombra afecta a la columna hacia abajo
-    if (hm) {
-      const lo = Math.max(0, Math.min(hm[0], hm[1]) - 6) >> 4, hi = Math.min(WY - 1, Math.max(hm[0], hm[1])) >> 4;
-      for (let ss = lo; ss <= hi; ss++) for (let dx = -1; dx <= 1; dx++) for (let dz = -1; dz <= 1; dz++) {
-        if ((dx === -1 && lx > 2) || (dx === 1 && lx < 13) || (dz === -1 && lz > 2) || (dz === 1 && lz < 13)) continue;
-        this.markSection(cx + dx, cz + dz, ss, false);
-      }
-    }
+    // 7.3: las secciones a las que les cambió la luz las marca el motor de luz (onLight)
   }
   rebuild(c, s, nb) {
     const old = c.meshes[s];
@@ -6746,7 +6761,7 @@ function isoIcon(def) {
   const S = 48, c = document.createElement('canvas'); c.width = c.height = S;
   const ctx = c.getContext('2d'); ctx.imageSmoothingEnabled = false;
   const tint = defTint(def);
-  const top = tileCanvas(def.tex.top, tint), side = tileCanvas(def.oriented || def.interact === 'chest' ? def.tex.front : def.tex.side, def.tintTop ? null : tint);
+  const top = tileCanvas(def.tex.top, tint), side = tileCanvas(def.oriented || def.src === 'observer' || def.interact === 'chest' ? def.tex.front : def.tex.side, def.tintTop ? null : tint);
   const side2 = tileCanvas(def.tex.side, def.tintTop ? null : tint);
   const k = 22 / 16, h = 11 / 16;
   const faces = [[top, [k, h, -k, h, 24, 2], 0], [side, [k, h, 0, k, 2, 13], 0.2], [side2, [k, -h, 0, k, 24, 24], 0.38]];
@@ -7529,7 +7544,7 @@ function extrudedGeo(canvas) {
 function blockItemGeo(def) {
   const g = new THREE.BoxGeometry(1, 1, 1); g.deleteAttribute('normal');
   const uv = g.attributes.uv, col = new Float32Array(72), tint = defTint(def) || [1, 1, 1];
-  const tiles = [def.tex.side, def.tex.side, def.tex.top, def.tex.bottom, def.oriented ? def.tex.front : def.tex.side, def.tex.side];
+  const tiles = [def.tex.side, def.tex.side, def.tex.top, def.tex.bottom, def.oriented || def.src === 'observer' ? def.tex.front : def.tex.side, def.tex.side];
   for (let f = 0; f < 6; f++) {
     const [u0, v0, s] = tileUV(tiles[f]), tf = def.tint && (!def.tintTop || f === 2) ? tint : [1, 1, 1];
     for (let v = 0; v < 4; v++) {
@@ -7988,7 +8003,7 @@ class EntityManager {
       const d = Math.hypot(e.pos.x - p.pos.x, e.pos.z - p.pos.z);
       // control de entidades lejanas: se congelan o se actualizan a menor frecuencia
       e.mesh.visible = d < R + 8;
-      if (!e.isBoss && d > 64) continue;
+      if (!e.isBoss && d > sim77() * 16) continue;
       if (!e.isBoss && d > 32 && e.kind === 'mob') { e.accDt = (e.accDt || 0) + dt; if ((this.frame + e.id) % 4) continue; e.update(Math.min(e.accDt, 0.1), game); e.accDt = 0; }
       else e.update(dt, game);
       if (e.kind === 'item') items++;
@@ -11353,10 +11368,10 @@ class Environment {
   isNight() { return this.daylight < 0.35; }
 
   update(dt, cam, player, underwater) {
-    this.time += dt / this.dayLength;
+    if (rule77('day')) this.time += dt / this.dayLength;
     if (this.time >= 1) { this.time -= 1; this.days++; }
     // --- Clima ---
-    this.weatherT -= dt;
+    if (rule77('weather')) this.weatherT -= dt;
     if (this.weatherT <= 0) {
       const r = Math.random(), w = this.weather;
       this.weather = w === 'clear' ? (r < 0.4 ? 'rain' : r < 0.55 ? 'fog' : 'clear') : w === 'rain' ? (r < 0.3 ? 'storm' : r < 0.75 ? 'clear' : 'rain') : w === 'storm' ? (r < 0.5 ? 'rain' : 'clear') : 'clear';
@@ -12132,6 +12147,7 @@ function initSettingsUI() {
   const rows = [
     ['preset', 'Calidad gráfica', 'select', ['personalizado', 'bajo', 'medio', 'alto', 'ultra']],
     ['renderDistance', 'Distancia de renderizado', 'range', 2, 8, 1, (v) => v + ' chunks'],
+    ['simDistance', 'Distancia de simulación (criaturas, cultivos y mecanismos)', 'range', 2, 8, 1, (v) => v + ' chunks' + (v > settings.renderDistance ? ` (se usan ${settings.renderDistance}: el límite es lo que se ve)` : '')],
     ['fov', 'Campo de visión', 'range', 55, 100, 1, (v) => v + '°'],
     ['brightness', 'Brillo', 'range', -1, 1, 0.05, (v) => (v > 0 ? '+' : '') + Math.round(v * 100) + '%'],
     ['sensitivity', 'Sensibilidad del ratón', 'range', 0.2, 2.5, 0.05, (v) => Math.round(v * 100) + '%'],
@@ -12144,7 +12160,7 @@ function initSettingsUI() {
     ['fxLevel', 'Efectos de partículas', 'select', ['bajo', 'medio', 'alto', 'ultra']], ['detail', 'Detalle lejano (criaturas y carga del mundo)', 'select', ['bajo', 'medio', 'alto', 'ultra']],
     ['hudScale', 'Tamaño de la interfaz', 'range', 0.7, 1.3, 0.05, (v) => Math.round(v * 100) + '%'], ['mmZoom', 'Zoom del minimapa', 'select', ['cerca', 'normal', 'lejos']],
     ['fancyLeaves', 'Hojas detalladas', 'check'], ['bushy', 'Copas de árbol frondosas', 'check'], ['ambLife', 'Vida ambiental (hojas, mariposas, luciérnagas)', 'check'], ['camFx', 'Movimiento de cámara', 'check'], ['particles', 'Partículas', 'check'], ['clouds', 'Nubes', 'check'], ['showFps', 'Mostrar FPS y coordenadas', 'check'],
-    ['menuPanorama', 'Paisaje animado en el menú', 'check'], ['minimap', 'Minimapa', 'check'], ['mobBars', 'Barra de vida al apuntar', 'check'],
+    ['darkZones', 'Marcar dónde aparecen monstruos', 'check'], ['menuPanorama', 'Paisaje animado en el menú', 'check'], ['minimap', 'Minimapa', 'check'], ['mobBars', 'Barra de vida al apuntar', 'check'],
     ['menuThemes', 'Menús con el material de cada bloque', 'check'],
   ];
   // cada ajuste va a su pestaña: Gráficos, Sonido o Controles
@@ -12153,7 +12169,7 @@ function initSettingsUI() {
   for (const [key, label, type, a, b, step, fmt] of rows) {
     if ((key === 'sensitivity' && IS_TOUCH) || (key === 'touchSensitivity' && !IS_TOUCH)) continue;
     const box = $(TAB[key] || '#settingsList');
-    const row = document.createElement('label'); row.className = 'setRow' + (['preset', 'renderDistance', 'fov', 'quality', 'detail', 'shaders'].includes(key) ? ' full' : '');
+    const row = document.createElement('label'); row.className = 'setRow' + (['preset', 'renderDistance', 'simDistance', 'fov', 'quality', 'detail', 'shaders'].includes(key) ? ' full' : '');
     const name = document.createElement('span'); name.textContent = label;
     let input, val;
     if (type === 'range') {
@@ -12826,7 +12842,7 @@ class Player {
     if (game.mode !== 'survival') { this.health = 20; this.hunger = 20; this.air = MAX_AIR; return; }
     while (this.exh >= 4) { this.exh -= 4; if (this.sat > 0) this.sat = Math.max(0, this.sat - 1); else this.hunger = Math.max(0, this.hunger - 1); }
     this.regenT += dt;
-    if (this.hunger >= 18 && this.health < this.maxHp) {
+    if (this.hunger >= 18 && this.health < this.maxHp && rule77('regen')) {
       const fast = this.hunger >= 20 && this.sat > 0;
       if (this.regenT >= (fast ? 0.6 : 4)) { this.regenT = 0; this.heal(1); this.exh += fast ? Math.min(this.sat, 6) * 0.6 : 6; }
     } else if (this.hunger <= 0) {
@@ -13910,7 +13926,7 @@ function loop(now) {
     $('#hudClock').textContent = `${game.env.clock()}`;
     if (settings.showFps) {
       const b = BIOMES[world.biomeAt(Math.floor(p.pos.x), Math.floor(p.pos.z))].name;
-      dbg.textContent = `LinkCraft 7.2  ${fps} FPS\nXYZ: ${localXZ(p.pos.x, p.pos.z)[0].toFixed(1)} / ${p.pos.y.toFixed(1)} / ${localXZ(p.pos.x, p.pos.z)[1].toFixed(1)}\n${DIM_NAMES[dimOf(p.pos.x, p.pos.z)]} · Bioma: ${b}\nChunks: ${world.chunks.size} · Entidades: ${game.entities.list.length}\nDía ${game.env.days + 1} ${game.env.clock()} · ${WEATHER_NAMES[game.env.weather]}\n` +
+      dbg.textContent = `LinkCraft 7.3  ${fps} FPS\nXYZ: ${localXZ(p.pos.x, p.pos.z)[0].toFixed(1)} / ${p.pos.y.toFixed(1)} / ${localXZ(p.pos.x, p.pos.z)[1].toFixed(1)}\n${DIM_NAMES[dimOf(p.pos.x, p.pos.z)]} · Bioma: ${b}\nChunks: ${world.chunks.size} · Entidades: ${game.entities.list.length} · Simulación: ${sim77()} chunks\nLuz: cielo ${world.skyAt(Math.floor(p.pos.x), Math.floor(p.pos.y + 0.1), Math.floor(p.pos.z))} · bloques ${world.blockLightAt(Math.floor(p.pos.x), Math.floor(p.pos.y + 0.1), Math.floor(p.pos.z))}\nDía ${game.env.days + 1} ${game.env.clock()} · ${WEATHER_NAMES[game.env.weather]}\n` +
         (game.target ? `Mirando: ${BLOCKS[game.target.id].name}` : game.mobTarget ? `Mirando: ${game.mobTarget.spec.name} (${Math.ceil(game.mobTarget.hp)}♥)` : '');
     }
   }
@@ -14527,7 +14543,7 @@ function isWetSpot(x, y, z) {
 }
 Object.assign(game, {
   farmTick() {
-    const p = this.player, R = settings.renderDistance, pcx = Math.floor(p.pos.x) >> 4, pcz = Math.floor(p.pos.z) >> 4;
+    const p = this.player, R = sim77(), pcx = Math.floor(p.pos.x) >> 4, pcz = Math.floor(p.pos.z) >> 4;
     this.farmN = (this.farmN || 0) + 1;
     for (const ch of world.chunks.values()) {
       if (Math.abs(ch.cx - pcx) > R || Math.abs(ch.cz - pcz) > R) continue;
@@ -16872,6 +16888,25 @@ $('#chatInput').placeholder = 'Escribe un mensaje o un comando (/ayuda)';
 
 /* ---------- Novedades ---------- */
 const CHANGELOG = [
+  { v: '7.3', name: 'Las reglas del mundo', date: 'diciembre de 2026', items: [
+    'LUZ — Motor de luz nuevo: avanza bloque a bloque, entra por puertas y ventanas y ya no atraviesa paredes. Los techos de losas y escaleras también dan sombra, y el fondo del mar es más oscuro.',
+    'El terreno se carga más rápido al moverte, sobre todo al volar.',
+    'MONSTRUOS — Aparecen solo donde no llega ninguna luz de bloque: en las cuevas a cualquier hora y afuera de noche, a más de 24 bloques de ti y en grupos pequeños. Una antorcha protege todo lo que ilumina. En el Inframundo y el Vacío aparecen también con algo de luz.',
+    'Las cuevas tienen su propio cupo de monstruos, así que ya no están casi vacías.',
+    'Zonas oscuras: marca en el suelo dónde pueden aparecer monstruos (rojo, a cualquier hora; amarillo, solo de noche). Se activa en Ajustes → Gráficos o con /zonas.',
+    'ARENA Y GRAVA — Caen si les quitas lo que tienen debajo. Si aterrizan sobre una antorcha u otra cosa que no es un bloque entero, se sueltan como objeto.',
+    'ÁRBOLES — Al talar el tronco, las hojas que quedan sin madera cerca se secan de a poco y pueden soltar brotes. Las hojas que colocaste tú se quedan.',
+    'CÉSPED Y HIELO — El césped se extiende a la tierra que tocaste y vuelve a ser tierra si lo tapas. El hielo se derrite junto a una luz fuerte.',
+    'CULTIVOS — Los cultivos y los brotes del Mundo necesitan luz 9 o más. Si tienes una granja bajo tierra sin antorchas, ponle algunas.',
+    'REGLAS DEL MUNDO — Pantalla nueva en la pausa: aparición de monstruos y animales, paso del tiempo, clima, inventario al morir, daño por caída, regeneración, gravedad de la arena, caída de hojas y velocidad de crecimiento. En una sala las cambia el anfitrión (o alguien de confianza si los trucos están activados) y valen para todos.',
+    'CIRCUITOS — Comparador: mide cuánto hay en un cofre, barril, tolva u horno y da energía a partir del nivel que elijas. Observador: da un pulso cada vez que cambia el bloque que mira, por ejemplo cuando crece un cultivo.',
+    'ALDEANOS — Un vecino con quien nunca comerciaste puede cambiar de oficio si hay cerca un compostador, horno, barril, mesa de fabricación o mesa. Se lo ofreces al hablar con él.',
+    'COMANDOS — /colocar, /rellenar, /localizar, /efecto, /experiencia, /regla, /luz y /zonas.',
+    'Ajuste nuevo: Distancia de simulación, para elegir hasta dónde se mueven las criaturas, crecen los cultivos y funcionan los mecanismos. Bajarla ayuda en celulares lentos.',
+    'El texto de FPS y coordenadas ahora muestra la luz del cielo y la de los bloques.',
+    'CUADERNO — Ocho páginas nuevas en Saber, que se anotan al vivir cada cosa.',
+    'Corregido: en una sala, los cultivos crecían más rápido cuantos más jugadores había cerca.',
+  ] },
   { v: '7.2', name: 'Jugar con amigos', date: 'diciembre de 2026', items: [
     'Multijugador en tiempo real sin servidor aparte: en Multijugador, pulsa «Crear partida» y comparte el código de 6 letras. Tu amigo lo escribe y entra a tu mundo, desde la aplicación de Android o desde el navegador.',
     'El dispositivo de quien crea la partida hace de servidor y la guarda. Mientras él esté dentro, pueden jugar hasta 8 personas.',
@@ -17986,7 +18021,7 @@ const build34 = {
     const p = game.player, pcx = Math.floor(p.pos.x) >> 4, pcz = Math.floor(p.pos.z) >> 4, C = circuit;
     const ents = game.entities.list;
     for (const ch of world.chunks.values()) {
-      if (!ch.mech || !ch.mech.size || Math.abs(ch.cx - pcx) > 4 || Math.abs(ch.cz - pcz) > 4) continue;
+      if (!ch.mech || !ch.mech.size || Math.abs(ch.cx - pcx) > sim77() || Math.abs(ch.cz - pcz) > sim77()) continue;
       for (const i of ch.mech) {
         const id = ch.blocks[i], d = BLOCKS[id];
         if (!d.mech) { ch.mech.delete(i); continue; }
@@ -20030,7 +20065,7 @@ const biomeMusic = {
        navegadores) todo sigue funcionando con localStorage, como antes.
    ========================================================================== */
 const SAVE_VERSION = 5;          // 5 = LinkCraft 5.0 (mismo formato que la 4, con «game» y copias verificadas)
-const GAME_VERSION = '7.2';
+const GAME_VERSION = '7.3';
 const saveStore = {
   mode: 'local', db: null, cache: new Map(), ready: false, errors: 0, migrated: 0, emergencies: 0,
   open() {
@@ -22397,7 +22432,7 @@ const fishing = {
 /* ---------- Agricultura: crecimiento por bioma, regadera y abono ---------- */
 {
   game.farmTick = function () {
-    const p = this.player, R = settings.renderDistance, pcx = Math.floor(p.pos.x) >> 4, pcz = Math.floor(p.pos.z) >> 4;
+    const p = this.player, R = sim77(), pcx = Math.floor(p.pos.x) >> 4, pcz = Math.floor(p.pos.z) >> 4;
     this.farmN = (this.farmN || 0) + 1;
     const boost = events.cur && events.cur.id === 'harvest' ? 4 : 1;
     for (const ch of world.chunks.values()) {
@@ -22422,8 +22457,8 @@ const fishing = {
           chance *= C.good.includes(cb) ? 1.8 : C.bad.includes(cb) ? 0.35 : 0.7;
         }
         if (below === FARMLAND && (bm & 2)) chance *= 2;
-        chance *= boost;
-        if (Math.random() < chance) world.set(ch.cx * 16 + (i & 15), i >> 8, ch.cz * 16 + ((i >> 4) & 15), id, stage + 1);
+        chance *= boost * grow77();
+        if (Math.random() < chance && litFor77(ch.cx * 16 + (i & 15), i >> 8, ch.cz * 16 + ((i >> 4) & 15)) && world77.mine(ch.cx * 16 + (i & 15), i >> 8, ch.cz * 16 + ((i >> 4) & 15))) world.set(ch.cx * 16 + (i & 15), i >> 8, ch.cz * 16 + ((i >> 4) & 15), id, stage + 1);
         else if (boost > 1 && Math.random() < 0.02) game.particles.emit(ch.cx * 16 + (i & 15) + 0.5, (i >> 8) + 0.6, ch.cz * 16 + ((i >> 4) & 15) + 0.5, [0.6, 1, 0.4], 2, { gravity: -1, up: 1, speed: 0.3, life: 0.7, size: 0.07 });
       }
     }
@@ -23037,7 +23072,7 @@ const build48 = {
     if (doHop) this.hopT = 0.4; if (doSlow) this.slowT = 0.5; if (doTrap) this.trapT = 0.25; if (doFrost) this.frostT = 0.5;
     const p = game.player, pcx = Math.floor(p.pos.x) >> 4, pcz = Math.floor(p.pos.z) >> 4, C = circuit;
     for (const ch of world.chunks.values()) {
-      if (!ch.mech || !ch.mech.size || Math.abs(ch.cx - pcx) > 4 || Math.abs(ch.cz - pcz) > 4) continue;
+      if (!ch.mech || !ch.mech.size || Math.abs(ch.cx - pcx) > sim77() || Math.abs(ch.cz - pcz) > sim77()) continue;
       for (const i of ch.mech) {
         const id = ch.blocks[i]; if (id < 1043 || id > 1078) continue;
         const x = ch.cx * 16 + (i & 15), z = ch.cz * 16 + ((i >> 4) & 15), y = i >> 8, meta = ch.meta[i];
@@ -26264,7 +26299,7 @@ const THEMES57 = {
 // Pantalla → estilo
 const SCREEN_TH = {
   pauseScreen: 'stone', settingsScreen: 'stone', statsScreen: 'stone', aboutScreen: 'stone', bakScreen: 'chest',
-  newsScreen: 'paper', installScreen: 'paper', logScreen: 'paper', dialogScreen: 'paper', mapScreen: 'paper', achScreen: 'gold', deathScreen: 'nether',
+  newsScreen: 'paper', installScreen: 'paper', logScreen: 'paper', rulesScreen: 'paper', dialogScreen: 'paper', mapScreen: 'paper', achScreen: 'gold', deathScreen: 'nether',
   charScreen: 'hero', grpScreen: 'banner', tradeScreen: 'market', termScreen: 'copper', elevScreen: 'iron',
   cookScreen: 'pot', petScreen: 'hay', signScreen: 'sign', worldsScreen: 'dirt', createScreen: 'dirt', mpScreen: 'dirt', roomScreen: 'dirt',
 };
@@ -26509,7 +26544,7 @@ const worlds58 = {
     const below = world.get(x, y - 1, z); if (![GRASS, DIRT, SNOWY_GRASS, MOSS, FARMLAND].includes(below)) return false;
     for (let dy = 1; dy <= 5; dy++) { const a = world.get(x, y + dy, z); if (a && !BLOCKS[a].replaceable && !BLOCKS[a].name.startsWith('Hojas')) return false; }
     world.set(x, y, z, AIR, 0);
-    const set = (bx, by, bz, bid, force) => { if (by < 0 || by >= WY) return; const cur = world.get(bx, by, bz); if (cur === AIR || BLOCKS[cur]?.replaceable || (force && bid !== DIRT)) { if (bid === DIRT && cur !== AIR) return; world.set(bx, by, bz, bid, 0); } };
+    const set = (bx, by, bz, bid, force) => { if (by < 0 || by >= WY) return; const cur = world.get(bx, by, bz); if (cur === AIR || BLOCKS[cur]?.replaceable || (force && bid !== DIRT)) { if (bid === DIRT && cur !== AIR) return; world.set(bx, by, bz, bid, BLOCKS[bid]?.leaves ? 1 : 0); } };      // 7.3: las hojas de un árbol crecido llevan la marca 1 (se secan al talarlo)
     world.gen.growTree(type, x, y - 1, z, mulberry32((x * 73856093) ^ (z * 19349663) ^ Date.now()), set);
     this.saplings.delete(`${x},${y},${z}`); game.unlock('sapling_grow');
     game.particles.emit(x + 0.5, y + 1, z + 0.5, [0.45, 0.9, 0.4], 14, { speed: 1.6, up: 2, life: 0.6, size: 0.09 });
@@ -26536,7 +26571,7 @@ const worlds58 = {
     if ((this.obT -= dt) <= 0) {
       this.obT = 0.5;
       if (this.type() === 'oneblock') this.regen(false);              // por si algo lo quitó sin romperlo (explosión, pistón, agua…)
-      for (const [k, t] of this.saplings) { const nt = t - 0.5; if (nt > 0) { this.saplings.set(k, nt); continue; } const [x, y, z] = k.split(',').map(Number); if (!world.chunk(x >> 4, z >> 4)) continue; if (!this.growAt(x, y, z)) this.saplings.set(k, 30); }
+      for (const [k, t] of this.saplings) { const nt = t - 0.5 * sapling77(k); if (nt > 0) { this.saplings.set(k, nt); continue; } const [x, y, z] = k.split(',').map(Number); if (!world.chunk(x >> 4, z >> 4)) continue; if (!this.growAt(x, y, z)) this.saplings.set(k, 30); }
     }
     this.hud();
   },
@@ -26822,9 +26857,9 @@ const sky59 = {
       const pas = [...(B.passive || []), ...(S.extra || [])].filter((t) => MOBS[t] && !MOBS[t].ai?.startsWith?.('fish')), hos = (B.hostile || []).filter((t) => MOBS[t] && t !== 'drowned');
       const nP = near.filter((e) => !e.spec.hostile).length, nH = near.filter((e) => e.spec.hostile).length;
       const spot = () => { const a = Math.random() * Math.PI * 2, r = Math.random() * isl.R * 0.6, x = Math.floor(isl.x + Math.cos(a) * r), z = Math.floor(isl.z + Math.sin(a) * r), y = this.topAt(x, z, isl.y); return y == null ? null : [x + 0.5, y + 0.1, z + 0.5]; };
-      if (pas.length && nP < 3 && Math.random() < 0.5 && dist > 6) { const s = spot(); if (s) game.entities.spawnMob(pas[Math.floor(Math.random() * pas.length)], ...s); }
+      if (pas.length && nP < 3 && rule77('animals') && Math.random() < 0.5 && dist > 6) { const s = spot(); if (s) game.entities.spawnMob(pas[Math.floor(Math.random() * pas.length)], ...s); }
       if (hos.length && nH < 2 && game.mode === 'survival' && Math.random() < 0.3 && dist > 10) {
-        const s = spot(); if (s) { const lvl = Math.max(world.skyAt(Math.floor(s[0]), Math.floor(s[1]), Math.floor(s[2])) * sharedUniforms.uDay.value, world.blockLightAt(Math.floor(s[0]), Math.floor(s[1]), Math.floor(s[2]))); if (lvl < 7) game.entities.spawnMob(hos[Math.floor(Math.random() * hos.length)], ...s); }
+        const s = spot(); if (s) { const ok = rule77('mobs') && spawn77.dark(Math.floor(s[0]), Math.floor(s[1]), Math.floor(s[2])); if (ok) game.entities.spawnMob(hos[Math.floor(Math.random() * hos.length)], ...s); }
       }
     }
   },
@@ -29070,7 +29105,7 @@ const amigo75 = {
     try {
       await host75.start(); const bosses = {}; for (const [k, v] of Array.isArray(s.structs) ? s.structs : []) if (v && v.boss === 'done') bosses[k] = 'done';
       const code = await host75.ask('imported', 'import', { token: settings.netToken, name: this.name(), player: s.player || null, room: { name, seed: s.meta.seed, gen: s.meta.gen || 1, mode: s.meta.mode, time: s.env?.t ?? 0.045, days: s.env?.d | 0, weather: s.env?.w || 'clear', weatherT: 600,
-        edits: s.edits || {}, tiles: s.tiles || {}, bosses, max, pvp, cheats, build: 'all', priv: true, pass: '', created: Date.now(), trusted: [], banned: [] } });
+        rules: { ...(s.meta.rules || {}), keepInv: s.meta.keepInventory ? 1 : 0 }, edits: s.edits || {}, tiles: s.tiles || {}, bosses, max, pvp, cheats, build: 'all', priv: true, pass: '', created: Date.now(), trusted: [], banned: [] } });
       this.go2(code);
     } catch (e) { console.error(e); net.status = 'No se pudo preparar la partida'; }
   },
@@ -29128,6 +29163,731 @@ const amigo75 = {
 }
 // Enlace de invitación de un amigo
 { const _imu = initMultiplayerUI; initMultiplayerUI = function () { _imu(); const q = new URLSearchParams(location.search); if (q.get('srv') !== 'amigo') return; const c = code75(q.get('sala')); if (c) setTimeout(() => { $('#mpUrl').value = settings.netUrl || ''; roomsUI.invite = null; $('#am75Code').value = c; $('#mpInvite').hidden = false; $('#mpInvite').textContent = `Te invitaron a la partida ${c}. Escribe tu nombre y pulsa Unirse.`; $('#am75Code').scrollIntoView({ block: 'center' }); }, 350); }; }
+
+/* ==========================================================================
+   §76 7.3 · MOTOR DE LUZ
+   --------------------------------------------------------------------------
+   Cada chunk guarda la luz de todas sus celdas en un byte: los 4 bits altos
+   son la luz del cielo y los 4 bajos la de los bloques (antorchas, lava…).
+   · La del cielo baja a 15 por el aire sin perder nada y pierde 1 por bloque
+     al avanzar de lado; las hojas y el agua le quitan 1 por bloque.
+   · La de los bloques pierde 1 por bloque en cualquier dirección.
+   · Los bloques opacos (y las losas y escaleras) la detienen: ya no atraviesa
+     paredes.
+   Al cambiar un bloque solo se recalcula lo que ese bloque alteró.
+   ========================================================================== */
+const L_STOP = new Uint8Array(MAX_BLOCK_ID);
+const LUZ = {
+  q: new Int32Array(1 << 16), n: 0, r: new Int32Array(1 << 14), rn: 0,
+  grid: new Array(64).fill(null), gx: 0, gz: 0, touch: new Uint8Array(64 * 9), hold: null,
+  tables() {
+    for (const b of BLOCKS) if (b) L_STOP[b.id] = b.opaque || b.shape === 'slab' || b.shape === 'stairs' || b.shape === 'farmland' ? 15 : b.leaves || b.id === WATER || b.watery ? 1 : 0;
+  },
+  // Rejilla de 8×8 chunks alrededor del que se está calculando (la luz nunca llega más lejos)
+  open(w, cx, cz) {
+    this.gx = cx - 3; this.gz = cz - 3; this.n = 0; this.rn = 0;
+    for (let z = 0; z < 8; z++) for (let x = 0; x < 8; x++) { const c = w.chunks.get((this.gx + x) + ',' + (this.gz + z)); this.grid[x | (z << 3)] = c && c.lt ? c : null; }
+  },
+  push(p) { if (this.n === this.q.length) { const a = new Int32Array(this.n * 2); a.set(this.q); this.q = a; } this.q[this.n++] = p; },
+  pushR(p) { if (this.rn === this.r.length) { const a = new Int32Array(this.rn * 2); a.set(this.r); this.r = a; } this.r[this.rn++] = p; },
+  // Posición empaquetada: x (7 bits, 0-127) | z (7) | y (7) | nivel (4)
+  mark(g, x, y, z) {
+    const lx = x & 15, lz = z & 15, k = g * 9 + (lx === 0 ? 0 : lx === 15 ? 2 : 1) + (lz === 0 ? 0 : lz === 15 ? 6 : 3), s = y >> 4, f = y & 15;
+    this.touch[k] |= f === 0 && s > 0 ? 3 << (s - 1) : f === 15 ? 3 << s : 1 << s;
+  },
+  // Propaga lo que haya en la cola. sh = 4 cielo, 0 bloques
+  spread(sh, track) {
+    const G = this.grid, down = sh === 4, keep = 0xf0 >> sh;
+    for (let h = 0; h < this.n; h++) {
+      const e = this.q[h], x = e & 127, z = (e >> 7) & 127, y = (e >> 14) & 127, g = (x >> 4) | ((z >> 4) << 3), c = G[g];
+      const v = (c.lt[(x & 15) | ((z & 15) << 4) | (y << 8)] >> sh) & 15;
+      if (v !== e >> 21 || v < 2) continue;           // otro camino ya la dejó con más luz
+      for (let f = 0; f < 6; f++) {
+        let nx = x, ny = y, nz = z, ng = g;
+        if (f === 0) { nx--; ng = (nx >> 4) | ((nz >> 4) << 3); } else if (f === 1) { nx++; ng = (nx >> 4) | ((nz >> 4) << 3); }
+        else if (f === 2) { nz--; ng = (nx >> 4) | ((nz >> 4) << 3); } else if (f === 3) { nz++; ng = (nx >> 4) | ((nz >> 4) << 3); }
+        else if (f === 4) { if (--ny < 0) continue; } else if (++ny >= WY) continue;
+        if (nx < 0 || nz < 0 || nx > 127 || nz > 127) continue;
+        const nc = G[ng]; if (!nc) continue;
+        const i = (nx & 15) | ((nz & 15) << 4) | (ny << 8), op = L_STOP[nc.blocks[i]];
+        if (op >= 15) continue;
+        const nv = down && f === 4 && v === 15 && !op ? 15 : v - (op > 1 ? op : 1), b = nc.lt[i];
+        if (((b >> sh) & 15) >= nv) continue;
+        nc.lt[i] = (b & keep) | (nv << sh); if (track) this.mark(ng, nx, ny, nz);
+        if (nv > 1) this.push(nx | (nz << 7) | (ny << 14) | (nv << 21));
+      }
+    }
+    this.n = 0;
+  },
+  // Quita la luz que salía de las celdas de la cola r y deja en q los bordes desde los que hay que volver a iluminar
+  unspread(sh) {
+    const G = this.grid, down = sh === 4, keep = 0xf0 >> sh;
+    for (let h = 0; h < this.rn; h++) {
+      const e = this.r[h], x = e & 127, z = (e >> 7) & 127, y = (e >> 14) & 127, v = e >> 21;
+      for (let f = 0; f < 6; f++) {
+        let nx = x, ny = y, nz = z;
+        if (f === 0) nx--; else if (f === 1) nx++; else if (f === 2) nz--; else if (f === 3) nz++; else if (f === 4) { if (--ny < 0) continue; } else if (++ny >= WY) continue;
+        if (nx < 0 || nz < 0 || nx > 127 || nz > 127) continue;
+        const ng = (nx >> 4) | ((nz >> 4) << 3), nc = G[ng]; if (!nc) continue;
+        const i = (nx & 15) | ((nz & 15) << 4) | (ny << 8), b = nc.lt[i], nv = (b >> sh) & 15;
+        if (!nv) continue;
+        const pos = nx | (nz << 7) | (ny << 14);
+        if (nv < v || (down && f === 4 && v === 15 && nv === 15)) {
+          nc.lt[i] = b & keep; this.mark(ng, nx, ny, nz); this.pushR(pos | (nv << 21));
+          if (!down) { const em = B_LIGHT[nc.blocks[i]]; if (em) { nc.lt[i] |= em; this.push(pos | (em << 21)); } }
+        } else this.push(pos | (nv << 21));
+      }
+    }
+    this.rn = 0;
+  },
+  // Luz inicial de un chunk recién cargado (con intercambio con los vecinos que ya estén)
+  load(w, ch) {
+    const B = ch.blocks, L = ch.lt || (ch.lt = new Uint8Array(256 * WY)), H = this.col || (this.col = new Int16Array(256));
+    L.fill(0); this.open(w, ch.cx, ch.cz);
+    let top = 0; for (let i = B.length - 1; i >= 0; i--) if (B[i]) { top = i >> 8; break; }
+    if (top + 1 < WY) L.fill(0xf0, (top + 1) << 8);
+    const P = 48 | (48 << 7);
+    for (let c = 0; c < 256; c++) {
+      let v = 15, y = top, lo = top + 1; const px = P + ((c & 15) | ((c >> 4) << 7));
+      for (; y >= 0; y--) {
+        const i = c | (y << 8), op = L_STOP[B[i]];
+        if (op >= 15) break;
+        if (v === 15 && !op) { L[i] = 0xf0; lo = y; continue; }
+        v -= op || 1; if (v <= 0) break;
+        L[i] = v << 4; if (v > 1) this.push(px | (y << 14) | (v << 21));
+      }
+      H[c] = lo;
+    }
+    // celdas a pleno cielo que tocan una columna tapada: por ahí entra la luz de lado
+    for (let c = 0; c < 256; c++) {
+      const x = c & 15, z = c >> 4;
+      const m = Math.max(x ? H[c - 1] : 0, x < 15 ? H[c + 1] : 0, z ? H[c - 16] : 0, z < 15 ? H[c + 16] : 0), px = P + (x | (z << 7)) | (15 << 21);
+      for (let y = Math.max(0, H[c]); y < m; y++) this.push(px | (y << 14));
+      if (x === 0 || x === 15 || z === 0 || z === 15) {
+        // bordes: hacia los chunks vecinos
+        for (let k = 0; k < 4; k++) {
+          const nx = k === 0 ? 47 : k === 1 ? 64 : 48 + x, nz = k === 2 ? 47 : k === 3 ? 64 : 48 + z;
+          if ((k === 0 && x) || (k === 1 && x < 15) || (k === 2 && z) || (k === 3 && z < 15)) continue;
+          const n = this.grid[(nx >> 4) | ((nz >> 4) << 3)]; if (!n || !n.lt) continue;
+          const nc = (nx & 15) | ((nz & 15) << 4);
+          for (let y = 0; y <= Math.min(WY - 1, Math.max(top, n.top76 || 0) + 1); y++) {
+            const a = L[c | (y << 8)] >> 4, b = n.lt[nc | (y << 8)] >> 4;
+            if (b > a + 1) this.push(nx | (nz << 7) | (y << 14) | (b << 21)); else if (a > b + 1 && y >= m) this.push(px & ~(15 << 21) | (y << 14) | (a << 21));
+          }
+        }
+      }
+    }
+    ch.top76 = top;
+    this.spread(4, false);
+    for (let i = 0, e = (top + 1) << 8; i < e; i++) { const em = B_LIGHT[B[i]]; if (em) { L[i] = (L[i] & 0xf0) | em; this.push(P + ((i & 15) | (((i >> 4) & 15) << 7)) | ((i >> 8) << 14) | (em << 21)); } }
+    for (let k = 0; k < 64; k++) {
+      const c = k & 15, s = k >> 4, nx = s === 0 ? 47 : s === 1 ? 64 : 48 + c, nz = s === 2 ? 47 : s === 3 ? 64 : 48 + c, n = this.grid[(nx >> 4) | ((nz >> 4) << 3)];
+      if (!n || !n.lt) continue;
+      const nc = (nx & 15) | ((nz & 15) << 4);
+      for (let y = 0; y < WY; y++) { const b = n.lt[nc | (y << 8)] & 15; if (b > 1) this.push(nx | (nz << 7) | (y << 14) | (b << 21)); }
+    }
+    this.spread(0, false);
+  },
+  // Un bloque cambió: rehace solo la luz afectada y pide el remallado de las secciones tocadas
+  change(w, c, x, y, z, old, id) {
+    const o0 = L_STOP[old], o1 = L_STOP[id], e0 = B_LIGHT[old], e1 = B_LIGHT[id];
+    if ((o0 === o1 && e0 === e1) || !c.lt) return;
+    if (y > (c.top76 || 0)) c.top76 = y;
+    if (this.hold) { this.hold.add(c); return; }
+    const cx = x >> 4, cz = z >> 4, i = (x & 15) | ((z & 15) << 4) | (y << 8), px = 48 + (x & 15), pz = 48 + (z & 15), pos = px | (pz << 7) | (y << 14);
+    this.open(w, cx, cz); this.touch.fill(0);
+    for (const sh of [4, 0]) {
+      const v = (c.lt[i] >> sh) & 15, em = sh ? 0 : e1;
+      if (sh && o0 === o1) continue;
+      if (v && (o1 > o0 || (!sh && e1 < e0))) { c.lt[i] &= 0xf0 >> sh; this.mark(27, px, y, pz); this.pushR(pos | (v << 21)); this.unspread(sh); }
+      if (em && ((c.lt[i] >> sh) & 15) < em) { c.lt[i] = (c.lt[i] & 0xf0) | em; this.mark(27, px, y, pz); this.push(pos | (em << 21)); }
+      if (o1 < 15) {
+        // la celda deja pasar luz: que entre desde las seis de alrededor
+        for (let f = 0; f < 6; f++) {
+          const nx = px + (f === 0 ? -1 : f === 1 ? 1 : 0), nz = pz + (f === 2 ? -1 : f === 3 ? 1 : 0), ny = y + (f === 4 ? -1 : f === 5 ? 1 : 0);
+          if (ny < 0) continue;
+          if (ny >= WY) { if (sh) { const nv = o1 ? 15 - o1 : 15; if (((c.lt[i] >> 4) & 15) < nv) { c.lt[i] = (c.lt[i] & 15) | (nv << 4); this.mark(27, px, y, pz); this.push(pos | (nv << 21)); } } continue; }
+          const n = this.grid[(nx >> 4) | ((nz >> 4) << 3)]; if (!n || !n.lt) continue;
+          const nv = (n.lt[(nx & 15) | ((nz & 15) << 4) | (ny << 8)] >> sh) & 15; if (nv > 1) this.push(nx | (nz << 7) | (ny << 14) | (nv << 21));
+        }
+      }
+      this.spread(sh, true);
+    }
+    this.flush(w);
+  },
+  flush(w) {
+    const T = this.touch, M = w.onLight; if (!M) return;
+    for (let g = 0; g < 64; g++) {
+      const cx = this.gx + (g & 7), cz = this.gz + (g >> 3);
+      for (let k = 0; k < 9; k++) {
+        const m = T[g * 9 + k]; if (!m) continue;
+        const ex = k % 3 - 1, ez = (k / 3 | 0) - 1;
+        for (let s = 0; s < SECTIONS; s++) if (m & (1 << s)) { M(cx, cz, s); if (ex) M(cx + ex, cz, s); if (ez) M(cx, cz + ez, s); if (ex && ez) M(cx + ex, cz + ez, s); }
+      }
+    }
+  },
+  // Muchos cambios de golpe (/rellenar, explosiones grandes): se apunta todo y se recalculan los chunks una sola vez
+  batch(w, fn) {
+    if (this.hold) return fn();
+    this.hold = new Set(); let r;
+    try { r = fn(); } finally {
+      const set = new Set(); for (const c of this.hold) for (let dx = -1; dx <= 1; dx++) for (let dz = -1; dz <= 1; dz++) { const n = w.chunk(c.cx + dx, c.cz + dz); if (n) set.add(n); }
+      this.hold = null;
+      for (const c of set) c.lt = null;
+      for (const c of set) this.load(w, c);
+      if (w.onLight) for (const c of set) for (let s = 0; s < SECTIONS; s++) w.onLight(c.cx, c.cz, s);
+    }
+    return r;
+  },
+  // Lectura: byte de luz de una celda; las que tienen cuerpo (losas, escaleras, tierra de cultivo…) toman la mejor de sus vecinas
+  at(w, x, y, z) {
+    if (y >= WY) return 0xf0; if (y < 0) return 0;
+    const c = w.chunk(x >> 4, z >> 4); if (!c || !c.lt) return -1;
+    const i = (x & 15) | ((z & 15) << 4) | (y << 8);
+    if (L_STOP[c.blocks[i]] < 15) return c.lt[i];
+    let s = 0, b = c.lt[i] & 15;
+    for (let f = 0; f < 6; f++) {
+      const nx = x + (f === 0 ? -1 : f === 1 ? 1 : 0), nz = z + (f === 2 ? -1 : f === 3 ? 1 : 0), ny = y + (f === 4 ? -1 : f === 5 ? 1 : 0);
+      if (ny < 0) continue; if (ny >= WY) { s = 0xf0; continue; }
+      const n = w.chunk(nx >> 4, nz >> 4); if (!n || !n.lt) continue;
+      const v = n.lt[(nx & 15) | ((nz & 15) << 4) | (ny << 8)]; if ((v & 0xf0) > s) s = v & 0xf0; if ((v & 15) > b) b = v & 15;
+    }
+    return s | b;
+  },
+};
+LUZ.tables();
+{
+  const _load = World.prototype.loadChunk;
+  World.prototype.loadChunk = function (cx, cz) {
+    const on = this.onLoad; this.onLoad = null; let ch;
+    try { ch = _load.call(this, cx, cz); } finally { this.onLoad = on; }
+    LUZ.load(this, ch); if (on) on(ch);
+    return ch;
+  };
+  // Sin datos (chunk sin cargar) se supone cielo abierto
+  World.prototype.skyAt = function (x, y, z) { const v = LUZ.at(this, x, y, z); return v < 0 ? (this.heightAt(x, z) <= y ? 15 : 0) : v >> 4; };
+  World.prototype.blockLightAt = function (x, y, z) { const v = LUZ.at(this, x, y, z); return v < 0 ? 0 : v & 15; };
+}
+// Copia de la luz al volumen que se está mallando (sustituye a los pasos 3 y 4 de buildSection)
+function lightVolume76(s, nb) {
+  const y0 = s * 16;
+  for (let py = 0; py < PAD; py++) {
+    const wy = y0 + py - 1;
+    if (wy < 0 || wy >= WY) { pSky.fill(wy < 0 ? 0 : 15, py * PAD2, (py + 1) * PAD2); pBlk.fill(0, py * PAD2, (py + 1) * PAD2); continue; }
+    for (let pz = 0; pz < PAD; pz++) {
+      const lz = pz - 1, r = (lz < 0 ? 0 : lz > 15 ? 2 : 1) * 3, iz = ((lz & 15) << 4) | (wy << 8); let p = pz * PAD + py * PAD2;
+      let v = nb[r].lt[15 | iz]; pSky[p] = v >> 4; pBlk[p++] = v & 15;
+      const L = nb[r + 1].lt; for (let i = iz, e = iz + 16; i < e; i++) { v = L[i]; pSky[p] = v >> 4; pBlk[p++] = v & 15; }
+      v = nb[r + 2].lt[iz]; pSky[p] = v >> 4; pBlk[p] = v & 15;
+    }
+  }
+  // losas, escaleras, tierra de cultivo: detienen la luz pero se ven con la de sus vecinas
+  for (let p = 0; p < pIds.length; p++) {
+    const id = pIds[p]; if (L_STOP[id] < 15 || B_OPAQUE[id]) continue;
+    const px = p % PAD, pz = ((p / PAD) | 0) % PAD, py = (p / PAD2) | 0, x = px - 1, y = y0 + py - 1, z = pz - 1;
+    let sk = 0, bl = pBlk[p];
+    for (let f = 0; f < 6; f++) {
+      const nx = x + (f === 0 ? -1 : f === 1 ? 1 : 0), nz = z + (f === 2 ? -1 : f === 3 ? 1 : 0), ny = y + (f === 4 ? -1 : f === 5 ? 1 : 0);
+      if (ny < 0) continue; if (ny >= WY) { sk = 15; continue; }
+      const v = nb[((nz >> 4) + 1) * 3 + (nx >> 4) + 1].lt[(nx & 15) | ((nz & 15) << 4) | (ny << 8)];
+      if (v >> 4 > sk) sk = v >> 4; if ((v & 15) > bl) bl = v & 15;
+    }
+    pSky[p] = sk; pBlk[p] = bl;
+  }
+}
+
+/* ==========================================================================
+   §77 7.3 · LAS REGLAS DEL MUNDO
+   --------------------------------------------------------------------------
+   Sistemas que faltaban para que el mundo se rija por reglas claras:
+   reglas del mundo, distancia de simulación, aparición de criaturas según la
+   luz, arena y grava que caen, césped que se extiende, hojas que se secan,
+   hielo que se derrite, cultivos que piden luz, comparador y observador,
+   oficios de aldeanos, zonas oscuras marcadas y comandos nuevos.
+   ========================================================================== */
+settings.simDistance ??= 4;
+settings.darkZones ??= false;
+const sim77 = () => Math.max(2, Math.min(settings.simDistance | 0 || 4, settings.renderDistance));
+
+/* ---------- Reglas ---------- */
+const GROW77 = [['Detenido', 0], ['Lento', 0.5], ['Normal', 1], ['Rápido', 3], ['Muy rápido', 10]];
+const RULES77 = [
+  // clave, nombre para el comando, etiqueta, explicación, valor inicial
+  ['mobs', 'monstruos', 'Aparecen monstruos', 'Los que salen solos en la oscuridad. No afecta a jefes ni a generadores.', 1],
+  ['animals', 'animales', 'Aparecen animales', 'Los que salen solos sobre césped iluminado.', 1],
+  ['day', 'ciclo_dia', 'Pasa el tiempo', 'Si lo apagas, la hora queda fija.', 1],
+  ['weather', 'ciclo_clima', 'Cambia el clima', 'Si lo apagas, queda el clima actual.', 1],
+  ['keepInv', 'conservar_inventario', 'Conservar inventario al morir', 'Al morir mantienes objetos, armadura y nivel.', 0],
+  ['fall', 'dano_caida', 'Daño por caída', 'Te lastimas al caer desde más de 3 bloques.', 1],
+  ['regen', 'regeneracion', 'Regeneración natural', 'Recuperas vida con el hambre casi llena. Apagada, solo sirven las pociones y la comida especial.', 1],
+  ['gravity', 'gravedad', 'La arena y la grava caen', 'Al quitarles lo que tienen debajo.', 1],
+  ['decay', 'hojas', 'Las hojas se secan', 'Al talar un árbol, sus hojas desaparecen de a poco. Las que colocas tú no.', 1],
+  ['growth', 'crecimiento', 'Crecimiento de plantas', 'Velocidad de cultivos, brotes y césped.', 2],
+];
+const RULE_DEF = Object.fromEntries(RULES77.map((r) => [r[0], r[4]]));
+function rule77(k) { const m = game.meta; if (k === 'keepInv') return m && m.keepInventory ? 1 : 0; const v = m && m.rules ? m.rules[k] : undefined; return v ?? RULE_DEF[k]; }
+const grow77 = () => GROW77[rule77('growth')]?.[1] ?? 1;
+const rules77 = {
+  // Se cambian desde la pausa o con /regla. En una sala las guarda el servidor
+  set(k, v) {
+    if (!(k in RULE_DEF)) return false;
+    v = k === 'growth' ? clamp(v | 0, 0, 4) : v ? 1 : 0;
+    if (net.active) { net.send({ type: 'chat', text: `/rule ${k} ${v}` }); return true; }
+    this.apply({ [k]: v }); saveGame(true); return true;
+  },
+  apply(o) {
+    const m = game.meta; if (!m || !o) return; m.rules = m.rules || {};
+    for (const [k] of RULES77) if (o[k] != null) { if (k === 'keepInv') m.keepInventory = !!o[k]; else m.rules[k] = o[k] | 0; }
+    if ($('#rulesScreen').classList.contains('show')) this.render();
+  },
+  text(k) { const v = rule77(k); return k === 'growth' ? GROW77[v][0] : v ? 'Sí' : 'No'; },
+  open() { this.render(); showScreen('rulesScreen'); },
+  render() {
+    const box = $('#rulesList'); box.innerHTML = '';
+    $('#rulesNote').textContent = net.active ? 'Estas reglas valen para toda la sala. Solo pueden cambiarlas el anfitrión y, si los trucos están activados, los jugadores de confianza.' : 'Valen para este mundo y puedes cambiarlas cuando quieras.';
+    for (const [k, , label, desc] of RULES77) {
+      const row = document.createElement('label'); row.className = 'setRow rule77';
+      const t = document.createElement('span'); t.innerHTML = `${label}<small>${desc}</small>`; row.append(t);
+      let i;
+      if (k === 'growth') {
+        i = document.createElement('select'); GROW77.forEach(([n], x) => { const o = document.createElement('option'); o.value = x; o.textContent = n; i.append(o); });
+        i.value = rule77(k); i.onchange = () => this.set(k, +i.value);
+      } else { i = document.createElement('input'); i.type = 'checkbox'; i.checked = !!rule77(k); i.onchange = () => { this.set(k, i.checked ? 1 : 0); if (net.active) setTimeout(() => { if ($('#rulesScreen').classList.contains('show')) this.render(); }, 700); }; }
+      i.dataset.rule = k; row.append(i); box.append(row);
+    }
+  },
+};
+$('#pRules').onclick = () => rules77.open();
+$('#rulesClose').onclick = () => showScreen('pauseScreen');
+{
+  const _recv = net.receive;
+  net.receive = function (m) {
+    if (m.type === 'welcome') this.rules77 = m.rules && typeof m.rules === 'object' ? m.rules : {};
+    if (m.type === 'rules') { if (this.active && m.r) rules77.apply(m.r); return; }
+    return _recv.call(this, m);
+  };
+  const _start = game.startWorld;
+  game.startWorld = function (id, meta, ...a) {
+    if (meta && meta.net && net.rules77) { const r = net.rules77; meta.rules = Object.fromEntries(Object.entries(r).filter(([k]) => k in RULE_DEF && k !== 'keepInv')); meta.keepInventory = !!r.keepInv; }
+    world77.reset(); return _start.call(this, id, meta, ...a);
+  };
+  const P = Player.prototype, _dmg = P.damage;
+  P.damage = function (n, cause, from, kind) { if (kind === 'fall' && !rule77('fall')) return; return _dmg.call(this, n, cause, from, kind); };
+}
+
+/* ---------- Aparición de criaturas ----------
+   Monstruos: solo donde no llega ninguna luz de bloque y, si se ve el cielo,
+   de noche. A partir de 24 bloques de ti, en grupos pequeños y con un cupo
+   aparte para las cuevas. Animales: sobre césped iluminado. */
+const spawn77 = {
+  // ¿Puede aparecer un monstruo aquí ahora mismo?
+  dark(x, y, z) {
+    const b = world.blockLightAt(x, y, z), d = dimOf(x, z);
+    if (d) return b <= (d === 1 ? 11 : 7);
+    if (b > 0) return false;
+    const s = world.skyAt(x, y, z); if (!s) return true;
+    return s - 11 * (1 - clamp((sharedUniforms.uDay.value - 0.3) / 0.7, 0, 1)) <= Math.random() * 8;
+  },
+  room(x, y, z) {
+    if (y < 1 || y >= WY - 2) return null;
+    const below = world.get(x, y - 1, z), a0 = world.get(x, y, z), a1 = world.get(x, y + 1, z);
+    if (a0 === WATER && a1 === WATER) return 'water';
+    return B_OPAQUE[below] && !B_SOLID[a0] && !B_SOLID[a1] && a0 !== WATER && a0 !== LAVA && a1 !== LAVA ? 'land' : null;
+  },
+  // Hueco en una cueva, cerca de la altura del jugador
+  cave(p, rmin, rmax) {
+    for (let k = 0; k < 14; k++) {
+      const a = Math.random() * 6.283, r = Math.sqrt(Math.random()) * rmax, x = Math.floor(p.pos.x + Math.cos(a) * r), z = Math.floor(p.pos.z + Math.sin(a) * r);
+      if (!world.isLoaded(x, z)) continue;
+      const top = world.heightAt(x, z), y0 = Math.floor(p.pos.y + (Math.random() * 2 - 1) * 22);
+      for (let y = Math.min(y0, top - 4), n = 0; y > 1 && n < 12; y--, n++) {
+        if (this.room(x, y, z) !== 'land' || world.skyAt(x, y, z)) continue;
+        if (Math.hypot(x - p.pos.x, y - p.pos.y, z - p.pos.z) < rmin) break;
+        return { x, y, z, cave: true };
+      }
+    }
+    return null;
+  },
+  hostile(em, p, s) {
+    let list = BIOMES[world.biomeAt(s.x, s.z)].hostile.filter((t) => (t === 'drowned') === !!s.water);
+    if (!list.length) return 0;
+    let type = list[Math.floor(Math.random() * list.length)], n = 0;
+    if (s.cave) type = type === 'husk' ? 'zombie' : type === 'stray' ? 'skeleton' : type;
+    const want = MOBS[type].solo || s.water ? 1 : 1 + Math.floor(Math.random() * 3);
+    for (let k = 0; k < want * 3 && n < want; k++) {
+      const x = s.x + (n ? Math.floor(Math.random() * 7) - 3 : 0), z = s.z + (n ? Math.floor(Math.random() * 7) - 3 : 0);
+      for (const y of n ? [s.y, s.y - 1, s.y + 1] : [s.y]) if (this.room(x, y, z) === (s.water ? 'water' : 'land') && this.dark(x, y, z)) { em.spawnMob(type, x + 0.5, y + 0.1, z + 0.5); n++; break; }
+      if (!n) break;
+    }
+    return n;
+  },
+};
+{
+  const E = EntityManager.prototype, _find = E.findSpot;
+  E.findSpot = function (p, rmin, rmax, allowCave) {
+    const x = Math.floor(p.pos.x), z = Math.floor(p.pos.z);
+    if (allowCave && world.isLoaded(x, z) && p.pos.y < world.heightAt(x, z) - 6) { const s = spawn77.cave(p, Math.min(rmin, 16), rmax); if (s) return s; }
+    return _find.call(this, p, rmin, rmax, allowCave);
+  };
+  E.trySpawn = function (g) {
+    const p = g.player, cap = IS_TOUCH ? { p: 7, h: 5, c: 4 } : { p: 12, h: 8, c: 7 };
+    let np = 0, nh = 0, nc = 0, nw = 0, nb = 0;
+    for (const e of this.list) if (e.kind === 'mob' && !e.persistent) {
+      if (e.spec.ai === 'fish') nw++; else if (e.spec.ai === 'bird') nb++; else if (!e.spec.hostile) np++;
+      else if (!e.remote && world.isLoaded(Math.floor(e.pos.x), Math.floor(e.pos.z)) && e.pos.y < world.heightAt(Math.floor(e.pos.x), Math.floor(e.pos.z)) - 3) nc++; else nh++;
+    }
+    if (rule77('animals')) {
+      this.spawnWildlife(p, nw, nb);
+      if (np < cap.p && Math.random() < 0.3) {
+        const s = this.findSpot(p, 24, 44, false);
+        if (s && !s.water) {
+          const list = BIOMES[world.biomeAt(s.x, s.z)].passive, below = world.get(s.x, s.y - 1, s.z);
+          if (list.length && Math.max(world.skyAt(s.x, s.y, s.z), world.blockLightAt(s.x, s.y, s.z)) >= 9 && (below === GRASS || below === SNOWY_GRASS || BLOCKS[below].spawnGround || (below === SAND && list.includes('chicken')))) {
+            const type = list[Math.floor(Math.random() * list.length)], n = MOBS[type].solo ? 1 : 1 + Math.floor(Math.random() * 3);
+            for (let i = 0; i < n; i++) this.spawnMob(type, s.x + 0.5 + (Math.random() - 0.5) * 2, s.y + 0.1, s.z + 0.5 + (Math.random() - 0.5) * 2);
+          }
+        }
+      }
+    }
+    if (!rule77('mobs')) return;
+    const night = sharedUniforms.uDay.value < 0.45 || dimOf(p.pos.x, p.pos.z);
+    if (nh < cap.h && Math.random() < (night ? 0.6 : 0.2)) {
+      const s = this.findSpot({ pos: p.pos }, 24, 44, false);
+      if (s && Math.hypot(s.x - p.pos.x, s.y - p.pos.y, s.z - p.pos.z) >= 24 && spawn77.dark(s.x, s.y, s.z)) spawn77.hostile(this, p, s);
+    }
+    if (nc < cap.c && Math.random() < 0.45) { const s = spawn77.cave(p, 24, 44); if (s && spawn77.dark(s.x, s.y, s.z)) spawn77.hostile(this, p, s); }
+  };
+}
+
+/* ---------- Bloques que caen ---------- */
+const FALLS77 = new Uint8Array(MAX_BLOCK_ID); for (const id of [SAND, RED_SAND, GRAVEL]) FALLS77[id] = 1;
+const passable77 = (id) => !id || BLOCKS[id].replaceable || BLOCKS[id].shape === 'liquid';
+class FallingBlock77 extends Entity {
+  constructor(id, meta, x, y, z) {
+    super('fall', x + 0.5, y, z + 0.5, 0.49, 0.98);
+    this.bid = id; this.meta = meta; this.persistent = true; this.lightTimer = 0;
+    this.mat = new THREE.MeshBasicMaterial({ map: atlasTex, vertexColors: true });
+    this.mesh = new THREE.Mesh(itemModel(id).geo, this.mat); this.mesh.position.set(this.pos.x, y + 0.5, this.pos.z);
+  }
+  update(dt) {
+    const x = Math.floor(this.pos.x), z = Math.floor(this.pos.z), wet = world.get(x, Math.floor(this.pos.y), z) === WATER;
+    this.vel.y = Math.max(wet ? -4 : -38, this.vel.y - GRAVITY * dt);
+    const ny = this.pos.y + this.vel.y * dt;
+    for (let cy = Math.floor(this.pos.y - 0.001); cy >= Math.floor(ny); cy--) if (cy < 0 || B_SOLID[world.get(x, cy, z)]) {
+      if (cy < 0) { this.dead = true; return; }
+      this.dead = true; world77.land(x, cy + 1, z, this.bid, this.meta); return;
+    }
+    this.pos.y = ny; if (ny < -4) { this.dead = true; return; }
+    this.updateLight(dt); this.mat.color.setRGB(this.light[0], this.light[1], this.light[2]);
+    this.mesh.position.set(this.pos.x, ny + 0.5, this.pos.z);
+  }
+  toJSON() { return { k: 'fall', id: this.bid, m: this.meta, p: [this.pos.x, +this.pos.y.toFixed(2), this.pos.z] }; }
+}
+const LOG77 = new Uint8Array(MAX_BLOCK_ID);
+for (const b of BLOCKS) if (b && /^(Tronco|Tallo)/.test(b.name)) LOG77[b.id] = 1;
+const RT77 = new Uint8Array(MAX_BLOCK_ID); RT77[GRASS] = RT77[SNOWY_GRASS] = RT77[MYCELIUM] = 1; RT77[ICE] = 2;
+
+const world77 = {
+  falls: new Map(), logs: [], decay: new Map(), t: 0, rt: 0, zt: 0,
+  reset() { this.falls.clear(); this.logs.length = 0; this.decay.clear(); this.zones(false); },
+  // ¿Me toca a mí? (en una sala, cada cambio lo hace un solo jugador y con permiso)
+  mine(x, y, z) { return !net.active || (fluids.allowed(x, y, z) && ownsMech(x + 0.5, y + 0.5, z + 0.5)); },
+  onBlock(d) {
+    if (net.applying || !world) return;
+    if (rule77('gravity')) for (const y of [d.y, d.y + 1]) if (FALLS77[world.get(d.x, y, d.z)] && y > 0 && passable77(world.get(d.x, y - 1, d.z))) this.falls.set(`${d.x},${y},${d.z}`, 0.1);
+    if (BLOCKS[d.id].crop && !d.old) rpg56.learn('crops77');
+    if (LOG77[d.old] && !LOG77[d.id] && rule77('decay')) this.logs.push([d.x, d.y, d.z, 0.4]);
+  },
+  drop(x, y, z) {
+    const id = world.get(x, y, z);
+    if (!FALLS77[id] || !passable77(world.get(x, y - 1, z)) || worlds58.isOB(x, y, z)) return;
+    if (net.active && !fluids.allowed(x, y, z)) return;
+    const meta = world.getMeta(x, y, z); let n = 0; for (const e of game.entities.list) if (e.kind === 'fall') n++;
+    world.set(x, y, z, AIR, 0);
+    if (n < (IS_TOUCH ? 40 : 90)) { game.entities.add(new FallingBlock77(id, meta, x, y, z)); rpg56.learn('gravity77'); return; }
+    let cy = y - 1; while (cy >= 0 && !B_SOLID[world.get(x, cy, z)]) cy--;      // demasiados a la vez: este cae al momento
+    if (cy >= 0) this.land(x, cy + 1, z, id, meta, true);
+  },
+  land(x, y, z, id, meta, quiet) {
+    const cur = world.get(x, y, z);
+    if (y >= WY || !passable77(cur)) { game.entities.dropItem({ id, count: 1 }, x + 0.5, y + 0.3, z + 0.5); return; }
+    world.set(x, y, z, id, meta);
+    // quien estuviera debajo queda encima, no atrapado
+    for (const e of [game.player, ...game.entities.list]) if ((e === game.player || e.kind === 'mob') && !e.remote && boxHitsBody(x, y, z, e) && !B_SOLID[world.get(x, y + 1, z)]) { e.pos.y = y + 1; if (e.vel) e.vel.y = Math.max(0, e.vel.y); }
+    if (!quiet) sfx.play('place', { mat: BLOCKS[id].sound, pos: { x: x + 0.5, y, z: z + 0.5 } });
+  },
+  /* Hojas: tras quitar un tronco, las que no llegan a ningún otro (6 bloques) se secan. Las que puso un jugador se quedan */
+  natural(x, y, z) { const e = world.edits.get((x >> 4) + ',' + (z >> 4)), v = e && e.get((x & 15) | ((z & 15) << 4) | (y << 8)); return v == null || editMeta(v) === 1; },
+  scanLeaves(x, y, z) {
+    const K = (a, b, c) => `${a},${b},${c}`, seen = new Map(), q = [[x, y, z, 0]], src = [];
+    for (let h = 0; h < q.length && q.length < 5000; h++) {
+      const [a, b, c, d] = q[h];
+      for (const [dx, dy, dz] of NB6) {
+        const nx = a + dx, ny = b + dy, nz = c + dz, id = world.get(nx, ny, nz); if (!id) continue;
+        if (LOG77[id] && h) { src.push(K(a, b, c)); continue; }
+        if (!BLOCKS[id].leaves || d >= 13) continue;
+        const k = K(nx, ny, nz); if (!seen.has(k)) { seen.set(k, 0); q.push([nx, ny, nz, d + 1]); }
+      }
+    }
+    const s = new Map(); let f = [...new Set(src)]; for (const k of f) s.set(k, 1);
+    for (let d = 2; d <= 6 && f.length; d++) { const nf = []; for (const k of f) { const [a, b, c] = k.split(',').map(Number); for (const [dx, dy, dz] of NB6) { const n = K(a + dx, b + dy, c + dz); if (seen.has(n) && !s.has(n)) { s.set(n, d); nf.push(n); } } } f = nf; }
+    for (const k of seen.keys()) if (!s.has(k) && !this.decay.has(k) && this.natural(...k.split(',').map(Number))) this.decay.set(k, 1 + Math.random() * 13);
+    if (this.decay.size) rpg56.learn('leaves77');
+  },
+  /* Ticks aleatorios: cada sección cercana revisa 60 celdas por segundo */
+  touched(x, y, z) { const e = world.edits.get((x >> 4) + ',' + (z >> 4)); return !!e && e.has((x & 15) | ((z & 15) << 4) | (y << 8)); },
+  randomTicks() {
+    const g = grow77(); if (!g) return;
+    const p = game.player, R = sim77(), pcx = Math.floor(p.pos.x) >> 4, pcz = Math.floor(p.pos.z) >> 4, n = Math.ceil(15 * g);
+    for (const ch of world.chunks.values()) {
+      if (Math.abs(ch.cx - pcx) > R || Math.abs(ch.cz - pcz) > R) continue;
+      const B = ch.blocks;
+      for (let s = 0; s < SECTIONS; s++) {
+        if (!ch.counts[s]) continue;
+        for (let k = 0; k < n; k++) { const i = (s << 12) | (Math.random() * 4096), t = RT77[B[i]]; if (t) this.tick(t, B[i], ch.cx * 16 + (i & 15), i >> 8, ch.cz * 16 + ((i >> 4) & 15)); }
+      }
+    }
+  },
+  tick(t, id, x, y, z) {
+    if (!this.mine(x, y, z)) return;
+    if (t === 2) {                                   // el hielo se derrite cerca de una luz fuerte
+      if (Math.max(...NB6.map(([a, b, c]) => world.blockLightAt(x + a, y + b, z + c))) > 11) world.set(x, y, z, dimOf(x, z) === 1 ? AIR : WATER, 0);
+      return;
+    }
+    if (y >= WY - 1 || worlds58.isOB(x, y, z)) return;
+    const up = world.get(x, y + 1, z), light = (a, b, c) => Math.max(world.skyAt(a, b, c), world.blockLightAt(a, b, c));
+    // Solo se tocan los sitios que cambió alguien: el terreno original queda como se generó
+    if (L_STOP[up] >= 15 && BLOCKS[up].shape === 'cube') { if (this.touched(x, y + 1, z)) world.set(x, y, z, DIRT, 0); return; }
+    if (light(x, y + 1, z) < 9) return;
+    const nx = x + Math.floor(Math.random() * 3) - 1, ny = y + Math.floor(Math.random() * 5) - 3, nz = z + Math.floor(Math.random() * 3) - 1;
+    if (ny < 1 || world.get(nx, ny, nz) !== DIRT || !(this.touched(nx, ny, nz) || this.touched(nx, ny + 1, nz))) return;
+    const a = world.get(nx, ny + 1, nz); if (L_STOP[a] >= 15 || a === WATER || a === LAVA || light(nx, ny + 1, nz) < 4) return;
+    world.set(nx, ny, nz, id, 0); rpg56.learn('grass77');
+  },
+  update(dt) {
+    for (const [k, t] of this.falls) { if (t > dt) { this.falls.set(k, t - dt); continue; } this.falls.delete(k); this.drop(...k.split(',').map(Number)); }
+    if (this.logs.length) { this.logs[0][3] -= dt; if (this.logs[0][3] <= 0) { const [x, y, z] = this.logs.shift(); for (const l of this.logs) l[3] = Math.min(l[3], 0.05); this.scanLeaves(x, y, z); } }
+    if (this.decay.size) { let n = 0; for (const [k, t] of this.decay) { if (t > dt) { this.decay.set(k, t - dt); continue; } if (n++ > 5) break; this.decay.delete(k); const [x, y, z] = k.split(',').map(Number); if (BLOCKS[world.get(x, y, z)]?.leaves) game.breakBlock(x, y, z, false); } }
+    if ((this.rt -= dt) <= 0) { this.rt = 0.25; this.randomTicks(); }
+    if ((this.zt -= dt) <= 0) { this.zt = 0.5; this.zones(settings.darkZones); this.lore(); }
+  },
+  /* ---------- Zonas oscuras: marca en el suelo dónde pueden aparecer monstruos ---------- */
+  zones(on) {
+    if (!on || !world || !game.player) { if (this.zm) { this.zm.count = 0; this.zm.visible = false; } return; }
+    if (!this.zm) {
+      const c = document.createElement('canvas'); c.width = c.height = 16; const x = c.getContext('2d'); x.fillStyle = 'rgba(255,255,255,.16)'; x.fillRect(0, 0, 16, 16); x.fillStyle = '#fff'; for (let i = 3; i < 13; i++) { x.fillRect(i, i, 2, 2); x.fillRect(14 - i, i, 2, 2); }
+      const t = new THREE.CanvasTexture(c); t.magFilter = THREE.NearestFilter; t.colorSpace = THREE.SRGBColorSpace;
+      const g = new THREE.PlaneGeometry(0.92, 0.92).rotateX(-Math.PI / 2);
+      this.zm = new THREE.InstancedMesh(g, new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: 0.8, depthWrite: false, fog: false, toneMapped: false }), 1400);
+      this.zm.frustumCulled = false; this.zm.renderOrder = 3; this.zm.setColorAt(0, new THREE.Color(1, 1, 1)); scene.add(this.zm);
+    }
+    if (this.zm.parent !== scene) scene.add(this.zm);
+    const m = this._m || (this._m = new THREE.Matrix4()), red = this._r || (this._r = new THREE.Color(1, 0.16, 0.12)), yel = this._y || (this._y = new THREE.Color(1, 0.78, 0.1));
+    const p = game.player.pos, px = Math.floor(p.x), py = Math.floor(p.y), pz = Math.floor(p.z), R = IS_TOUCH ? 10 : 14, d = dimOf(px, pz); let n = 0;
+    for (let dx = -R; dx <= R; dx++) for (let dz = -R; dz <= R; dz++) { if (dx * dx + dz * dz > R * R) continue; for (let y = Math.min(WY - 3, py + 5); y >= Math.max(1, py - 7) && n < 1400; y--) {
+      const x = px + dx, z = pz + dz; if (spawn77.room(x, y, z) !== 'land') continue;
+      const b = world.blockLightAt(x, y, z); if (b > (d === 1 ? 11 : d === 2 ? 7 : 0)) continue;
+      m.makeTranslation(x + 0.5, y + 0.03, z + 0.5); this.zm.setMatrixAt(n, m); this.zm.setColorAt(n++, !d && world.skyAt(x, y, z) ? yel : red);
+    } }
+    this.zm.count = n; this.zm.visible = n > 0; this.zm.instanceMatrix.needsUpdate = true; this.zm.instanceColor.needsUpdate = true;
+  },
+  // Entradas del cuaderno que se aprenden viviendo
+  lore() {
+    const p = game.player; if (!p || p.dead || game.state !== 'playing') return;
+    const x = Math.floor(p.pos.x), y = Math.floor(p.pos.y + 1), z = Math.floor(p.pos.z); if (!world.isLoaded(x, z)) return;
+    if (!world.skyAt(x, y, z)) rpg56.learn(world.blockLightAt(x, y, z) ? 'light77' : 'dark77');
+  },
+};
+bus.on('block', (d) => world77.onBlock(d));
+{
+  const _upd = game.update;
+  game.update = function (dt) { const r = _upd.call(this, dt); if (world && this.player && (this.state === 'playing' || this.state === 'inventory')) world77.update(dt); return r; };
+  const _load = EntityManager.prototype.load;
+  EntityManager.prototype.load = function (arr) {
+    const rest = []; for (const o of arr || []) { if (o && o.k === 'fall') { if (FALLS77[o.id] && Array.isArray(o.p) && o.p.every(Number.isFinite)) this.add(new FallingBlock77(o.id, o.m | 0, Math.floor(o.p[0]), o.p[1], Math.floor(o.p[2]))); } else rest.push(o); }
+    return _load.call(this, rest);
+  };
+  // en una sala el mundo lo guarda el servidor: al salir, lo que esté cayendo se posa antes de irse
+  const _quit = game.quitToMenu;
+  game.quitToMenu = function (...a) {
+    if (net.active && world) for (const e of this.entities.list) if (e.kind === 'fall' && !e.dead) { const x = Math.floor(e.pos.x), z = Math.floor(e.pos.z); let cy = Math.floor(e.pos.y); while (cy >= 0 && !B_SOLID[world.get(x, cy, z)]) cy--; e.dead = true; if (cy >= 0) world77.land(x, cy + 1, z, e.bid, e.meta, true); }
+    return _quit.apply(this, a);
+  };
+}
+// Cultivos y brotes: en el Mundo necesitan luz 9 (del cielo o de una antorcha)
+const litFor77 = (x, y, z) => dimOf(x, z) || Math.max(world.skyAt(x, y, z), world.blockLightAt(x, y, z)) >= 9;
+function sapling77(k) { const [x, y, z] = k.split(',').map(Number); return (!world.isLoaded(x, z) || litFor77(x, y, z) ? 1 : 0) * grow77(); }
+
+/* ---------- Comparador y observador ---------- */
+const COMP_LVL = [0.25, 0.5, 0.75, 1];
+const fill77 = (x, y, z) => { const t = world.tiles.get(`${x},${y},${z}`); if (!t || !t.inv) return -1; let n = 0; for (const s of t.inv.slots) if (s) n += s.count / maxStack(s.id); return n / t.inv.slots.length; };
+{
+  const C = circuit, _des = C.gateDesired, _emits = C.emitsTo, _strong = C.strong, _fire = C.fire;
+  C.gateDesired = function (x, y, z, id, meta) {
+    if (id !== COMPARATOR) return _des.call(this, x, y, z, id, meta);
+    const f = meta & 3, side = (k) => { const [dx, dz] = FACING_DIR[(f + k) % 4]; return this.emitsTo(x + dx, y, z + dz, x, y, z, false); };
+    if (side(1) || side(3)) return false;                                   // energía por un costado: bloqueado
+    const [bx, bz] = FACING_DIR[(f + 2) % 4], v = fill77(x + bx, y, z + bz);
+    return v < 0 ? this.emitsTo(x + bx, y, z + bz, x, y, z, false) : v >= COMP_LVL[(meta >> 4) & 3] - 1e-6;
+  };
+  const back = (bx, by, bz) => { const m = world.getMeta(bx, by, bz), [dx, dy, dz] = DIR6[m & 7]; return m & 8 ? [bx - dx, by - dy, bz - dz] : null; };
+  C.emitsTo = function (bx, by, bz, tx, ty, tz, w) {
+    if (world.get(bx, by, bz) === OBSERVER) { const b = back(bx, by, bz); return !!b && b[0] === tx && b[1] === ty && b[2] === tz; }
+    return _emits.call(this, bx, by, bz, tx, ty, tz, w);
+  };
+  C.strong = function (x, y, z) {
+    if (_strong.call(this, x, y, z)) return true;
+    for (const [dx, dy, dz] of DIR6) if (world.get(x + dx, y + dy, z + dz) === OBSERVER) { const b = back(x + dx, y + dy, z + dz); if (b && b[0] === x && b[1] === y && b[2] === z) return true; }
+    return false;
+  };
+  C.fire = function (tm) {
+    if (tm.kind !== 'obs77') return _fire.call(this, tm);
+    const { x, y, z, on } = tm, m = world.getMeta(x, y, z); if (world.get(x, y, z) !== OBSERVER || !!(m & 8) === on) return;
+    world.set(x, y, z, OBSERVER, on ? m | 8 : m & ~8); const [dx, dy, dz] = DIR6[m & 7]; this.notify(x - dx, y - dy, z - dz);
+    if (on) this.timers.set('o' + K34(x, y, z), { at: this.time + 0.2, kind: 'obs77', x, y, z, on: false });
+  };
+  // Cambió un bloque: los observadores que lo miran dan un pulso
+  bus.on('block', (d) => {
+    if (net.applying || !world) return;
+    for (const [dx, dy, dz] of DIR6) {
+      const x = d.x - dx, y = d.y - dy, z = d.z - dz; if (world.get(x, y, z) !== OBSERVER) continue;
+      const m = world.getMeta(x, y, z), D = DIR6[m & 7], k = 'o' + K34(x, y, z);
+      if (D[0] !== dx || D[1] !== dy || D[2] !== dz || (m & 8) || C.timers.has(k)) continue;
+      C.timers.set(k, { at: C.time + 0.1, kind: 'obs77', x, y, z, on: true });
+    }
+  });
+  const _place = game.placeHeld;
+  game.placeHeld = function () {
+    const s = this.player.held(), t = this.target, it = s && ITEMS[s.id], bid = it && !it.plant && (it.place ?? it.block);
+    if (bid !== OBSERVER || !t) return _place.call(this);
+    let x = t.x + t.normal[0], y = t.y + t.normal[1], z = t.z + t.normal[2]; if (BLOCKS[t.id].replaceable && t.id !== WATER) { x = t.x; y = t.y; z = t.z; }
+    const d = camera.getWorldDirection(new THREE.Vector3()), f = d.y < -0.75 ? 5 : d.y > 0.75 ? 4 : this.playerFacing(), r = _place.call(this);
+    if (r && world.get(x, y, z) === OBSERVER) { world.set(x, y, z, OBSERVER, f); rpg56.learn('observer77'); }
+    return r;
+  };
+  const _after = game.afterPlace;
+  game.afterPlace = function (s, def, x, y, z) { if (def.id === COMPARATOR) rpg56.learn('observer77'); return _after.call(this, s, def, x, y, z); };
+  const _int = game.interact;
+  game.interact = function () {
+    const t = this.target;
+    if (t && !down('sneak') && BLOCKS[t.id].interact === 'comp77') {
+      const l = ((t.meta >> 4) + 1) & 3; world.set(t.x, t.y, t.z, t.id, (t.meta & ~48) | (l << 4)); sfx.play('click', { pos: { x: t.x + 0.5, y: t.y + 0.5, z: t.z + 0.5 } });
+      hud.toast(`Comparador: da energía con el contenedor ${l === 3 ? 'lleno' : `al ${COMP_LVL[l] * 100} % o más`}`); return true;
+    }
+    return _int.call(this);
+  };
+  for (const id of [COMPARATOR, OBSERVER]) ITEMS[id].mech = true;
+  shaped(COMPARATOR, 1, [' t ', 'twt', 'sss'], { t: TORCH, w: WIRE, s: [STONE, SMOOTH_STONE] }, 'Mecanismos');
+  shaped(OBSERVER, 1, ['ccc', 'wwg', 'ccc'], { c: COBBLE, w: WIRE, g: GLASS }, 'Mecanismos');
+}
+
+/* ---------- Oficios: un vecino con quien nunca comerciaste puede tomar el oficio de un bloque de trabajo cercano ---------- */
+const WORK77 = new Map([[COMPOSTER, 'farmer'], [FURNACE, 'smith'], [FURNACE_LIT, 'smith'], [BARREL, 'merchant'], [CRAFTING_TABLE, 'builder'], [DESK, 'explorer']]);
+const jobs77 = {
+  near(v) {
+    const X = Math.floor(v.pos.x), Y = Math.floor(v.pos.y), Z = Math.floor(v.pos.z), out = new Map();
+    for (let dx = -6; dx <= 6; dx++) for (let dz = -6; dz <= 6; dz++) for (let dy = -2; dy <= 3; dy++) {
+      const id = world.get(X + dx, Y + dy, Z + dz), prof = WORK77.get(id); if (!prof || prof === v.prof) continue;
+      const d = dx * dx + dy * dy + dz * dz, o = out.get(prof); if (!o || d < o.d) out.set(prof, { d, id, at: [X + dx, Y + dy, Z + dz] });
+    }
+    return out;
+  },
+  free(v) { return !v.temp && !v.offers && !(v.mem && v.mem.trades) && [...WORK77.values()].includes(v.prof) && v.age >= 0; },
+  hire(v, prof, at) {
+    const j = v.toJSON(); j.prof = prof; j.work = at; j.u = undefined;
+    const n0 = game.entities.list.length; v.dead = true; game.entities.load([j]);
+    const n = game.entities.list[n0]; if (!n) return null;
+    n.yaw = v.yaw; game.particles.emit(n.pos.x, n.pos.y + 1.6, n.pos.z, [0.4, 1, 0.5], 14, { speed: 1.4, up: 2, life: 0.8, size: 0.09 }); sfx.play('levelup', { vol: 0.5, pos: n.pos });
+    rpg56.learn('jobs77'); return n;
+  },
+};
+{
+  const _menu = dialog.menu;
+  dialog.menu = function () {
+    const r = _menu.call(this), v = this.v; if (!v || !jobs77.free(v) || vrec(v.planId)?.rep <= -40 || (net.active && v.remote)) return r;
+    for (const [prof, o] of jobs77.near(v)) {
+      const b = document.createElement('button'); b.className = 'btn job77'; b.textContent = `🛠 Ofrecerle el oficio de ${PROFESSIONS[prof].name.toLowerCase()} (${BLOCKS[o.id].name.toLowerCase()} cerca)`;
+      b.onclick = () => { const n = jobs77.hire(v, prof, o.at); this.close(); if (n) hud.toast(`${n.vname} ahora trabaja de ${PROFESSIONS[prof].name.toLowerCase()}`, 2600); };
+      $('#dlgOpts').insertBefore(b, $('#dlgOpts').lastElementChild);
+    }
+    return r;
+  };
+}
+
+/* ---------- Comandos ---------- */
+{
+  const pos3 = (a) => { const p = game.player.pos, cur = [p.x, p.y, p.z], o = dimOrigin(dimOf(p.x, p.z)), off = [o[0], 0, o[1]]; const v = a.map((s, i) => Math.floor(s?.startsWith('~') ? cur[i] + (parseFloat(s.slice(1)) || 0) : parseFloat(s) + off[i])); return v.length === 3 && v.every(Number.isFinite) ? v : null; };
+  const findBlock = (name) => {
+    const n = norm(name); if (!n) return null; if (n === 'aire' || n === 'air' || n === '0') return AIR;
+    const L = BLOCKS.filter((b) => b && b.id && ITEMS[b.id] && !['door', 'bed'].includes(b.shape)), id = /^\d+$/.test(n) && L.find((b) => b.id === +n);
+    return (id || L.find((b) => norm(b.name) === n) || L.find((b) => norm(b.name) === 'bloque de ' + n) || L.find((b) => norm(b.name).startsWith(n)) || L.find((b) => norm(b.name).includes(n)))?.id ?? null;
+  };
+  const put = (x, y, z, id) => { const k = `${x},${y},${z}`; if (world.tiles.has(k)) world.tiles.delete(k); const ok = world.set(x, y, z, id, 0); if (ok && [CHEST, BARREL, FURNACE].includes(id)) game.getTile(x, y, z); return ok; };
+  const add = (...c) => COMMANDS.push(...c);
+  add({ n: 'colocar', a: ['setblock', 'poner'], use: '/colocar <x> <y> <z> <bloque>', d: 'Pone un bloque en unas coordenadas (~ = tu posición; «aire» lo quita).', run: (a) => {
+    const v = pos3(a.slice(0, 3)), id = findBlock(a.slice(3).join(' ')); if (!v || id == null) return say('Uso: /colocar <x> <y> <z> <bloque>');
+    if (v[1] < 1 || v[1] >= WY || !world.isLoaded(v[0], v[2])) return say('Ese lugar está fuera del mundo cargado.');
+    say(put(...v, id) ? `Listo: ${id ? BLOCKS[id].name : 'aire'}` : 'Ese bloque ya estaba ahí.');
+  } }, { n: 'rellenar', a: ['fill'], use: '/rellenar <x1> <y1> <z1> <x2> <y2> <z2> <bloque> [hueco | solo_aire]', d: 'Llena una zona con un bloque («hueco» deja vacío el interior).', run: (a) => {
+    const A = pos3(a.slice(0, 3)), B = pos3(a.slice(3, 6)), rest = a.slice(6), mode = ['hueco', 'hollow', 'solo_aire', 'keep'].includes(norm(rest[rest.length - 1] || '')) ? norm(rest.pop()) : '', id = findBlock(rest.join(' '));
+    if (!A || !B || id == null) return say('Uso: /rellenar <x1> <y1> <z1> <x2> <y2> <z2> <bloque> [hueco | solo_aire]');
+    const lo = A.map((v, i) => Math.min(v, B[i])), hi = A.map((v, i) => Math.max(v, B[i])); lo[1] = Math.max(1, lo[1]); hi[1] = Math.min(WY - 1, hi[1]);
+    const vol = (hi[0] - lo[0] + 1) * (hi[1] - lo[1] + 1) * (hi[2] - lo[2] + 1), max = net.active ? 400 : 32768;
+    if (!(vol > 0) || vol > max) return say(`Son ${vol > 0 ? vol : 0} bloques; el máximo es ${max}.`);
+    let n = 0, out = 0; const hollow = mode === 'hueco' || mode === 'hollow', keep = mode === 'solo_aire' || mode === 'keep';
+    LUZ.batch(world, () => { for (let y = lo[1]; y <= hi[1]; y++) for (let z = lo[2]; z <= hi[2]; z++) for (let x = lo[0]; x <= hi[0]; x++) {
+      if (!world.isLoaded(x, z)) { out++; continue; } if (keep && world.get(x, y, z)) continue;
+      const edge = x === lo[0] || x === hi[0] || y === lo[1] || y === hi[1] || z === lo[2] || z === hi[2];
+      if (put(x, y, z, hollow && !edge ? AIR : id)) n++;
+    } });
+    say(`Bloques cambiados: ${n}${out ? ` (${out} quedaron fuera de la zona cargada)` : ''}`);
+  } }, { n: 'localizar', a: ['locate', 'buscar'], use: '/localizar <lugar o bioma>', d: 'Busca el más cercano: aldea, mazmorra, templo, desierto, jungla…', run: (a) => {
+    const n = norm(a.join(' ')), p = game.player.pos; if (!n) return say('Uso: /localizar aldea | mazmorra | desierto | cerezos…');
+    const [lx, lz] = localXZ(p.x, p.z), ox = p.x - lx, oz = p.z - lz, bio = BIOMES.some((b) => b && norm(b.name) === n), kinds = bio ? [] : STRUCTS.filter((S) => { const m = norm(POI_NAMES[S.type] || ''); return S.type === n || m.includes(n); });
+    let best = null;
+    if (kinds.length && !worlds58.voidType()) for (const S of kinds) { const g0 = Math.floor(p.x / S.region), h0 = Math.floor(p.z / S.region); for (let r = 0; r <= 14 && !(best && best.d < (r - 1) * S.region); r++) for (let i = -r; i <= r; i++) for (let j = -r; j <= r; j++) { if (Math.max(Math.abs(i), Math.abs(j)) !== r) continue; const c = world.gen.structCandidate(S, g0 + i, h0 + j); if (!c || dimOf(c.x, c.z) !== dimOf(p.x, p.z)) continue; const d = Math.hypot(c.x - p.x, c.z - p.z); if (!best || d < best.d) best = { d, x: c.x, z: c.z, name: POI_NAMES[S.type] || S.type }; } }
+    if (!best && !dimOf(p.x, p.z) && !worlds58.voidType()) {
+      const ids = BIOMES.map((b, i) => (b && (bio ? norm(b.name) === n : norm(b.name).includes(n)) ? i : -1)).filter((i) => i >= 0);
+      if (ids.length) for (let r = 0; r <= 4000 && !best; r += 32) for (let k = 0, m = Math.max(1, Math.ceil(r * 6.283 / 48)); k < m; k++) { const x = Math.round(p.x + Math.cos(k / m * 6.283) * r), z = Math.round(p.z + Math.sin(k / m * 6.283) * r), b = world.gen.column(x, z).b; if (ids.includes(b)) { best = { d: r, x, z, name: BIOMES[b].name }; break; } }
+    }
+    if (!best) return say('No encontré nada con ese nombre cerca.');
+    say(`${best.name}: a ${Math.round(best.d)} bloques, en ${Math.round(best.x - ox)} ${Math.round(best.z - oz)}. Quedó marcado en el mapa.`);
+    game.player.markers.push({ name: best.name, x: best.x, z: best.z, icon: 'flag' });
+  } }, { n: 'efecto', a: ['effect'], use: '/efecto <nombre> [nivel] [segundos] | quitar', d: `Te da un efecto: ${Object.values(EFFECTS).map((e) => e.name.toLowerCase()).join(', ')}.`, run: (a) => {
+    if (['quitar', 'clear', 'ninguno'].includes(norm(a[0]))) { game.player.effects.clear(); hud.update(true); return say('Efectos quitados'); }
+    const nums = []; while (a.length > 1 && /^\d+$/.test(a[a.length - 1])) nums.unshift(+a.pop());
+    const n = norm(a.join(' ')), e = n && Object.entries(EFFECTS).find(([k, v]) => k === n || norm(v.name).startsWith(n)); if (!e) return say('Uso: /efecto <nombre> [nivel] [segundos]');
+    const lvl = clamp(nums[0] || 1, 1, 5), sec = clamp(nums[1] || 60, 1, 3600); game.applyEffect(e[0], lvl, sec); say(`${e[1].name} ${lvl} durante ${sec} s`);
+  } }, { n: 'experiencia', a: ['xp', 'exp'], use: '/experiencia <cantidad> [niveles]', d: 'Suma puntos de experiencia (o niveles).', run: (a) => {
+    const v = parseInt(a[0], 10); if (!(v > 0)) return say('Uso: /experiencia <cantidad> [niveles]'); const p = game.player, lv = norm(a[1] || '').startsWith('n');
+    if (lv) p.level += Math.min(1000, v); else p.addXp(Math.min(100000, v)); hud.update(true); say(`Sumaste ${v} ${lv ? 'niveles' : 'puntos de experiencia'}. Nivel actual: ${p.level}`);
+  } }, { n: 'regla', a: ['gamerule', 'reglas', 'rule'], use: '/regla [nombre] [sí | no | valor]', d: 'Muestra o cambia las reglas del mundo (también en Pausa → Reglas del mundo).', run: (a) => {
+    if (!a.length) { for (const [k, n] of RULES77) say(`${n}: ${rules77.text(k)}`); return; }
+    const w = norm(a[0]), R = RULES77.find((r) => norm(r[1]) === w || r[0].toLowerCase() === w || norm(r[1]).startsWith(w)); if (!R) return say('No existe esa regla. Escribe /regla para ver la lista.');
+    if (a[1] == null) return say(`${R[1]}: ${rules77.text(R[0])}`);
+    const s = norm(a.slice(1).join(' ')); let v;
+    if (R[0] === 'growth') { v = GROW77.findIndex(([n]) => norm(n) === s); if (v < 0) v = /^[0-4]$/.test(s) ? +s : -1; if (v < 0) return say('Valores: detenido, lento, normal, rápido, muy rápido'); }
+    else if (['si', 'true', '1', 'on', 'yes'].includes(s)) v = 1; else if (['no', 'false', '0', 'off'].includes(s)) v = 0; else return say('Escribe sí o no');
+    rules77.set(R[0], v); if (!net.active) say(`${R[1]}: ${rules77.text(R[0])}`);
+  } }, { n: 'luz', a: ['light'], use: '/luz', d: 'Dice cuánta luz hay donde estás y si pueden aparecer monstruos.', run: () => {
+    const p = game.player.pos, x = Math.floor(p.x), y = Math.floor(p.y + 0.1), z = Math.floor(p.z), s = world.skyAt(x, y, z), b = world.blockLightAt(x, y, z), d = dimOf(x, z), risk = b <= (d === 1 ? 11 : d === 2 ? 7 : 0);
+    say(`Luz del cielo ${s} · luz de bloques ${b}. ${!risk ? 'Aquí no aparecen monstruos.' : !d && s ? 'Aquí pueden aparecer monstruos de noche.' : 'Aquí pueden aparecer monstruos a cualquier hora.'}`);
+  } }, { n: 'zonas', a: ['oscuridad', 'spawns'], use: '/zonas', d: 'Marca o deja de marcar el suelo donde pueden aparecer monstruos.', run: () => {
+    settings.darkZones = !settings.darkZones; saveSettings(); world77.zones(settings.darkZones); say(settings.darkZones ? 'Zonas marcadas: rojo, a cualquier hora; amarillo, solo de noche.' : 'Zonas sin marcar');
+  } });
+}
+
+/* ---------- Cuaderno: lo aprendido sobre el mundo ---------- */
+LORE56.push(
+  ['light77', '🕯', 'La luz', 'La luz pierde fuerza un bloque a la vez y no atraviesa paredes. La de una antorcha llega a 14 bloques; la del sol entra por puertas y ventanas.'],
+  ['dark77', '🌑', 'Dónde nacen los monstruos', 'Aparecen donde no llega la luz de ninguna antorcha: en las cuevas a cualquier hora y afuera solo de noche, a más de 24 bloques de ti. En el Inframundo hace falta mucha más luz para frenarlos.'],
+  ['gravity77', '⏳', 'Arena y grava', 'Si quitas el bloque que las sostiene, caen. Si aterrizan sobre una antorcha u otra cosa que no es un bloque entero, se sueltan como objeto.'],
+  ['grass77', '🌱', 'El césped se extiende', 'La tierra con luz junto a césped se cubre sola con el tiempo. Si tapas el césped con un bloque, vuelve a ser tierra.'],
+  ['leaves77', '🍂', 'Talar un árbol', 'Al cortar el tronco, las hojas que quedan sin madera cerca se secan y a veces sueltan brotes. Las hojas que colocas tú no se secan.'],
+  ['crops77', '🌾', 'Lo que pide un cultivo', 'Luz 9 o más, del cielo o de una antorcha a pocos bloques. Con agua a 4 bloques o menos crece casi el triple de rápido. Los brotes también necesitan luz.'],
+  ['observer77', '👁', 'Observador y comparador', 'El observador mira un bloque y da un pulso por detrás cada vez que cambia. El comparador mide cuánto hay en el cofre que tiene detrás; úsalo para elegir a partir de qué nivel da energía.'],
+  ['jobs77', '🛠', 'Oficios', 'Un vecino con quien nunca comerciaste puede cambiar de oficio si hay cerca su bloque: compostador para agricultor, horno para herrero, barril para comerciante, mesa de fabricación para constructor y mesa para explorador. Habla con él para ofrecérselo.'],
+);
 
 /* ==========================================================================
    ARRANQUE (al final: todos los sistemas ya están definidos)
